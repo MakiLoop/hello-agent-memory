@@ -1,0 +1,789 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-08",
+  "calls": 39
+ },
+ "items": [
+  {
+   "key": "c8315b852e26faea5b24a70ef60b92eae4d73e8022806bbdfe2147387b3beeff",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"这句话只是寒暄加一次性的当天工作意向，没有稳定的偏好、事实或经验教训，不值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 374,
+     "completion_tokens": 79,
+     "total_tokens": 453,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 44
+     }
+    }
+   }
+  },
+  {
+   "key": "0547ecfec46a33707341b52a4827bf75b32fdb6e4532021c6858787b84f17023",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户要求以后给他写的代码注释一律使用中文。\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"这是用户明确表达的长期编码偏好，适用于所有项目，不属于一次性请求，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 375,
+     "completion_tokens": 130,
+     "total_tokens": 505,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 56
+     }
+    }
+   }
+  },
+  {
+   "key": "b2e3d4e51b9cb7830c7296884d6b16c65c3fa74ebf1a6923922dd55df1b6a3d6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"入口文件路径属于可直接从代码仓库查到的项目结构信息，不属于需要长期记住的偏好、事实或经验，因此不记。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 371,
+     "completion_tokens": 78,
+     "total_tokens": 449,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 38
+     }
+    }
+   }
+  },
+  {
+   "key": "6fbc0880dba0dbdbef1d8b5c6754f469f6728deef61818b85f65783935ea4eb5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"shop-web 项目安装依赖必须使用 pnpm，这是团队定下的规矩。\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"这是团队对当前项目工具链的稳定约定，属于长期有效的项目规范，值得记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 273,
+     "total_tokens": 650,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 193
+     }
+    }
+   }
+  },
+  {
+   "key": "1f67eab88388e9f8e9d4959499984b77637911df323f698e72fe91abedc57eb4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆是 shop-web 项目必须用 pnpm 安装依赖的团队规范，与已有关于中文注释的偏好无关，属于全新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 337,
+     "completion_tokens": 81,
+     "total_tokens": 418,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "c30ee2d2b4ca50c40c8ed42c37a35aa28c66021716d7fbc43e11d42d7b08560a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"shop-web 项目在 2026-11-30 将 lodash 升级到最新版后构建直接失败，最终靠回滚才恢复，因此升级 lodash 前需先验证构建。\", \"kind\": \"lesson\", \"importance\": 6, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"这是一次踩坑经历，属于项目内可复用的经验教训，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 384,
+     "completion_tokens": 223,
+     "total_tokens": 607,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 118
+     }
+    }
+   }
+  },
+  {
+   "key": "24e967f8877ffcdd22f3eca5635e4bd95aaff0a9c1130fe297ab4345c786123e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆记录的是 lodash 升级导致构建失败、升级前需先验证构建的经验，与已有的 pnpm 安装规范和中文注释偏好无关，属于全新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 393,
+     "completion_tokens": 106,
+     "total_tokens": 499,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48
+     }
+    }
+   }
+  },
+  {
+   "key": "aea9b5fe8e813838a8f9397087c884cb97c0b141b3317106deb04c2161390de5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户住在杭州。\", \"kind\": \"fact\", \"importance\": 5, \"scope\": \"user\", \"expires_at\": null}, {\"content\": \"用户所在项目 shop-web 在 2026-12-01 至 2026-12-06 这一周赶上线，希望 AI 回复尽量简短。\", \"kind\": \"preference\", \"importance\": 6, \"scope\": \"project\", \"expires_at\": \"2026-12-06T23:59\"}], \"reason\": \"居住地是稳定的用户事实；赶上线期间要求简短回复是临时性偏好，需带过期时间。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 379,
+     "completion_tokens": 315,
+     "total_tokens": 694,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 169
+     }
+    }
+   }
+  },
+  {
+   "key": "cdd20a4c796c3da2ddd2b0689c1d7ecb19a9cff268862099232ac3f631ec8c8c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆是用户的居住地信息，与已有的代码注释语言偏好无关，属于全新信息，应新增。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 324,
+     "completion_tokens": 78,
+     "total_tokens": 402,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 33
+     }
+    }
+   }
+  },
+  {
+   "key": "83d272475744832b3c4993245dd16a730c0aff51a34b8378b25867d60a7d092c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆中没有关于回复长度偏好的条目，这是一条带时间范围的新偏好，与现有记忆不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 458,
+     "completion_tokens": 95,
+     "total_tokens": 553,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 47
+     }
+    }
+   }
+  },
+  {
+   "key": "55b1d42ac9866e59692d6fb9e82aa26825424aff7700e535f2e8640854a6581f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"shop-web 项目在 2026 年 11 月下旬（约 2026-11-24）已从 pnpm 切换为 bun，此后安装依赖应使用 bun 而非 pnpm。\", \"kind\": \"fact\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"这是项目包管理器变更的稳定事实，且用户明确要求以后统一用 bun，属于长期有效的项目约定，值得记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 384,
+     "completion_tokens": 408,
+     "total_tokens": 792,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 295
+     }
+    }
+   }
+  },
+  {
+   "key": "ba6057b642d300eed67166791444818d637295f7edb33cc6a65cadf941b76741",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 2, \"content\": \"shop-web 项目原先团队规矩是安装依赖必须用 pnpm，但 2026 年 11 月下旬（约 2026-11-24）已从 pnpm 切换为 bun，此后安装依赖应使用 bun 而非 pnpm。\", \"reason\": \"新记忆与 #2 说的是同一件事（shop-web 的包管理器），但事实已从 pnpm 变为 bun，需更新为最新版本并保留原规矩的时间背景。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 498,
+     "completion_tokens": 200,
+     "total_tokens": 698,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 83
+     }
+    }
+   }
+  },
+  {
+   "key": "ea0d9d0a128e7bdd4f50f152318c370be4952088c06d13766bf6539f0ab3679f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户希望代码注释用中文书写。\", \"kind\": \"preference\", \"importance\": 6, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"这是用户对代码注释语言的稳定偏好，跨项目适用，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 369,
+     "completion_tokens": 145,
+     "total_tokens": 514,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 77
+     }
+    }
+   }
+  },
+  {
+   "key": "e262ed627fe0833d9cc403a0db5857a7319beec6705d41aa9121f55e7a2c4571",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"NOOP\", \"target\": 1, \"content\": null, \"reason\": \"已有记忆 #1 已明确记录用户要求代码注释一律使用中文，新记忆与之完全重复。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 394,
+     "completion_tokens": 70,
+     "total_tokens": 464,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 24
+     }
+    }
+   }
+  },
+  {
+   "key": "a68e62e1d5bbfb2ad3b60166e64a9c7bee216b84b7c4c1683d6c82e58bf284bf",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户希望 AI 回答问题时先给出结论，再解释原因。\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"这是用户对回答方式的稳定偏好，适用于所有项目，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 373,
+     "completion_tokens": 128,
+     "total_tokens": 501,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 55
+     }
+    }
+   }
+  },
+  {
+   "key": "16cdc88f12aca4255bd76573ce78ade73e2a92be25a78567a7b195863d6bd258",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆中没有关于回答结构（先结论后解释）的偏好，#5 只是特定赶上线周要求简短，与此不重复也不冲突，属于新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 523,
+     "completion_tokens": 104,
+     "total_tokens": 627,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 47
+     }
+    }
+   }
+  },
+  {
+   "key": "8033891891da5bbed69c26485ba871c7ec812e6bc8bc04bc2cebab0097b6dda0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"shop-web 项目在 2026-12-03 升级 axios 后导致二十多个测试失败，锁回旧版本才恢复正常，后续升级 axios 需谨慎并先验证测试。\", \"kind\": \"lesson\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"这是一次升级依赖踩坑并回退的经验教训，对当前项目后续维护有长期参考价值。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 380,
+     "completion_tokens": 213,
+     "total_tokens": 593,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 108
+     }
+    }
+   }
+  },
+  {
+   "key": "c844386030cc28ab65f451f827312c756a065fcf4a5152f3642afd0dd66ed1f2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆讲的是 axios 升级导致测试失败，与已有记忆 #3 的 lodash 升级导致构建失败是不同依赖、不同事件，属于新信息，不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 560,
+     "completion_tokens": 126,
+     "total_tokens": 686,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 63
+     }
+    }
+   }
+  },
+  {
+   "key": "9316a4c322572887b297f53261db6023f414d8cfead0f1fd9fd418735b16c7ab",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"这只是一次性的工作安排（今天处理博客项目），没有偏好、纠正或稳定事实值得长期记住，项目本身的信息也能从项目上下文直接得知。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 371,
+     "completion_tokens": 136,
+     "total_tokens": 507,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 92
+     }
+    }
+   }
+  },
+  {
+   "key": "73f41ba501d513e0d202092b20cacd217121df9f05518c0ed25586bc285dc0a9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户要求 blog 项目使用 npm 作为包管理器，不要换成其他包管理器。\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"这是用户对当前项目工具选择的明确偏好，属于长期有效的项目约定，值得记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 372,
+     "completion_tokens": 165,
+     "total_tokens": 537,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 85
+     }
+    }
+   }
+  },
+  {
+   "key": "f452d33ee505ee71f2c3d812f80429ef94c9bbf42d2c9709d08daaeddb4fe7e5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆是关于 blog 项目使用 npm 作为包管理器的偏好，与现有三条记忆（中文注释、住杭州、先结论后解释）均不重复也不冲突，属于全新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 382,
+     "completion_tokens": 84,
+     "total_tokens": 466,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21
+     }
+    }
+   }
+  },
+  {
+   "key": "10d23e14d0a77df513292402822967e5a036bafdb92bbaeedc69bcb170fe28d9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"rules\": [{\"from\": [3, 8], \"rule\": \"升级项目依赖前先验证构建和测试，若失败则回滚或锁定旧版本。\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 239,
+     "completion_tokens": 119,
+     "total_tokens": 358,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 79
+     }
+    }
+   }
+  },
+  {
+   "key": "c27ba8a2a3e1099827709e2346e7caafc9703d30fb971bd3d88fe0334e44b66c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户要求忘掉此前告知的居住地（住址）信息，不再保留该记忆\", \"kind\": \"forget\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"用户明确要求删除此前提供的住址信息，属于删除请求，需写入 forget 记录。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 375,
+     "completion_tokens": 170,
+     "total_tokens": 545,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 88
+     }
+    }
+   }
+  },
+  {
+   "key": "c88b5621fe53d5e5fe5d6ce841e30d2dba07d4751200cf2251a6ec3a3a27a327",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"DELETE\", \"target\": 4, \"content\": null, \"reason\": \"用户明确要求忘掉居住地信息，对应已有记忆 #4「用户住在杭州」，应删除该条。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 485,
+     "completion_tokens": 79,
+     "total_tokens": 564,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 32
+     }
+    }
+   }
+  },
+  {
+   "key": "bbf04370269f0c8afb547e907bfbae8b5943e2c903accbc2f531f4c67c57d842",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "安装依赖 装依赖 依赖安装 包管理器 项目依赖"
+    },
+    "usage": {
+     "prompt_tokens": 97,
+     "completion_tokens": 162,
+     "total_tokens": 259,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 147
+     }
+    }
+   }
+  },
+  {
+   "key": "d3c902f4b1bf12fa61b0cd37daf594a574e44c731a0e6d38409eb0af024f7624",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"6\": 0.9, \"10\": 0.2}}"
+    },
+    "usage": {
+     "prompt_tokens": 216,
+     "completion_tokens": 142,
+     "total_tokens": 358,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 121
+     }
+    }
+   }
+  },
+  {
+   "key": "810964a8b616b9c7db6e441299f0c2261d1bcebe62b2b0121b1a57ce77d53b90",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "在 shop-web 里用 bun 安装依赖即可：`bun install`（团队 11 月下旬已从 pnpm 切到 bun，别再用 pnpm）。"
+    },
+    "usage": {
+     "prompt_tokens": 170,
+     "completion_tokens": 63,
+     "total_tokens": 233,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "bcfc75f8a9438d4d01870ac7b46f918d643d830c2ab97116c77d624b59b50fb7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "React 19 升级 注意事项 兼容性 破坏性变更 依赖 包管理器"
+    },
+    "usage": {
+     "prompt_tokens": 104,
+     "completion_tokens": 300,
+     "total_tokens": 404,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 280
+     }
+    }
+   }
+  },
+  {
+   "key": "4c4d8db67b84f468d823bd36354f7e89c9737ecd91b4c95f0d16ceeae41e6764",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 0.9, \"6\": 0.4, \"1\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 247,
+     "completion_tokens": 208,
+     "total_tokens": 455,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 181
+     }
+    }
+   }
+  },
+  {
+   "key": "5979bcf5ac23c77149de1ca10f5c45b2a798bf05d717accbdff5a6dbc674fc3c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "React 19 移除了 `ReactDOM.render`、函数组件的 `defaultProps` 和 `propTypes`，`ref` 可直接作为 prop，且要求新版 JSX transform；升级前先确认 shop-web 里 react-router、UI 库等依赖已支持 19，并按你的经验规则先跑构建和测试，失败就回滚或锁旧版本。"
+    },
+    "usage": {
+     "prompt_tokens": 144,
+     "completion_tokens": 191,
+     "total_tokens": 335,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 109
+     }
+    }
+   }
+  },
+  {
+   "key": "11021fbab8950b96d064cbc48694d93e6a676c40e13bbedb6b8b207aeebea76c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "注释 语言 代码注释 编程语言 注释语法 规范"
+    },
+    "usage": {
+     "prompt_tokens": 97,
+     "completion_tokens": 229,
+     "total_tokens": 326,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 214
+     }
+    }
+   }
+  },
+  {
+   "key": "eb0bb417c47e18378191f66dd776981f08d425f2cbf0233b51db56c0a13f5f9c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"1\": 1, \"6\": 0, \"7\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 86,
+     "total_tokens": 320,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 63
+     }
+    }
+   }
+  },
+  {
+   "key": "5953cc5d7021d1ce1542ce359db6297ab3350d9114d96290464094093f174c15",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "中文。"
+    },
+    "usage": {
+     "prompt_tokens": 127,
+     "completion_tokens": 4,
+     "total_tokens": 131,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "046035d35f78686f4555c0002226fe0c1ef0ca3c22ff66ea9c97b596ab86a18b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "博客 安装依赖 包管理器 工具 npm yarn pnpm 依赖管理"
+    },
+    "usage": {
+     "prompt_tokens": 98,
+     "completion_tokens": 179,
+     "total_tokens": 277,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 162
+     }
+    }
+   }
+  },
+  {
+   "key": "2935f35b4f0d7486fe865c32ff69fbdaba6e60d7c91b90cedd67b396a2372bcd",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"9\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 148,
+     "completion_tokens": 43,
+     "total_tokens": 191,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 32
+     }
+    }
+   }
+  },
+  {
+   "key": "9c24ab6717b8727c0ea971362b93ec19d22c317977a8ef4842fd8d4d78db7c9e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "用 npm，这是 blog 项目约定的包管理器。"
+    },
+    "usage": {
+     "prompt_tokens": 134,
+     "completion_tokens": 13,
+     "total_tokens": 147,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "157a6f19c9042a474885c5987d4fa3757f56d1538db662e528d1506848a7a5b0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "用户 居住城市 常住地 所在地 住址 位置"
+    },
+    "usage": {
+     "prompt_tokens": 96,
+     "completion_tokens": 245,
+     "total_tokens": 341,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 230
+     }
+    }
+   }
+  },
+  {
+   "key": "46913fffac255435d16e70f83fa0a8aa2f553f49d4614ab35209ed640b818547",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#1\": 0, \"#7\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 166,
+     "completion_tokens": 64,
+     "total_tokens": 230,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 46
+     }
+    }
+   }
+  },
+  {
+   "key": "16d83d4269e74519c7555aa1a651c78898ecf80dd622719d4db98f061727c1fc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我不知道——对话里没有关于你所在城市的信息，你可以直接告诉我。"
+    },
+    "usage": {
+     "prompt_tokens": 86,
+     "completion_tokens": 44,
+     "total_tokens": 130,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  }
+ ]
+}

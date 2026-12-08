@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-08",
+  "calls": 17
+ },
+ "items": [
+  {
+   "key": "fe69628f1dd4c753ec775e2377f6d39ba74a31d27689339da432ec6241d75f2a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"小林\", \"relation\": \"就职于\", \"object\": \"A公司\", \"valid_at\": \"2026-09-01\"}, {\"subject\": \"小林\", \"relation\": \"职位\", \"object\": \"前端\", \"valid_at\": \"2026-09-01\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 225,
+     "completion_tokens": 300,
+     "total_tokens": 525,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 230
+     }
+    }
+   }
+  },
+  {
+   "key": "43fcf71dadcc1e728db929d6b95f6b75f09135e0ae0c788998dcd6caa1fc9c5b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"小林\", \"relation\": \"就职于\", \"object\": \"B公司\", \"valid_at\": \"2026-10-01\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 237,
+     "completion_tokens": 120,
+     "total_tokens": 357,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 80
+     }
+    }
+   }
+  },
+  {
+   "key": "764206e6321f8a645defa28ef65215296fe3d114f5496ae3806033ca6dbdf851",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"invalidates\": [1]}"
+    },
+    "usage": {
+     "prompt_tokens": 172,
+     "completion_tokens": 217,
+     "total_tokens": 389,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 209
+     }
+    }
+   }
+  },
+  {
+   "key": "047cb53977bb2c736098773ef345a1426ffc5a1b8ca9fc95ea7dce57c5eeb1e7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"B 公司的商城项目\", \"relation\": \"使用\", \"object\": \"pnpm\", \"valid_at\": \"2026-12-01\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 242,
+     "total_tokens": 476,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 200
+     }
+    }
+   }
+  },
+  {
+   "key": "dc33fce43811f569e702cceaacc0eb9e1622f161609775341b0a870bdf09137f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"invalidates\": []}"
+    },
+    "usage": {
+     "prompt_tokens": 174,
+     "completion_tokens": 102,
+     "total_tokens": 276,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 95
+     }
+    }
+   }
+  },
+  {
+   "key": "b615445a04fad4100a63f95230b257e1ac41ded4a72f2c8a8f342bc7abe6c194",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"B 公司的商城项目\", \"relation\": \"使用\", \"object\": \"bun\", \"valid_at\": \"2026-12-03\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 240,
+     "completion_tokens": 143,
+     "total_tokens": 383,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 101
+     }
+    }
+   }
+  },
+  {
+   "key": "7eb85f3963d82974927c09bd656b9b4c1302ec1a49fb94c8817cab411519673f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"invalidates\":[4]}"
+    },
+    "usage": {
+     "prompt_tokens": 197,
+     "completion_tokens": 315,
+     "total_tokens": 512,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 308
+     }
+    }
+   }
+  },
+  {
+   "key": "829e8e4541cfc3c8cff8b338035b5ffdfc6be3853fef44bc0177a6eec176b15f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "小林现在在B公司工作。"
+    },
+    "usage": {
+     "prompt_tokens": 140,
+     "completion_tokens": 70,
+     "total_tokens": 210,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    }
+   }
+  },
+  {
+   "key": "077b159aa5249466d3291fc419dc545c1f1f6fc014b2a627140c097af4e9022c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "小林现在在B公司工作。"
+    },
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 56,
+     "total_tokens": 167,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48
+     }
+    }
+   }
+  },
+  {
+   "key": "b28db1d13219eeaab0da9520552b89a8c87feac4188e4af50b6e80819ecfd8d2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "2026年9月中旬，小林在A公司工作。"
+    },
+    "usage": {
+     "prompt_tokens": 127,
+     "completion_tokens": 133,
+     "total_tokens": 260,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 120
+     }
+    }
+   }
+  },
+  {
+   "key": "679525c0ebfb2251f0fbf517dcd11062b06432f1dcfe8b73f0980f0e62c9fe15",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，事实中没有提供小林在2026年9月中旬的工作信息。"
+    },
+    "usage": {
+     "prompt_tokens": 119,
+     "completion_tokens": 177,
+     "total_tokens": 296,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 161
+     }
+    }
+   }
+  },
+  {
+   "key": "6b7142fcc3346801d4e8d592d95dff26599f20d13533fa3be2a64803f1d017b1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "2026年10月20日，小林在B公司工作。"
+    },
+    "usage": {
+     "prompt_tokens": 131,
+     "completion_tokens": 92,
+     "total_tokens": 223,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 77
+     }
+    }
+   }
+  },
+  {
+   "key": "7360ebb80d95d375c00a120aeb498b718ea448374e9a2d1ad61943ec219e9be5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，因为事实中没有提供小林在2026年10月20日的工作信息。"
+    },
+    "usage": {
+     "prompt_tokens": 123,
+     "completion_tokens": 396,
+     "total_tokens": 519,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 377
+     }
+    }
+   }
+  },
+  {
+   "key": "782a5327bab2fb8bcae5c62dc47afcb00e89f022def82095182ea1586ba2adc1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "12 月 2 日，B 公司的商城项目使用 pnpm 装依赖。"
+    },
+    "usage": {
+     "prompt_tokens": 150,
+     "completion_tokens": 195,
+     "total_tokens": 345,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 174
+     }
+    }
+   }
+  },
+  {
+   "key": "8bb53f680dfac7e4204accfd406e1215cc7bcfaad69e5cb0947ed3df72523b90",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道。"
+    },
+    "usage": {
+     "prompt_tokens": 120,
+     "completion_tokens": 290,
+     "total_tokens": 410,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 287
+     }
+    }
+   }
+  },
+  {
+   "key": "b13138736c94f89225c077642f71e0334a5fdcc86a18e16457194ff88771e7df",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "小林于2026年10月20日在B公司工作。"
+    },
+    "usage": {
+     "prompt_tokens": 132,
+     "completion_tokens": 119,
+     "total_tokens": 251,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 105
+     }
+    }
+   }
+  },
+  {
+   "key": "cd9fc29b02c356128511c43864943f51e3bdea5f284103cc54008ee3abb8acec",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "2026年10月20日那天，小林在A公司工作。"
+    },
+    "usage": {
+     "prompt_tokens": 139,
+     "completion_tokens": 100,
+     "total_tokens": 239,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 84
+     }
+    }
+   }
+  }
+ ]
+}

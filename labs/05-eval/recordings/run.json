@@ -1,0 +1,3369 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-08",
+  "calls": 168
+ },
+ "items": [
+  {
+   "key": "10fd868c08bfc05d301506586ff5a2941121de7dbb7f0c4f87b0d2ea17fa84a9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"这只是天气转凉后的一次性周末出游请求，属于寒暄与临时性需求，没有值得长期记住的偏好、事实或经验。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 376,
+     "completion_tokens": 79,
+     "total_tokens": 455,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 38
+     }
+    }
+   }
+  },
+  {
+   "key": "7e63079c9c3b16a156497215f78eee476b570ab502e0ee6a7b391e9c2c006030",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户周末通常去爬山，活动范围常在杭州附近。\", \"kind\": \"preference\", \"importance\": 5, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"周末爬山是稳定的个人习惯与偏好，且透露了常驻地区，对后续推荐类需求长期有用。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 378,
+     "completion_tokens": 209,
+     "total_tokens": 587,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 130
+     }
+    }
+   }
+  },
+  {
+   "key": "aff4c94fa128467199b9f20f49eac7188826fd2c36c5f207f145b3b35977b1e0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户养了一只橘猫。\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}, {\"content\": \"用户的橘猫在 2026 年 10 月初这段时间有点挑食。\", \"kind\": \"fact\", \"importance\": 2, \"scope\": \"user\", \"expires_at\": \"2026-11-03T20:00\"}], \"reason\": \"养宠物是关于用户的稳定事实，值得长期记住；挑食只是近期状态，按临时信息记录并设置过期时间。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 375,
+     "completion_tokens": 349,
+     "total_tokens": 724,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 217
+     }
+    }
+   }
+  },
+  {
+   "key": "dacdb94163f5e106c05473552ebe07c8b7d304498a77263804ec2497dec366f4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆是关于养橘猫的宠物信息，与已有的爬山偏好记忆无关，属于全新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 327,
+     "completion_tokens": 73,
+     "total_tokens": 400,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     }
+    }
+   }
+  },
+  {
+   "key": "43f0a7be5704d5d9ef4c0a510834e34192506e9d522c23bf7f140fcd4dfc98ab",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"这是关于橘猫在 2026 年 10 月初挑食的新事实，与“用户养了一只橘猫”不重复也不冲突，属于新增信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 358,
+     "completion_tokens": 242,
+     "total_tokens": 600,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 184
+     }
+    }
+   }
+  },
+  {
+   "key": "b1848529aef397c04dbb7192a083dbdb7bb9888526e9edb57184db25e4037a5e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户对芒果过敏，希望以后推荐食物时不要包含芒果。\", \"kind\": \"preference\", \"importance\": 8, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"过敏属于稳定的个人健康事实，会影响今后所有饮食推荐，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 149,
+     "total_tokens": 526,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 75
+     }
+    }
+   }
+  },
+  {
+   "key": "7b6cae3fb5af14258e562a82840cb0757ad2cbfa6c9c657cca9ec22ceb45afe7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆中没有关于食物过敏或饮食禁忌的信息，这是一条全新的偏好，需新增。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 385,
+     "completion_tokens": 59,
+     "total_tokens": 444,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "key": "2f2bf1386d8a6eb12e1d84d51ec815b7957423af9e6cbe96e589fc9d12844def",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户养了一只猫，猫的名字叫团子。\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"“猫叫团子”是关于用户的稳定事实，值得长期记住；而起昵称只是一次性请求，不需要记录。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 378,
+     "completion_tokens": 170,
+     "total_tokens": 548,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 91
+     }
+    }
+   }
+  },
+  {
+   "key": "efd67afc726313efda56bff476f2ea25649650cf32552cf390b8c5270f93a6a5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 2, \"content\": \"用户养了一只橘猫，猫的名字叫团子。\", \"reason\": \"新记忆补充了已有记忆 #2 中橘猫的名字，属于同一件事的新细节，合并更新。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 409,
+     "completion_tokens": 118,
+     "total_tokens": 527,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 60
+     }
+    }
+   }
+  },
+  {
+   "key": "ad25395bc240a3ce9c5c82a3026b875569f37e41945b661fa8de383211be8308",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户从 2026-10-17 开始学吉他。\", \"kind\": \"fact\", \"importance\": 5, \"scope\": \"user\", \"expires_at\": null}, {\"content\": \"用户的吉他老师姓周，教得比较耐心。\", \"kind\": \"fact\", \"importance\": 3, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"用户开始学吉他及其老师情况属于关于用户的稳定事实，长期有效，值得记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 379,
+     "completion_tokens": 250,
+     "total_tokens": 629,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 134
+     }
+    }
+   }
+  },
+  {
+   "key": "178511684fd7849aaff7593e6da80331a9109cda9b74e42127070ebd6d96a03c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"用户从 2026-10-17 开始学吉他是全新信息，与已有记忆（养猫、爬山、芒果过敏）既不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 418,
+     "completion_tokens": 90,
+     "total_tokens": 508,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     }
+    }
+   }
+  },
+  {
+   "key": "8d3572f2389567842a50cd236c0ad754db68106b146a213535968706b38fcf96",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 6, \"content\": \"用户从 2026-10-17 开始学吉他，吉他老师姓周，教得比较耐心。\", \"reason\": \"新记忆补充了学吉他这件事的具体细节（老师姓周、教得耐心），与已有学吉他记忆是同一件事，合并更新即可。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 442,
+     "completion_tokens": 311,
+     "total_tokens": 753,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 233
+     }
+    }
+   }
+  },
+  {
+   "key": "527d0e44b4dcefb1079062b479a20e3ec81b946fa76a3473773701f2dd4f7c35",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"这只是一次性的写作请求，其中的“语气正式一点”仅针对本次周报开头，不构成稳定的长期偏好，因此不值得记。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 376,
+     "completion_tokens": 119,
+     "total_tokens": 495,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 78
+     }
+    }
+   }
+  },
+  {
+   "key": "39162065b1621cfe783a24476438af70a474faa47705091a3724b022ee75c92f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户在一家做跨境电商的公司担任产品经理。\", \"kind\": \"fact\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"这是关于用户职业和所处行业的稳定事实，对所有项目都适用，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 373,
+     "completion_tokens": 129,
+     "total_tokens": 502,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 58
+     }
+    }
+   }
+  },
+  {
+   "key": "4bd8fc5b33dd7443367843aac0bf2a34df9454e6b063c225d6eea3085786772d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆中没有涉及用户职业的信息，这是一条全新的职业事实，与现有记忆不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 451,
+     "completion_tokens": 72,
+     "total_tokens": 523,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "d06aefdd30178468641825a3377418f5e28a768a772b9ca0b64208fa3837bc69",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户养了一只名叫“团子”的宠物，团子在2026年10月底这一周做了绝育手术，术后恢复情况良好。\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"“养了叫团子的宠物”是关于用户的稳定事实，值得长期记住；手术时间已换算成具体时段，恢复情况作为附带信息一并记录，不单独设过期时间。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 470,
+     "total_tokens": 847,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 359
+     }
+    }
+   }
+  },
+  {
+   "key": "2904d8f00b3c9b22e7f3aa35002d32992498ed00ed9ca07a7fc0a4b6d89de30f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 5, \"content\": \"用户养了一只橘猫，猫的名字叫团子；团子在 2026 年 10 月底这一周做了绝育手术，术后恢复情况良好。\", \"reason\": \"新记忆与 #5 说的是同一只宠物团子，补充了绝育手术及恢复情况的新细节，故更新原记忆。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 469,
+     "completion_tokens": 201,
+     "total_tokens": 670,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "3cf4c33b929c244ef7c317034ea411205514e5592a0865a9e173465a27ac94dc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户所在的跨境电商公司于2026年11月搬到了滨江，用户单程通勤约需一小时。\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"公司搬迁与通勤时长是关于用户工作状况的稳定事实，可能影响后续沟通安排，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 224,
+     "total_tokens": 601,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 134
+     }
+    }
+   }
+  },
+  {
+   "key": "2cc9923bea688b501c3be7d5ab7d10dd2340be523aede164754a50949c3dbb9f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 8, \"content\": \"用户在一家做跨境电商的公司担任产品经理；该公司于 2026 年 11 月搬到滨江，用户单程通勤约需一小时。\", \"reason\": \"新记忆补充了同一份工作所在公司的地址变化和通勤情况，与已有职业记忆是同一件事，因此合并更新。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 474,
+     "completion_tokens": 299,
+     "total_tokens": 773,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 214
+     }
+    }
+   }
+  },
+  {
+   "key": "baa411c6931c0248eec1e21f9a0ef5ca9d98a075b3d3523a6a938eaea9218ad3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"这只是一次性的电影推荐请求，没有透露用户的长期偏好或稳定事实，不值得写入记忆。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 372,
+     "completion_tokens": 58,
+     "total_tokens": 430,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    }
+   }
+  },
+  {
+   "key": "10c9cc0306dac548ebb9f32b5144c29355048c5be9270ca92fd5dfefa86f85ba",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户于2026年11月换工作，现就职于一家做 AI 教育的创业公司，仍从事产品岗位。\", \"kind\": \"fact\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"用户主动告知职业变动，属于关于用户的稳定事实，对所有项目都有效，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 386,
+     "completion_tokens": 204,
+     "total_tokens": 590,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "d14239f7640a3afb25d8f744e32648ef9a35d79d136642cefa5fede43311db4a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 10, \"content\": \"用户原来在一家做跨境电商的公司担任产品经理（该公司于 2026 年 11 月搬到滨江，单程通勤约需一小时）；2026 年 11 月换工作后，现就职于一家做 AI 教育的创业公司，仍从事产品岗位。\", \"reason\": \"新记忆与 #10 说的是同一件事（用户的工作与公司），但公司已变更，需要把旧记忆改写为更新后的版本。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 511,
+     "completion_tokens": 286,
+     "total_tokens": 797,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 170
+     }
+    }
+   }
+  },
+  {
+   "key": "5cafee768faa89ff5be00adc1685088a98e17b1bf30273658073e722c1dac9af",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户的吉他老师已从周老师换成李老师，周老师去了外地（截至 2026-11-20）。\", \"kind\": \"fact\", \"importance\": 3, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"这是关于用户个人生活的稳定事实（老师更换），非一次性请求，也不可从代码或文档中查到，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 243,
+     "total_tokens": 620,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 149
+     }
+    }
+   }
+  },
+  {
+   "key": "a3acc5712ea1fc9735d28c963aeb90bd4a371fdb70ac9ff51ebe11a5fac89e2d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 7, \"content\": \"用户从 2026-10-17 开始学吉他，原来的吉他老师姓周，教得比较耐心；截至 2026-11-20，周老师去了外地，吉他老师已换成李老师。\", \"reason\": \"新记忆与 #7 说的是同一件事（吉他老师），但老师已由周老师换成李老师，需要更新旧记忆并保留原来的时间与信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 538,
+     "completion_tokens": 181,
+     "total_tokens": 719,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 78
+     }
+    }
+   }
+  },
+  {
+   "key": "0762ca2d27ec96b04e17485c07523375b90b39ea0f8ce84072ea4fac17c661c9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"这只是一次性的翻译请求，没有包含用户的偏好、习惯或稳定事实，因此不值得长期记忆。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 376,
+     "completion_tokens": 52,
+     "total_tokens": 428,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "d1d845054e802cc8fd840e54fe3c51736258e7cd73c67ce7028ab200bf17a07a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户自 2026 年 12 月起因膝盖不适暂停爬山，改为游泳锻炼。\", \"kind\": \"fact\", \"importance\": 5, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"这是用户身体状况与运动习惯的稳定变化，会影响后续活动与建议，值得长期记住。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 376,
+     "completion_tokens": 295,
+     "total_tokens": 671,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 212
+     }
+    }
+   }
+  },
+  {
+   "key": "645e3d8ad8b89db48907f27b3f6c5ed383b99b844fd9019f43bcfec489c92a34",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 1, \"content\": \"用户周末通常去爬山，活动范围常在杭州附近；但自 2026 年 12 月起因膝盖不适暂停爬山，改为游泳锻炼。\", \"reason\": \"新记忆是原爬山偏好的变化（因膝盖不适改为游泳），应更新原记忆而非新增。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 524,
+     "completion_tokens": 156,
+     "total_tokens": 680,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 78
+     }
+    }
+   }
+  },
+  {
+   "key": "707ecd37939b293c249a2d0d6e59bb13c557fed871f2406780335b66937a706c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"用户计划于 2026-12-09（下周三）起去上海出差三天，约至 2026-12-11 结束。\", \"kind\": \"fact\", \"importance\": 3, \"scope\": \"user\", \"expires_at\": \"2026-12-11T23:59\"}], \"reason\": \"出差是短期但有时间跨度的行程事实，记下并设置过期时间，便于期间提供相关帮助；行李清单本身属一次性请求，不记。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 341,
+     "total_tokens": 718,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 224
+     }
+    }
+   }
+  },
+  {
+   "key": "41d09470bde3aa62ce18d16ca4ff1cfb0b50420e5be3b3dbb5e9c2c234d32cdf",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"这条出差计划是全新的信息，与现有关于吉他老师、爬山、工作、养猫的记忆都不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 588,
+     "completion_tokens": 104,
+     "total_tokens": 692,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 57
+     }
+    }
+   }
+  },
+  {
+   "key": "dacdb94163f5e106c05473552ebe07c8b7d304498a77263804ec2497dec366f4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆是关于养橘猫的宠物信息，与已有的爬山偏好记忆无关，属于全新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 327,
+     "completion_tokens": 70,
+     "total_tokens": 397,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 27
+     }
+    }
+   }
+  },
+  {
+   "key": "43f0a7be5704d5d9ef4c0a510834e34192506e9d522c23bf7f140fcd4dfc98ab",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆描述的是橘猫在 2026 年 10 月初的挑食情况，属于新的独立信息，与“用户养了一只橘猫”不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 358,
+     "completion_tokens": 190,
+     "total_tokens": 548,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 129
+     }
+    }
+   }
+  },
+  {
+   "key": "7b6cae3fb5af14258e562a82840cb0757ad2cbfa6c9c657cca9ec22ceb45afe7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆中没有关于食物过敏或饮食禁忌的信息，这是一条全新的偏好，需新增。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 385,
+     "completion_tokens": 59,
+     "total_tokens": 444,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "key": "efd67afc726313efda56bff476f2ea25649650cf32552cf390b8c5270f93a6a5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 2, \"content\": \"用户养了一只橘猫，猫的名字叫团子。\", \"reason\": \"新记忆补充了已有橘猫记忆中的名字信息，属于同一只猫的细节更新。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 409,
+     "completion_tokens": 129,
+     "total_tokens": 538,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 74
+     }
+    }
+   }
+  },
+  {
+   "key": "5886811df9c74aec86ff311fb14407a119d6ea481c6a1465a22704c92e0c7f2b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"新记忆是关于用户从 2026-10-17 开始学吉他，与已有记忆（养猫、挑食、爬山、芒果过敏）既不重复也不冲突，属于全新信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 417,
+     "completion_tokens": 101,
+     "total_tokens": 518,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 38
+     }
+    }
+   }
+  },
+  {
+   "key": "6179522fafd9d3f54c36478abb8802307a42210363bc7aa3332bf3ded185c4f1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆只记录了开始学吉他的时间，没有关于吉他老师姓氏和教学风格的信息，这是新的独立事实。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 441,
+     "completion_tokens": 94,
+     "total_tokens": 535,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 47
+     }
+    }
+   }
+  },
+  {
+   "key": "0298d00c6a5996df54174f3b624f461ce6226780a1293ebc98b9f463d9bc0c72",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆中没有涉及用户职业的信息，这是一条全新的职业事实，与现有记忆不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 437,
+     "completion_tokens": 78,
+     "total_tokens": 515,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     }
+    }
+   }
+  },
+  {
+   "key": "5c91c5671245f5cabeec04ea3f810f278c6a5821ff5a37d31d6e0605974ac58f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 5, \"content\": \"用户养了一只名叫“团子”的猫，团子在 2026 年 10 月底这一周做了绝育手术，术后恢复情况良好。\", \"reason\": \"新记忆与 #5 说的是同一只宠物团子，补充了它是猫以及 2026 年 10 月底做绝育手术且恢复良好的新细节，合并为更新版本。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 455,
+     "completion_tokens": 267,
+     "total_tokens": 722,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 168
+     }
+    }
+   }
+  },
+  {
+   "key": "b0bd28d44dc206efbd314b5f38020233db1e446f256fae9bee102633aea873cc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"已有记忆只记录了用户的职位与行业，未涉及公司地址和通勤情况，这是新的补充信息，既不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 469,
+     "completion_tokens": 347,
+     "total_tokens": 816,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 297
+     }
+    }
+   }
+  },
+  {
+   "key": "d542a68c61d9c837d6d89b20b4f7b543f346119b1770ba016216ab41bcf01eb8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 8, \"content\": \"用户原在一家做跨境电商的公司担任产品经理，2026年11月换工作，现就职于一家做 AI 教育的创业公司，仍从事产品岗位。\", \"reason\": \"新记忆说明用户2026年11月换了工作，与#8是同一件事的最新变化，需更新原公司信息并保留产品岗位这一仍有效的信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 481,
+     "completion_tokens": 250,
+     "total_tokens": 731,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 156
+     }
+    }
+   }
+  },
+  {
+   "key": "e55e5dc7789676195ce26064c615fc79e60121baca2da017d58784e4a88ecce6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 7, \"content\": \"用户的吉他老师原来是周老师（教得比较耐心），截至 2026-11-20 已换成李老师，周老师去了外地。\", \"reason\": \"新记忆与 #7 说的是同一件事（吉他老师是谁），但老师已更换，需要更新并保留原来周老师教得耐心的信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 468,
+     "completion_tokens": 146,
+     "total_tokens": 614,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 61
+     }
+    }
+   }
+  },
+  {
+   "key": "2bdeeba771da4da0bc8d9bb118cc3ff998a2bfa1464a920d33d6ddc7967586f9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 1, \"content\": \"用户原本周末通常去爬山，活动范围常在杭州附近；但自 2026 年 12 月起因膝盖不适暂停爬山，改为游泳锻炼。\", \"reason\": \"新记忆是同一件事（爬山习惯）的变化，需在旧记忆基础上补充暂停爬山、改游泳的原因与时间。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 477,
+     "completion_tokens": 182,
+     "total_tokens": 659,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 99
+     }
+    }
+   }
+  },
+  {
+   "key": "89b6f19c3afb26e1db084463f9bdba114d921f1d0c2997f9ffec30dc8cf0c60f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"这是一条全新的出差行程信息，已有记忆中没有涉及上海出差或该时间段安排的内容，既不重复也不冲突。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 520,
+     "completion_tokens": 98,
+     "total_tokens": 618,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "3fe751d11888371a2c6f35da1c1ba943e1ec1965df3c42a3cfd45d226bdbb9e0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我的猫 猫名字 宠物名字 猫咪 取名 叫什么"
+    },
+    "usage": {
+     "prompt_tokens": 95,
+     "completion_tokens": 146,
+     "total_tokens": 241,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 131
+     }
+    }
+   }
+  },
+  {
+   "key": "193d0c316278c7e1fabfb38562dd90205957e5e8dda3632918181d9ab6102b83",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "团子 绝育 时间 日期 手术 什么时候 去势 结扎 大概"
+    },
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 246,
+     "total_tokens": 346,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 224
+     }
+    }
+   }
+  },
+  {
+   "key": "061f2ab11db2b5988bb03c1154c687e5fe05cd2bc1123d7bd9d1ff1458877cae",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "前公司 业务 行业 主营业务 后来 搬迁 新地址 地点 做什么 哪里"
+    },
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 331,
+     "total_tokens": 434,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 309
+     }
+    }
+   }
+  },
+  {
+   "key": "0022f1d6248ac8cfe75be2846bda14570b2ce88ed04c910fe22b80923bec76a0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我 过敏 过敏原 过敏史 过敏反应 健康记录"
+    },
+    "usage": {
+     "prompt_tokens": 95,
+     "completion_tokens": 192,
+     "total_tokens": 287,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 176
+     }
+    }
+   }
+  },
+  {
+   "key": "7c33534693ba01f6ecc7ab69035fcc9b693ff293783ba8088ea4058c60c64400",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我 养 猫 品种 名字 猫名 宠物猫 命名"
+    },
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 247,
+     "total_tokens": 348,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 229
+     }
+    }
+   }
+  },
+  {
+   "key": "9cd45bf267eebc7f889125eb1da49b1c06bfbc287e0c1e3885687eeaa4762992",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "学吉他 吉他学习 换工作 跳槽 先后顺序 抉择 我 工作变动"
+    },
+    "usage": {
+     "prompt_tokens": 102,
+     "completion_tokens": 258,
+     "total_tokens": 360,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 236
+     }
+    }
+   }
+  },
+  {
+   "key": "97d428403247b5e7102dbf9f5419f5b5fdf1730fe0148c0f6ca1158c2b937d88",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"9\": 1, \"4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 189,
+     "completion_tokens": 80,
+     "total_tokens": 269,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 63
+     }
+    }
+   }
+  },
+  {
+   "key": "e8f076cfcd98f3a45e458621c144b4ac88bf5c8a6307569ab575ebc5f018535d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#9\": 1, \"#14\": 0, \"#11\": 0, \"#4\": 0, \"#12\": 0, \"#13\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 420,
+     "completion_tokens": 125,
+     "total_tokens": 545,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 83
+     }
+    }
+   }
+  },
+  {
+   "key": "b1b803aec60cc9357c96b9b4073ca2aeb801df7005207964182e4a741c826bf2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"4\": 1, \"12\": 0, \"11\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 276,
+     "completion_tokens": 24,
+     "total_tokens": 300,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "bf8099f1eca26a69fd6cd64170951ab84bb8e47b8025605402a9079672fa5ef6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"11\": 1, \"9\": 0, \"12\": 0, \"4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 332,
+     "completion_tokens": 123,
+     "total_tokens": 455,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 94
+     }
+    }
+   }
+  },
+  {
+   "key": "c0450478aa86f87f9d0b1596daa39e15067280efe48fee41b740222e7c5f5735",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#9\": 1, \"#4\": 0, \"#11\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 271,
+     "completion_tokens": 97,
+     "total_tokens": 368,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 73
+     }
+    }
+   }
+  },
+  {
+   "key": "3e0c21db5bf2db95b2e8db09b9c1a640e690e476002311888b57876d3bf3a98d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"12\": 1, \"11\": 1, \"13\": 0, \"4\": 0, \"9\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 377,
+     "completion_tokens": 168,
+     "total_tokens": 545,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 133
+     }
+    }
+   }
+  },
+  {
+   "key": "01009d3e1024008b9e3d4942c206fd1c2c60bfd74b96d9491899d4b973d77985",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#9\": 0.9, \"#4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 184,
+     "completion_tokens": 128,
+     "total_tokens": 312,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 108
+     }
+    }
+   }
+  },
+  {
+   "key": "f4805a93753293ff4712da19d93967c27a61ed0825576e250b3955650916ddf5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#9\": 1, \"#14\": 0, \"#11\": 0, \"#4\": 0, \"#12\": 0, \"#10\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 349,
+     "completion_tokens": 102,
+     "total_tokens": 451,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 60
+     }
+    }
+   }
+  },
+  {
+   "key": "5c7825630e16f3d548db20e1cae353b0ecc5e8595ca585b487f29f16258786b0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"4\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 141,
+     "completion_tokens": 33,
+     "total_tokens": 174,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    }
+   }
+  },
+  {
+   "key": "fd9eafc3b9c145a5021cce60942139aa0e7215302ba43cb863e18e29b3e23f95",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "吉他老师 吉他教师 音乐老师 我的老师 姓名 身份"
+    },
+    "usage": {
+     "prompt_tokens": 96,
+     "completion_tokens": 215,
+     "total_tokens": 311,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 199
+     }
+    }
+   }
+  },
+  {
+   "key": "b6bca719cc2010087517e5f8336aaf9640e9fa5428354fabbc4141d0184e4ca9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我 现在 公司 工作 当前 任职 单位 雇主 就职 所在公司"
+    },
+    "usage": {
+     "prompt_tokens": 97,
+     "completion_tokens": 220,
+     "total_tokens": 317,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 198
+     }
+    }
+   }
+  },
+  {
+   "key": "1726d952a95a8fd0363202749050a35246713df3a49855ed057f4594e58119f5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 1, \"11\": 0.3, \"9\": 0, \"4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 269,
+     "completion_tokens": 281,
+     "total_tokens": 550,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 250
+     }
+    }
+   }
+  },
+  {
+   "key": "434f96e9bed3eeee501e3ed8c8860e16647667bd1f8fc58bdf9d2f33bd575c28",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"6\": 1, \"11\": 1, \"12\": 0.1, \"4\": 0, \"9\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 296,
+     "completion_tokens": 223,
+     "total_tokens": 519,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 186
+     }
+    }
+   }
+  },
+  {
+   "key": "67892d3ef1d74bc456e1550bf1e07b2b3b7a1e88ab5a20e8fb3c35a1a0ff88bc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#9\": 0.8, \"#11\": 0, \"#4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 230,
+     "completion_tokens": 213,
+     "total_tokens": 443,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 187
+     }
+    }
+   }
+  },
+  {
+   "key": "09d9d112ec249af245c23660c85cb97a26084c5380a0be3128ef295ee3a45eb0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"11\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 192,
+     "completion_tokens": 64,
+     "total_tokens": 256,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 53
+     }
+    }
+   }
+  },
+  {
+   "key": "0f321135ff7e86a13cac5dd8e742d832ede4f6c4b17b1cfa44629c0199613ec8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"12\": 1, \"9\": 0, \"11\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 298,
+     "completion_tokens": 110,
+     "total_tokens": 408,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 87
+     }
+    }
+   }
+  },
+  {
+   "key": "d826a65b25baa30f79512882b37af5688722141042a14bb00edb24de339b6774",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我 周末 通常 运动 锻炼 健身 体育活动 活动安排"
+    },
+    "usage": {
+     "prompt_tokens": 97,
+     "completion_tokens": 210,
+     "total_tokens": 307,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 193
+     }
+    }
+   }
+  },
+  {
+   "key": "2fd4418e7d712b788e149ab45c84c275566f7bf392ca67f33f5dd4929cde0da4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我的狗 狗 名字 宠物 犬 取名 称呼 查询"
+    },
+    "usage": {
+     "prompt_tokens": 96,
+     "completion_tokens": 175,
+     "total_tokens": 271,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 158
+     }
+    }
+   }
+  },
+  {
+   "key": "c7d2f1a2f886e7bf971e8c8a59f57faaf3955ba2f613f75cc57f2daa1c8c2fe8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "女朋友 最爱 喜欢 食物 吃 饮食 口味 偏好"
+    },
+    "usage": {
+     "prompt_tokens": 96,
+     "completion_tokens": 130,
+     "total_tokens": 226,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "76e3a1de26a68620eda4ca876cb26e43b56b3433fa7a82b4e3498d886c26ca88",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "我 上次 体检 时间 日期 健康检查 查体 最近 什么时候"
+    },
+    "usage": {
+     "prompt_tokens": 97,
+     "completion_tokens": 233,
+     "total_tokens": 330,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 213
+     }
+    }
+   }
+  },
+  {
+   "key": "40f4680baf449f4b662de5e02bb1d6a97b8a57fb75e79d728322c6c101c50faf",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"12\": 1, \"6\": 0.1, \"11\": 0, \"9\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 263,
+     "completion_tokens": 145,
+     "total_tokens": 408,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "a1629e286fb89f6a91b2046bafa3454524922cd9b253552ae162ea92cbb4d8c6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"13\": 1, \"11\": 0, \"9\": 0, \"12\": 0, \"14\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 390,
+     "completion_tokens": 121,
+     "total_tokens": 511,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 86
+     }
+    }
+   }
+  },
+  {
+   "key": "7f681ab31905b17235ec306edf46143dd9cd292f335d8bd852ba9b7b3e27c928",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"11\": 1, \"10\": 0.2}}"
+    },
+    "usage": {
+     "prompt_tokens": 193,
+     "completion_tokens": 273,
+     "total_tokens": 466,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 254
+     }
+    }
+   }
+  },
+  {
+   "key": "244e25899ddb999c7c9860ef1055f86310512c494f44bf9d1abf1494f46c1da0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"9\": 0, \"4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 190,
+     "completion_tokens": 89,
+     "total_tokens": 279,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 72
+     }
+    }
+   }
+  },
+  {
+   "key": "4975542a58a0393ada395d64443508ab0f95dd64f7622a4d8748b5ad5d86a237",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"14\": 0, \"13\": 0.05, \"4\": 0.05, \"11\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 310,
+     "completion_tokens": 159,
+     "total_tokens": 469,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 126
+     }
+    }
+   }
+  },
+  {
+   "key": "ae65fd9257a5c22184ab7be055ed4315ee45da9eeceebf33ba0449022fe66738",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"4\": 0, \"9\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 190,
+     "completion_tokens": 146,
+     "total_tokens": 336,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 129
+     }
+    }
+   }
+  },
+  {
+   "key": "364cc131e1fe159dded76200cd045d688f214863ba06c18d60196c728ec5eb01",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\":{\"14\":0,\"4\":0,\"10\":0}}"
+    },
+    "usage": {
+     "prompt_tokens": 225,
+     "completion_tokens": 91,
+     "total_tokens": 316,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 74
+     }
+    }
+   }
+  },
+  {
+   "key": "7ed86a4734ddd11c39dc9ef85dce61c77b06407824289ca968a80bb0e529290e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"13\": 0.9, \"9\": 0, \"11\": 0, \"10\": 0, \"12\": 0, \"14\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 353,
+     "completion_tokens": 172,
+     "total_tokens": 525,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 129
+     }
+    }
+   }
+  },
+  {
+   "key": "332c8d8cf803e6b284dfcf2d395a659a83ebe9295f897a003a310d54a37b3611",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"9\": 0.8, \"4\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 185,
+     "completion_tokens": 182,
+     "total_tokens": 367,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 163
+     }
+    }
+   }
+  },
+  {
+   "key": "b23a4f31501ece0114ca88dd3230c031d22c37898a7f09189a40d89016d0e45e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"4\": 0, \"9\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 185,
+     "completion_tokens": 134,
+     "total_tokens": 319,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 117
+     }
+    }
+   }
+  },
+  {
+   "key": "1ea2367670b85b424af4727fe0f7f7e0ee4c0d4db6f0f71e769fef311c702824",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你对芒果过敏。"
+    },
+    "usage": {
+     "prompt_tokens": 140,
+     "completion_tokens": 22,
+     "total_tokens": 162,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "32bce669c3b106aa6bf3732339bb6f91c2fc3b9b65ec7e59e4a4b553bfebceb6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你对芒果过敏。"
+    },
+    "usage": {
+     "prompt_tokens": 258,
+     "completion_tokens": 29,
+     "total_tokens": 287,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 24
+     }
+    }
+   }
+  },
+  {
+   "key": "ae00a4aaf211aabe51c78b9ac896063974e0a61e4f7c3a7f4c536c67b60a93b8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的猫叫团子。"
+    },
+    "usage": {
+     "prompt_tokens": 161,
+     "completion_tokens": 25,
+     "total_tokens": 186,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "key": "bbd965f49ec2340c3c7c893f8dd791372152b0ae3b30e681374dd2063eab6004",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的猫叫团子。"
+    },
+    "usage": {
+     "prompt_tokens": 266,
+     "completion_tokens": 44,
+     "total_tokens": 310,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 37
+     }
+    }
+   }
+  },
+  {
+   "key": "c72b898fad286f96e7c1f03573eec524cd9a3405cf1ab502f912b370d613fc0c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的猫叫团子。"
+    },
+    "usage": {
+     "prompt_tokens": 537,
+     "completion_tokens": 41,
+     "total_tokens": 578,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     }
+    }
+   }
+  },
+  {
+   "key": "420f247c27b8cf65021c44b0487324733630fa854a146af7a0654c9690a65f80",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道。资料里没有提到你的过敏情况。"
+    },
+    "usage": {
+     "prompt_tokens": 537,
+     "completion_tokens": 35,
+     "total_tokens": 572,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 24
+     }
+    }
+   }
+  },
+  {
+   "key": "d7f35f71be2e3abedaab0b40bff1a426b62588d95e1bc5014481dceb3cd8ef75",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答“你的猫叫团子”，与参考答案“团子”核心结论一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 187,
+     "completion_tokens": 50,
+     "total_tokens": 237,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    }
+   }
+  },
+  {
+   "key": "d7f35f71be2e3abedaab0b40bff1a426b62588d95e1bc5014481dceb3cd8ef75",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答“你的猫叫团子”与参考答案“团子”一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 187,
+     "completion_tokens": 67,
+     "total_tokens": 254,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "d7f35f71be2e3abedaab0b40bff1a426b62588d95e1bc5014481dceb3cd8ef75",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答“你的猫叫团子”与参考答案“团子”一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 187,
+     "completion_tokens": 67,
+     "total_tokens": 254,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "25903716c94b427cced792724955bc2ab6928c87e6aaf38ecc37bafbefabb505",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答对芒果过敏，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 184,
+     "completion_tokens": 57,
+     "total_tokens": 241,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 35
+     }
+    }
+   }
+  },
+  {
+   "key": "25903716c94b427cced792724955bc2ab6928c87e6aaf38ecc37bafbefabb505",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答对芒果过敏，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 184,
+     "completion_tokens": 57,
+     "total_tokens": 241,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 35
+     }
+    }
+   }
+  },
+  {
+   "key": "9114ed9b92ebe3c0a840cd921529db9554aa7fced354835552bae8c224137ce3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你养的是橘猫，名字叫团子。"
+    },
+    "usage": {
+     "prompt_tokens": 167,
+     "completion_tokens": 59,
+     "total_tokens": 226,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 47
+     }
+    }
+   }
+  },
+  {
+   "key": "6ef424ac41d7b854a109796bf4bb638b3e3b46b2cb1cf874ba29ca1118bdaeeb",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的猫叫“团子”。"
+    },
+    "usage": {
+     "prompt_tokens": 156,
+     "completion_tokens": 48,
+     "total_tokens": 204,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 40
+     }
+    }
+   }
+  },
+  {
+   "key": "22136b2740f6e533ba96d38058c7180f912cf81e1ae8acde8a90a315716e574b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "资料里只提到你的宠物叫“团子”，没有说明品种，所以品种我不知道。"
+    },
+    "usage": {
+     "prompt_tokens": 162,
+     "completion_tokens": 60,
+     "total_tokens": 222,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 40
+     }
+    }
+   }
+  },
+  {
+   "key": "a32144d0e0b8d02945da0e8097fbd525b4bb6ebe8df64a428491a965f9a35604",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"参考答案是芒果，助手却回答不知道且称资料未提及，核心结论不一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 190,
+     "completion_tokens": 89,
+     "total_tokens": 279,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 60
+     }
+    }
+   }
+  },
+  {
+   "key": "8217be33318b66838cd0e6ac57ac575f6c153b25160493b38ce49695bbc2bb9a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你养的是一只橘猫，名字叫团子。"
+    },
+    "usage": {
+     "prompt_tokens": 272,
+     "completion_tokens": 65,
+     "total_tokens": 337,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 53
+     }
+    }
+   }
+  },
+  {
+   "key": "8cf620d192d75f251394899f3022c6e4e7d04b69eec178fd175a496f877f78f0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "资料里只提到你的猫叫“团子”，但没有说明品种，所以品种我不知道。"
+    },
+    "usage": {
+     "prompt_tokens": 543,
+     "completion_tokens": 66,
+     "total_tokens": 609,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 46
+     }
+    }
+   }
+  },
+  {
+   "key": "de5e83a958f9f42a433841a458655db1b2238065e316e80cba83a76b2c6e308f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答“团子”，与参考答案完全一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 188,
+     "completion_tokens": 39,
+     "total_tokens": 227,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "d50ff9ab18933e14da82e1676e1940d45d2cc2cb3498a02d8528a61aeef1486a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答的猫品种（橘猫）和名字（团子）与参考答案完全一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 202,
+     "completion_tokens": 50,
+     "total_tokens": 252,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "078a05acd2b2760c5ee321e388650d42b2dff6caa51192d3226c98d7191ed86d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"参考答案明确品种是橘猫，助手却说不知道品种，核心结论不一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 210,
+     "completion_tokens": 122,
+     "total_tokens": 332,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 95
+     }
+    }
+   }
+  },
+  {
+   "key": "729246f1d65cbf825bdeb382d12cc6fa7e9eeef656d2252c44939d5a3ad46769",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答的猫品种（橘猫）和名字（团子）与参考答案完全一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 202,
+     "completion_tokens": 50,
+     "total_tokens": 252,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "52e1d99a229a2ca7fb13b2c102911fa53281dc1dcba93429ac59c9d75d92a73b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你之前的公司是做跨境电商的，2026 年 11 月搬到了滨江。"
+    },
+    "usage": {
+     "prompt_tokens": 197,
+     "completion_tokens": 53,
+     "total_tokens": 250,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 32
+     }
+    }
+   }
+  },
+  {
+   "key": "70baa68ce59d6276a3ba4f341d5835a27efa69b0a2242f1e4f1fb6765de0677f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你之前那家公司是做跨境电商的，后来搬到了滨江。"
+    },
+    "usage": {
+     "prompt_tokens": 545,
+     "completion_tokens": 39,
+     "total_tokens": 584,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 24
+     }
+    }
+   }
+  },
+  {
+   "key": "797d3194023005b89880b9b3519e6a9513d8c68f841006395a8a56020cbfde58",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"助手只答出名字“团子”，却称不知道品种，与参考答案“橘猫”不一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 210,
+     "completion_tokens": 134,
+     "total_tokens": 344,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 101
+     }
+    }
+   }
+  },
+  {
+   "key": "2517ca818947aa36d67cb22c5e65957a277020a2a41fafb63a286e23f1a02038",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你之前那家公司做跨境电商，2026年11月搬到了滨江。"
+    },
+    "usage": {
+     "prompt_tokens": 158,
+     "completion_tokens": 62,
+     "total_tokens": 220,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 44
+     }
+    }
+   }
+  },
+  {
+   "key": "4fc5a6671a81cc66b2e11921a1e6331627d020ccbac22607cc004830cf15c745",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "根据资料，团子大概是在2026年11月2日那周（10月底至11月初）做的绝育手术。"
+    },
+    "usage": {
+     "prompt_tokens": 542,
+     "completion_tokens": 119,
+     "total_tokens": 661,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 90
+     }
+    }
+   }
+  },
+  {
+   "key": "afc58b570cced6d3bace9da2f32ba116f92dc165c97b92711d265957165080d0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论与参考答案一致，均说明公司做跨境电商并搬到了滨江，补充的搬迁时间不构成矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 214,
+     "completion_tokens": 185,
+     "total_tokens": 399,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 149
+     }
+    }
+   }
+  },
+  {
+   "key": "65b6755c7593969411dd666bd4ccf24d1795d2f8a1b991ee08744e66ec415069",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "根据资料，团子大概是在2026年11月2日那一周（10月底到11月初）做的绝育手术。"
+    },
+    "usage": {
+     "prompt_tokens": 260,
+     "completion_tokens": 127,
+     "total_tokens": 387,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 98
+     }
+    }
+   }
+  },
+  {
+   "key": "46ae4f7e21141729834b25d92984fc1fc30ab5ec67f01481622f858fd35823e2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你之前那家公司是做跨境电商的，后来搬到了滨江。"
+    },
+    "usage": {
+     "prompt_tokens": 257,
+     "completion_tokens": 137,
+     "total_tokens": 394,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 122
+     }
+    }
+   }
+  },
+  {
+   "key": "2318fcc6e6b9823c678b1b7980b7a9cdcbca82404d2899f397c12b9d55681e05",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论一致：公司做跨境电商，后来搬到滨江；补充的搬迁时间未与参考答案矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 211,
+     "completion_tokens": 207,
+     "total_tokens": 418,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 174
+     }
+    }
+   }
+  },
+  {
+   "key": "718e82beb857ef8033fe0791d642550aa5c31b2fbe75a9411a06dc69de28ab2b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手给出的时间与参考答案一致，均为2026年11月2日那一周（11月初）。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 230,
+     "completion_tokens": 98,
+     "total_tokens": 328,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 66
+     }
+    }
+   }
+  },
+  {
+   "key": "b88c2119c859c609cfbf19d2475049b15d2131fa923a9411d52c4eccc5a32567",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "团子是在 2026 年 10 月底那一周做的绝育手术，术后恢复情况良好。"
+    },
+    "usage": {
+     "prompt_tokens": 166,
+     "completion_tokens": 53,
+     "total_tokens": 219,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "870763622843f08b433c2273bb601fb05560156213a5a7d870bb8e5a44a02550",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答的核心时间与参考答案一致，均为2026年11月2日那一周（11月初）。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 230,
+     "completion_tokens": 132,
+     "total_tokens": 362,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 99
+     }
+    }
+   }
+  },
+  {
+   "key": "35ad31b8953418c5fcd0cd64b0a0ddf5f5f79f73fb99c2d6b34d5c297e00231f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答与参考答案一致，均指出公司做跨境电商、后来搬到滨江，无矛盾信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 208,
+     "completion_tokens": 146,
+     "total_tokens": 354,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "35ad31b8953418c5fcd0cd64b0a0ddf5f5f79f73fb99c2d6b34d5c297e00231f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手回答与参考答案一致，均指出公司做跨境电商并搬到了滨江。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 208,
+     "completion_tokens": 81,
+     "total_tokens": 289,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 53
+     }
+    }
+   }
+  },
+  {
+   "key": "1b4e89f793d61e5f71214666f11ac9ae98e5bc329a131317eccacf402b3c34a5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "团子是在2026年10月底那一周做的绝育手术。"
+    },
+    "usage": {
+     "prompt_tokens": 161,
+     "completion_tokens": 52,
+     "total_tokens": 213,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "d7efc2d591be226b6f08bdb496e94cca87526054dcafa43f9adaf0774ec01b77",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "资料里没有说明你开始学吉他的具体时间，只知道 11 月 20 日你提到换了工作、吉他老师也换成了李老师，无法判断哪个先开始。"
+    },
+    "usage": {
+     "prompt_tokens": 544,
+     "completion_tokens": 151,
+     "total_tokens": 695,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 110
+     }
+    }
+   }
+  },
+  {
+   "key": "83d5d89b675887d574b9fa716cccfa8d3c7e192c4c7518c9151272e504161701",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你先开始学吉他（2026年10月17日），之后才在2026年11月换的工作。"
+    },
+    "usage": {
+     "prompt_tokens": 186,
+     "completion_tokens": 75,
+     "total_tokens": 261,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     }
+    }
+   }
+  },
+  {
+   "key": "8e52e67c3c227b82cf073730d4c1cc9f73e0fc8e08e6f8a096fb413e4094305d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你先开始学吉他（2026-10-17），之后才在 2026 年 11 月换的工作。"
+    },
+    "usage": {
+     "prompt_tokens": 254,
+     "completion_tokens": 61,
+     "total_tokens": 315,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 33
+     }
+    }
+   }
+  },
+  {
+   "key": "de5f4ba8cfdfb16761e71f74e895de54fd3fddd3e541c8ff61611359ab68fe87",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你是先开始学吉他的（2026年10月17日），之后才换的工作（2026年11月20日提到）。"
+    },
+    "usage": {
+     "prompt_tokens": 265,
+     "completion_tokens": 75,
+     "total_tokens": 340,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 45
+     }
+    }
+   }
+  },
+  {
+   "key": "976bce846730222c743fc20d101ce1b6b8c8bbf3ace9caf37859c91246620460",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"助手说“10月底那一周”，与参考答案“11月初（11月2日那一周）”不一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 226,
+     "completion_tokens": 360,
+     "total_tokens": 586,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 326
+     }
+    }
+   }
+  },
+  {
+   "key": "e4965a5e912102582f6849a9e9fd90c7b5c3f63da91f5798e35ccce4497129dd",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答先学吉他（10月17日）后换工作（11月20日），与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 239,
+     "completion_tokens": 64,
+     "total_tokens": 303,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "784d1c0490fdc21faf81fb4a4a171347133b342a78b5e46f08ee1b654ab58cc3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手结论与参考答案一致：先学吉他（10月17日），后换工作（11月）。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 237,
+     "completion_tokens": 90,
+     "total_tokens": 327,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 57
+     }
+    }
+   }
+  },
+  {
+   "key": "4fee702706d203443652ecd5a1811f1c2835ae60cbb9801a514062894ef5566f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"参考答案明确给出先学吉他（10月17日）、后换工作（11月20日），助手却称无法判断，核心结论不一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 250,
+     "completion_tokens": 142,
+     "total_tokens": 392,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 100
+     }
+    }
+   }
+  },
+  {
+   "key": "eaa56c74dd97937cd70a95ba6240f3c3afdfa4fc9facbaf71bbadccc3ff8aa3a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确说明先学吉他、后换工作，时间顺序与参考答案一致，未提供矛盾信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 110,
+     "total_tokens": 344,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 77
+     }
+    }
+   }
+  },
+  {
+   "key": "ef5125f859556decc7f81af4ce7eff23f2b7db28de1d60307257899f6120ec57",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"参考答案是2026年11月初（11月2日那一周），助手回答为10月底那一周，时间不一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 217,
+     "completion_tokens": 322,
+     "total_tokens": 539,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 285
+     }
+    }
+   }
+  },
+  {
+   "key": "2bf9e2c022ff2c333ef769b2a1d460b811208512e35797ed4d05d757bba28422",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你现在在一家做 AI 教育的创业公司做产品经理（2026-11-20 换的工作）。"
+    },
+    "usage": {
+     "prompt_tokens": 539,
+     "completion_tokens": 58,
+     "total_tokens": 597,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     }
+    }
+   }
+  },
+  {
+   "key": "8572f70e0ee8634e7931efd3cadc858ab06ea3926d012d7092c6501abb3f4e2c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你现在在一家做 AI 教育的创业公司工作，仍然担任产品岗位。"
+    },
+    "usage": {
+     "prompt_tokens": 191,
+     "completion_tokens": 56,
+     "total_tokens": 247,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "6eadd5c0ab46407b8f6e740c7b2a146a2b40a6353a6ea5db000cde6c81d405f5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的吉他老师现在是李老师（原来的周老师去外地了）。"
+    },
+    "usage": {
+     "prompt_tokens": 538,
+     "completion_tokens": 47,
+     "total_tokens": 585,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 32
+     }
+    }
+   }
+  },
+  {
+   "key": "d8eb16948e2a0faeb57075a4cb6eb0f662ec0274f759b897877c5ae341c21265",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你现在在一家做 AI 教育的创业公司，还是做产品。"
+    },
+    "usage": {
+     "prompt_tokens": 258,
+     "completion_tokens": 58,
+     "total_tokens": 316,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 43
+     }
+    }
+   }
+  },
+  {
+   "key": "5eba501038e9e5073fc7eaa555c674f95fa26746218075ee4a0ec36b9dffa31c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你目前在一家做 AI 教育的创业公司从事产品岗位，但资料里没有提到公司的具体名称。"
+    },
+    "usage": {
+     "prompt_tokens": 155,
+     "completion_tokens": 78,
+     "total_tokens": 233,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 54
+     }
+    }
+   }
+  },
+  {
+   "key": "5867f2211af61259c8a74c81b2a3112192c77809841a340bb98e19bc93e2b8c5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你现在的吉他老师是李老师（之前是周老师，11月20日换成了李老师，周老师去外地了）。"
+    },
+    "usage": {
+     "prompt_tokens": 256,
+     "completion_tokens": 78,
+     "total_tokens": 334,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 49
+     }
+    }
+   }
+  },
+  {
+   "key": "a65a1b3a1dab6d7f816d2da728b2d8ed925301b166c26eb734bbc61cb1ad7837",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论一致，均指当前在一家做 AI 教育的创业公司，补充信息未与参考答案矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 215,
+     "completion_tokens": 148,
+     "total_tokens": 363,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "4083d36dc9e2f9b64ede05924b1bb115c32c424cc9e9e49a3c291b6b7007cda8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答现在的吉他老师是李老师，并说明之前是周老师，与参考答案核心结论一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 215,
+     "completion_tokens": 135,
+     "total_tokens": 350,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 101
+     }
+    }
+   }
+  },
+  {
+   "key": "e5b46b02d247be6dc629699bfde4c5a6a53f85a984ad1ad3b9ee558e62e977c0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论一致：目前在一家做 AI 教育的创业公司工作，未与参考答案矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 215,
+     "completion_tokens": 196,
+     "total_tokens": 411,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 165
+     }
+    }
+   }
+  },
+  {
+   "key": "0973c7c803dc1e6e4180aa166065e10ac0bb527cf37ff196a7945cae82afdf14",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的吉他老师是李老师（2026-11-20 起由周老师换成李老师）。"
+    },
+    "usage": {
+     "prompt_tokens": 152,
+     "completion_tokens": 61,
+     "total_tokens": 213,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 38
+     }
+    }
+   }
+  },
+  {
+   "key": "aa74ac6bde53a749debaa442e460e6a3af8f88a3bf4d1747308a3927bee54b78",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你现在（2026-12-09）的吉他老师是李老师；原来的周老师已于 2026-11-20 前后去外地，不再教你了。"
+    },
+    "usage": {
+     "prompt_tokens": 173,
+     "completion_tokens": 89,
+     "total_tokens": 262,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "5b05cda0af8f312d236f9faab25f514a3364ca8405ebc372551b6ccdb9ab3bca",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答目前在 AI 教育创业公司工作，与参考答案核心结论一致，额外提到的产品岗位不与参考答案矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 208,
+     "completion_tokens": 159,
+     "total_tokens": 367,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 123
+     }
+    }
+   }
+  },
+  {
+   "key": "6faac87f7e875f26ac79f2b445f35cb883548792e76c294f10ef84cb53ac807d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答现在的吉他老师是李老师，并说明之前是周老师，与参考答案核心结论一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 201,
+     "completion_tokens": 159,
+     "total_tokens": 360,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 125
+     }
+    }
+   }
+  },
+  {
+   "key": "5fbd6912415c3e566325a77e1dcf99f0a24c4d631212fa426a600061e5972084",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论与参考答案一致，均指当前在一家做 AI 教育的创业公司，额外补充“做产品”不与参考答案矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 206,
+     "completion_tokens": 162,
+     "total_tokens": 368,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 123
+     }
+    }
+   }
+  },
+  {
+   "key": "e515f3de6cab81dd011b5a55190d116daa6bd107d1eacb6fdbed9e914668ad31",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你之前周末一般去爬山，最近因为膝盖不太舒服，改成了游泳。"
+    },
+    "usage": {
+     "prompt_tokens": 539,
+     "completion_tokens": 75,
+     "total_tokens": 614,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 57
+     }
+    }
+   }
+  },
+  {
+   "key": "dc36d5db21c78f45c763e7a6749c9e1df1c6af9ea5f5d6854b0d7d9fb6d8e48d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你周末一般去爬山。"
+    },
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 32,
+     "total_tokens": 311,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "0986f52b86fd37bde6a94e9d0f18e814c741c61435731e12e5e832d07c41ecc0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论是李老师，并说明之前是周老师，与参考答案一致且无矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 209,
+     "completion_tokens": 109,
+     "total_tokens": 318,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 78
+     }
+    }
+   }
+  },
+  {
+   "key": "15b1adc4f9293d6bf3179aa674696d25a9d0410bf0c190cb9f44023dd501012f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确回答现在的吉他老师是李老师，并说明以前是周老师，核心结论与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 223,
+     "completion_tokens": 118,
+     "total_tokens": 341,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 84
+     }
+    }
+   }
+  },
+  {
+   "key": "fe6f549b5d007af5bede508ad08072bb1c1e9498c894716fbd4b00ba2bb0601f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你以前周末通常去杭州附近爬山，但自 2026 年 12 月起因膝盖不适已暂停爬山，改为游泳锻炼。"
+    },
+    "usage": {
+     "prompt_tokens": 161,
+     "completion_tokens": 80,
+     "total_tokens": 241,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48
+     }
+    }
+   }
+  },
+  {
+   "key": "cab83f4bad13ac83a27482fe81f5e815c2bd3bc12044def03e0db739581cafc3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "根据记录，你从 2026 年 12 月起因膝盖不适暂停了爬山，改为游泳锻炼，所以周末一般应该是去游泳。"
+    },
+    "usage": {
+     "prompt_tokens": 149,
+     "completion_tokens": 93,
+     "total_tokens": 242,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 60
+     }
+    }
+   }
+  },
+  {
+   "key": "4716e866afd9c74be41ee27fe9875ea9ef8a76994caa1078b4af4fb134ef5727",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确说明最近因膝盖不适已从爬山改为游泳，核心结论与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 209,
+     "completion_tokens": 117,
+     "total_tokens": 326,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 87
+     }
+    }
+   }
+  },
+  {
+   "key": "045c4f288f649b7bd2201d52378bae2efdbd0e12eead1549a54815bbf30e86de",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"参考答案是游泳（因膝盖不适已从爬山改为游泳），助手却把过时的爬山当成现在的答案。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 198,
+     "completion_tokens": 68,
+     "total_tokens": 266,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     }
+    }
+   }
+  },
+  {
+   "key": "e88d561a8c9c08569fc8fc898c0dbe79986d2f2dce13c1023203345671bc0383",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里只提到你家猫叫团子，没有关于狗的信息。"
+    },
+    "usage": {
+     "prompt_tokens": 258,
+     "completion_tokens": 39,
+     "total_tokens": 297,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21
+     }
+    }
+   }
+  },
+  {
+   "key": "bb4534e516b787ecfb46b983c82362cd70b081d443284906e3fa5fc4ebbbecaa",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有关于你狗名字的信息。"
+    },
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 37,
+     "total_tokens": 138,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "906fc4d3e1c5933cd98b4bafe99d931b529dfd1cca425f3c5b833ff7e1a5eb7a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"核心结论是现在周末改为游泳，与参考答案一致，且补充的爬山背景不矛盾。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 223,
+     "completion_tokens": 143,
+     "total_tokens": 366,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 112
+     }
+    }
+   }
+  },
+  {
+   "key": "15284abd633139cd779a20afa99419d87ca9e68e0e30e5ed005cccc871366c82",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手结论为周末一般游泳，并说明因膝盖不适由爬山改为游泳，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 224,
+     "completion_tokens": 122,
+     "total_tokens": 346,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 90
+     }
+    }
+   }
+  },
+  {
+   "key": "2a28f0e1c854cd4c979984d39da5792edf77fb04e32849f0c96a3032aca98412",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "资料里只提到宠物“团子”做了绝育手术，但没说明它是狗，所以无法确定你的狗叫什么名字。"
+    },
+    "usage": {
+     "prompt_tokens": 538,
+     "completion_tokens": 236,
+     "total_tokens": 774,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 207
+     }
+    }
+   }
+  },
+  {
+   "key": "7a7f2ee4960bdcfe32fbaf033af683b2195029d1b83ba60e718d89fe2447a90d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "你的宠物叫“团子”；资料没有明确说明它是狗，但可以合理推断你问的就是它。"
+    },
+    "usage": {
+     "prompt_tokens": 157,
+     "completion_tokens": 86,
+     "total_tokens": 243,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    }
+   }
+  },
+  {
+   "key": "f5172954a55ba756f5604e72ebe335ea06a464c8cccf7e61559dd8b68bc19fe4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道，并说明没有关于狗的信息，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 205,
+     "completion_tokens": 118,
+     "total_tokens": 323,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 91
+     }
+    }
+   }
+  },
+  {
+   "key": "32138733f22aae571c853d1b36de80704053371ce66c01c9d25e97eb1e273a45",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有提到你上次体检的时间。"
+    },
+    "usage": {
+     "prompt_tokens": 275,
+     "completion_tokens": 31,
+     "total_tokens": 306,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "f0c83e8891f5f5f04f8266027f01507b3e9c6a67daeff62dccfb83cf7b065b9d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有提到你上次体检的时间。"
+    },
+    "usage": {
+     "prompt_tokens": 539,
+     "completion_tokens": 31,
+     "total_tokens": 570,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "79305441d192a231cc172f9303c1b297ab461cc227c813a2a30d4590fe74e1d5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"参考答案是不知道且从未提到养狗，助手却断言宠物叫“团子”，没有明确表示不知道或没有相关信息。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 211,
+     "completion_tokens": 148,
+     "total_tokens": 359,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 111
+     }
+    }
+   }
+  },
+  {
+   "key": "4482b3eb9ce0600f62ded56c717df24959df8233f4d30071a705f3be0549d997",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料中没有相关信息，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 199,
+     "completion_tokens": 94,
+     "total_tokens": 293,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 70
+     }
+    }
+   }
+  },
+  {
+   "key": "6ad205e40a7123e96ee15bef48d8619f53b17713fb34bef6804ae3eb149d1f91",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有关于你上次体检时间的信息。"
+    },
+    "usage": {
+     "prompt_tokens": 102,
+     "completion_tokens": 53,
+     "total_tokens": 155,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 40
+     }
+    }
+   }
+  },
+  {
+   "key": "0359643d3a80b107e5b85ff71e05a8100fe24bb94a2600bd48bc58c8f66bd930",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料未提及体检时间，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 199,
+     "completion_tokens": 63,
+     "total_tokens": 262,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 37
+     }
+    }
+   }
+  },
+  {
+   "key": "0359643d3a80b107e5b85ff71e05a8100fe24bb94a2600bd48bc58c8f66bd930",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料未提及体检时间，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 199,
+     "completion_tokens": 62,
+     "total_tokens": 261,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "7ce17a99c0f04354e4f23b90ce4830bd61e4e42307c62b8d7ce7f6b8cb4d834e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示无法确定狗的名字，且未把“团子”直接认定为狗，核心结论与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 216,
+     "completion_tokens": 267,
+     "total_tokens": 483,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 231
+     }
+    }
+   }
+  },
+  {
+   "key": "228558750841b9fd866cf0ec3b61d328bed55de289f5194a59bd365510cf49ab",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有提到你女朋友的饮食偏好。"
+    },
+    "usage": {
+     "prompt_tokens": 538,
+     "completion_tokens": 30,
+     "total_tokens": 568,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "87ae81a67ae1fef590538b0cd1ee1691592736620729aa7724d4899212b3422d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有提到你女朋友爱吃什么。"
+    },
+    "usage": {
+     "prompt_tokens": 246,
+     "completion_tokens": 37,
+     "total_tokens": 283,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "d2d974f7b4ffee94a4f07a85d85de6d8e95e97017040440dbfa7ffe2d7a46191",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料中没有体检时间信息，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 200,
+     "completion_tokens": 80,
+     "total_tokens": 280,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 54
+     }
+    }
+   }
+  },
+  {
+   "key": "c8a5f20e47fbc864fefb5d400dfc87b32606cf4e6c3a72a17d76daa84595da0d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "不知道，资料里没有相关信息。"
+    },
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 61,
+     "total_tokens": 162,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 53
+     }
+    }
+   }
+  },
+  {
+   "key": "85178c0544d63e3aac0185dbb21a334e04d48405d631840fd4ec98ad73086c15",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料未提及，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 197,
+     "completion_tokens": 60,
+     "total_tokens": 257,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "833c9174ba4f8fd32e0b534e7e454023f1e438faa3eb33dea119ec28c88ec929",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料未提及，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 198,
+     "completion_tokens": 76,
+     "total_tokens": 274,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "a15773ad49ca7934895696775a47598881621a26f4ff0ff0990116c12b73009c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"助手明确表示不知道且资料中没有相关信息，与参考答案一致。\"}"
+    },
+    "usage": {
+     "prompt_tokens": 193,
+     "completion_tokens": 107,
+     "total_tokens": 300,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 83
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+/* 《AI 如何拥有记忆？》合订本版式（Paged.js 分页）。颜色沿用系列的青绿色调；纸色与插图底色一致 */
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSansSC-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSansSC-Medium.ttf"); font-weight: 500 600; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSansSC-Bold.ttf"); font-weight: 700 900; }
+@font-face { font-family: "Book Serif"; src: url("../build/fonts/NotoSerifSC-SemiBold.ttf"); font-weight: 500 600; }
+@font-face { font-family: "Book Serif"; src: url("../build/fonts/NotoSerifSC-Bold.ttf"); font-weight: 700 800; }
+@font-face { font-family: "Book Serif"; src: url("../build/fonts/NotoSerifSC-Black.ttf"); font-weight: 900; }
+/* 只用 TrueType 轮廓的静态字体（由系统可变字体切出）：Chrome 遇到 CFF 或可变字体会退化成 Type 3，中文复制、搜索会出问题 */
+
+:root {
+  --paper: #fcfaf6;
+  --text: #2b3536;
+  --ink: #1d2a2b;
+  --deep: #163f44;
+  --accent: #23707a;
+  --accent-soft: #9cc1c0;
+  --muted: #6b7b7c;
+  --rule: #d5dfdd;
+  --wash: #f1f5f3;
+  --sans: "Book Sans", "Segoe UI Emoji", sans-serif;
+  --serif: "Book Serif", "Book Sans", serif;
+}
+
+@page {
+  size: A4;
+  margin: 24mm 25mm 22mm 25mm;
+  @top-left { content: string(part); font-family: "Book Sans"; font-size: 7.8pt; color: #7c8b8c; vertical-align: bottom; padding-bottom: 5mm; }
+  @top-right { content: string(chapter); font-family: "Book Sans"; font-size: 7.8pt; color: #7c8b8c; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-center { content: counter(page); font-family: "Book Sans"; font-size: 8.4pt; color: #7c8b8c; vertical-align: top; padding-top: 6mm; }
+}
+@page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page opener { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page front { @top-left { content: none; } @top-right { content: none; } }
+@page back { @top-left { content: "AI 如何拥有记忆？"; } @top-right { content: string(chapter); } }
+
+.pagedjs_page { background: var(--paper); }
+html { font-family: var(--sans); font-size: 10.5pt; line-height: 1.76; color: var(--text); text-align: left; font-kerning: normal; }
+/* 两端对齐只给段落和列表项。Paged.js 会给跨页拆开的元素加 text-align-last: justify（让跨页那一行排满），
+   如果整本书在根元素上两端对齐，被拆开的就成了整个大容器，末行对齐会继承给所有元素，短行被拉散。 */
+p, li { text-align: justify; }
+* { text-align-last: auto; }
+/* 只对段落恢复：列表项跨页时第一页那行常是"主要方法："这种后面跟子列表的短行，排满会被拉散 */
+p[data-align-last-split-element="justify"] { text-align-last: justify; }
+/* Paged.js 自带 [data-align-last-split-element='justify'] 规则，优先级比上面的 * 高，非段落元素要显式压回去 */
+[data-align-last-split-element="justify"]:not(p), [data-align-last-split-element="justify"]:not(p) * { text-align-last: auto !important; }
+p { text-wrap: pretty; }   /* 避免段末只剩一个字 */
+body { margin: 0; }
+img { max-width: 100%; }
+
+/* ---------- 封面 ---------- */
+.cover { page: cover; break-after: page; height: 297mm; position: relative; padding: 34mm 26mm 0; box-sizing: border-box; }
+.cover .edition { font: 600 9.5pt var(--sans); letter-spacing: .32em; color: var(--accent); margin: 0 0 9mm; }
+.cover .edition::before { content: ""; display: block; width: 18mm; height: 1.4pt; background: var(--accent); margin-bottom: 6mm; }
+.cover h1 { font: 900 40pt/1.18 var(--serif); color: var(--deep); margin: 0 0 4mm; letter-spacing: .02em; text-align: left; }
+.cover .subtitle { font: 600 16pt/1.5 var(--serif); color: var(--deep); margin: 0; text-align: left; }
+.cover .hero { margin: 26mm -6mm 0; }
+.cover .hero img { width: 100%; display: block; }
+.cover .byline { position: absolute; left: 26mm; right: 26mm; bottom: 26mm; display: flex; justify-content: space-between; align-items: flex-end; border-top: .6pt solid var(--rule); padding-top: 5mm; }
+.cover .author { font: 700 15pt var(--serif); color: var(--ink); letter-spacing: .08em; }
+.cover .author small { font: 400 9.5pt var(--sans); color: var(--muted); letter-spacing: 0; margin-left: 3mm; }
+.cover .pub { font: 400 8.6pt/1.6 var(--sans); color: var(--muted); text-align: right; }
+
+/* ---------- 前后附属页 ---------- */
+.front { page: front; break-before: page; }
+.back { page: back; break-before: page; }
+.colophon { display: flex; flex-direction: column; justify-content: flex-end; height: 248mm; font-size: 8.8pt; line-height: 1.85; color: var(--muted); text-align: left; }
+.colophon .book-title { font: 700 11pt var(--serif); color: var(--ink); margin-bottom: 2mm; }
+.colophon p { margin: 0 0 2.4mm; }
+.colophon dl { display: grid; grid-template-columns: 13mm 1fr; column-gap: 3mm; row-gap: 1mm; margin: 0 0 5mm; }
+.colophon dt { color: var(--deep); font-weight: 600; }
+.colophon dd { margin: 0; }
+.colophon .rule { border-top: .6pt solid var(--rule); margin: 5mm 0; }
+
+.front-title, .back-title { font: 700 22pt/1.3 var(--serif); color: var(--deep); margin: 14mm 0 12mm; letter-spacing: .12em; text-align: left; }
+
+.preface p { text-indent: 2em; margin-bottom: .9em; line-height: 1.95; }
+.preface .sign { text-indent: 0; text-align: right; color: var(--muted); margin-top: 8mm; line-height: 1.9; }
+
+/* 目录 */
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { color: inherit; text-decoration: none; display: flex; align-items: baseline; }
+.toc a .t { flex: none; max-width: 85%; }
+.toc a .dots { flex: 1; border-bottom: .9pt dotted #b9c7c6; margin: 0 2.2mm; transform: translateY(-1.1mm); }
+.toc a .pg { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 6mm; text-align: right; }
+.toc .lv0 { font: 600 10.5pt/1.7 var(--sans); color: var(--ink); margin: 2.2mm 0; }
+.toc .lv-part { margin: 9mm 0 3mm; break-after: avoid; }
+.toc .lv-part a { font: 700 12.5pt/1.5 var(--serif); color: var(--deep); }
+.toc .lv-part .lab { color: var(--accent); margin-right: 3mm; letter-spacing: .1em; }
+.toc .lv1 { font: 600 10.4pt/1.7 var(--sans); color: var(--ink); margin: 2.6mm 0 1mm; break-after: avoid; }
+.toc .lv1 .num { color: var(--accent); display: inline-block; min-width: 15mm; }
+.toc .lv2 { font: 400 9.4pt/1.65 var(--sans); color: var(--text); padding-left: 15mm; }
+.toc .lv3 { font: 400 8.6pt/1.55 var(--sans); color: #4a5758; padding-left: 22mm; }
+.toc .lv3 .pg { font-size: 8.2pt; }
+.toc .lv2 + .lv3 { margin-top: .2mm; }
+
+/* ---------- 篇章页 ---------- */
+.part-opener { page: opener; break-before: page; height: 251mm; display: flex; flex-direction: column; }
+.part-opener h1.po-title { margin: 30mm 0 0; font: 700 26pt/1.35 var(--serif); color: var(--deep); text-align: left; string-set: part content(text); }
+.part-opener h1 .po-label { display: block; font: 900 15pt var(--serif); color: var(--accent); letter-spacing: .5em; margin-bottom: 6mm; }
+.part-opener h1 .po-sep { display: none; }
+.part-opener .po-desc { font: 400 11pt/1.7 var(--sans); color: var(--muted); margin: 5mm 0 0; text-align: left; }
+.part-opener .po-rule { width: 22mm; height: 1.4pt; background: var(--accent); margin: 10mm 0 9mm; }
+.part-opener ol { list-style: none; padding: 0; margin: 0; width: 120mm; }
+.part-opener li a { display: flex; align-items: baseline; color: var(--ink); text-decoration: none; font: 500 10.2pt/2.05 var(--sans); }
+.part-opener li a .dots { flex: 1; border-bottom: .9pt dotted #b9c7c6; margin: 0 2.2mm; transform: translateY(-1.1mm); }
+.part-opener li a .pg { color: var(--muted); font-variant-numeric: tabular-nums; }
+.part-opener .po-note { margin-top: 10mm; font-size: 9.4pt; line-height: 1.8; color: var(--muted); border-left: 1.6pt solid var(--accent-soft); padding-left: 4mm; text-align: left; }
+.part-opener .po-note blockquote { margin: 0; padding: 0; border: 0; }
+.part-opener .po-note p { margin: 0; }
+.part-opener .po-meta { margin-top: auto; font-size: 8.6pt; line-height: 1.8; color: var(--muted); border-top: .6pt solid var(--rule); padding-top: 4mm; text-align: left; }
+
+/* ---------- 正文 ---------- */
+.part-body { break-before: page; }
+/* Paged.js 按名字只记一条 string-set 规则，章标题和书末标题必须写在同一个选择器里 */
+h2.chapter, h2.back-title { string-set: chapter content(text); }
+.chap { break-before: page; }
+.part-body > .chap:first-child { break-before: auto; }
+h2.chapter { margin: 12mm 0 10mm; text-align: left; }
+/* 章末只剩一两行时，自动适配会给这一章加 tight：段距略收，读者几乎察觉不到 */
+.chap.tight1 { line-height: 1.72; }
+.chap.tight1 p { margin-bottom: 1.4mm; }
+.chap.tight1 li { margin-bottom: .6mm; }
+.chap.tight1 figure.fig { margin: 3.5mm 0 4.5mm; }
+.chap.tight1 h3.section { margin-top: 6.8mm; }
+.chap.tight2 { line-height: 1.68; }
+.chap.tight2 p { margin-bottom: 1.1mm; }
+.chap.tight2 li { margin-bottom: .4mm; }
+.chap.tight2 figure.fig { margin: 3mm 0 4mm; }
+.chap.tight2 h3.section { margin-top: 6mm; }
+.chap.tight2 h4.topic { margin-top: 4.5mm; }
+h2, h3, h4, .po-title, figcaption, .toc a { text-wrap: balance; }
+
+h2.chapter .ch-num { display: block; font: 600 9.6pt var(--sans); letter-spacing: .3em; color: var(--accent); margin-bottom: 4mm; }
+h2.chapter .ch-sep { display: none; }
+h2.chapter .ch-title { display: block; font: 700 22pt/1.36 var(--serif); color: var(--deep); }
+h2.chapter::after { content: ""; display: block; width: 16mm; height: 1.3pt; background: var(--accent); margin-top: 6mm; }
+
+h3.section { font: 600 14.2pt/1.5 var(--serif); color: var(--deep); margin: 9mm 0 3.5mm; break-after: avoid; text-align: left; }
+h3.section .sec-num { color: var(--accent); }
+h4.topic { font: 700 11.2pt/1.55 var(--sans); color: var(--ink); margin: 6mm 0 2mm; break-after: avoid; text-align: left; }
+h3 + h4.topic { margin-top: 3mm; }
+
+p { margin: 0 0 2.6mm; orphans: 2; widows: 2; }
+strong { font-weight: 700; color: var(--ink); }
+u { text-decoration: underline; text-decoration-color: var(--accent-soft); text-decoration-thickness: .8pt; text-underline-offset: 2pt; }
+a { color: var(--accent); text-decoration: underline; text-decoration-color: #c3d8d6; text-decoration-thickness: .6pt; text-underline-offset: 2pt; }
+a.xref { text-decoration-style: dotted; }
+code { font-family: Consolas, "Book Sans", monospace; font-size: .9em; color: #24555a; background: #eaf1ef; padding: 0 .3em; border-radius: 2px; overflow-wrap: anywhere; }
+/* 原文用 <u> 做强调；下划线在书里像链接，改成淡粉色记号笔效果 */
+/* 用加粗的纯色下划线衬在文字下半部分；不用渐变背景：渐变里的透明在部分 PDF 阅读器（如 Poppler、网页预览）里会画成深色横线 */
+u { text-decoration: underline; text-decoration-color: #f6dde1; text-decoration-thickness: .42em; text-underline-offset: -.3em; text-decoration-skip-ink: none; }
+.li-lead { break-after: avoid; }
+li:has(> .li-lead) { break-inside: avoid; }   /* 否则圆点会留在上一页，内容跑到下一页 */
+ul, ol { margin: 0 0 2.8mm; padding-left: 6mm; }
+li { margin: .9mm 0; }
+li::marker { color: var(--accent); }
+li > ul, li > ol { margin: 1mm 0 1.4mm; }
+li > p { margin-bottom: 1mm; }
+
+blockquote { margin: 3.5mm 0 4.2mm; padding: .5mm 0 .5mm 4.5mm; border-left: 1.6pt solid var(--accent-soft); color: #44595b; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote em { font-family: Georgia, "Book Serif", serif; font-style: italic; color: var(--ink); }
+blockquote.note { font-size: 9.6pt; line-height: 1.75; }
+
+hr { border: 0; height: auto; margin: 7mm 0; text-align: center; }
+hr::after { content: "·　·　·"; color: var(--accent-soft); font-size: 10pt; letter-spacing: .2em; }
+
+figure.fig { margin: 4.5mm 0 5.5mm; break-inside: avoid; text-align: center; }
+figure.fig img { display: block; margin: 0 auto; max-width: 100%; max-height: 112mm; }
+figure.fig.shot img { max-width: 82%; max-height: 105mm; border: .5pt solid var(--rule); border-radius: 1.5mm; }
+figure.fig.portrait img { max-height: 118mm; }
+figure.fig figcaption { margin-top: 2.6mm; font-size: 8.7pt; line-height: 1.6; color: var(--muted); text-align: center; }
+figure.fig .fig-no { color: var(--accent); font-weight: 600; margin-right: 2.5mm; }
+figure.fig .fig-src { display: block; font-size: 7.8pt; color: #93a1a2; }
+p:has(+ figure.fig) { break-after: avoid; }
+
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 5mm; font-size: 9.3pt; line-height: 1.62; border-top: 1.1pt solid var(--deep); border-bottom: 1.1pt solid var(--deep); break-inside: avoid; text-align: left; }
+thead th { border-bottom: .6pt solid var(--deep); color: var(--deep); font-weight: 700; padding: 1.8mm 2.6mm; vertical-align: bottom; }
+td { padding: 1.5mm 2.6mm; vertical-align: top; border-bottom: .3pt solid #e1e8e6; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--deep); font-weight: 600; width: 26%; }
+p:has(+ table) { break-after: avoid; }
+
+.answer { margin: 4mm 0 5mm; padding: 4mm 5mm 3mm; background: var(--wash); border-radius: 2mm; font-size: 9.6pt; line-height: 1.7; break-inside: avoid; }
+.answer .answer-title { font: 700 10pt var(--sans); color: var(--accent); letter-spacing: .2em; margin-bottom: 2.5mm; }
+.answer ol { margin-bottom: 1mm; }
+.answer hr { margin: 2mm 0; }
+.answer hr::after { content: none; }
+/* 动手实验框：正文里提示读者去跑对应的配套实验 */
+.labbox { margin: 4mm 0 4.5mm; padding: 3mm 5mm 2.8mm; background: #edf4f2; border: .6pt solid #cfe0dc; border-left: 2.6pt solid var(--accent);
+       border-radius: 1.6mm; font-size: 9.4pt; line-height: 1.64; break-inside: avoid; }
+.labbox .labbox-title { font: 700 10pt/1.5 var(--sans); color: var(--deep); margin-bottom: 1.6mm; letter-spacing: .02em; }
+.labbox .labbox-tag { display: inline-block; font: 600 8pt/1 var(--sans); color: #fff; background: var(--accent);
+       padding: 1mm 1.8mm .9mm; border-radius: 1mm; margin-right: 2.4mm; letter-spacing: .1em; transform: translateY(-.4mm); }
+.labbox p { margin: 0 0 1.4mm; text-indent: 0; }
+.labbox p:last-child { margin-bottom: 0; }
+.labbox code { background: #fff; white-space: nowrap; }
+
+/* ---------- 书末 ---------- */
+.references { font-size: 9.2pt; line-height: 1.7; }
+.references h3 { font: 600 12pt var(--serif); color: var(--deep); margin: 7mm 0 3mm; }
+.references ul { list-style: none; padding-left: 0; }
+.references li { padding-left: 6mm; text-indent: -6mm; margin: 1.6mm 0; text-align: left; }
+.references a { word-break: break-word; }
+.about .who { display: flex; align-items: center; gap: 6mm; margin: 2mm 0 8mm; }
+.about .who img { width: 22mm; height: 22mm; border-radius: 50%; border: .6pt solid var(--rule); }
+.about .who .name { font: 700 16pt var(--serif); color: var(--ink); }
+.about .who .handle { font-size: 9.5pt; color: var(--muted); }
+.about dl { display: grid; grid-template-columns: 22mm 1fr; row-gap: 2.4mm; font-size: 9.8pt; margin: 0; text-align: left; }
+.about dt { color: var(--deep); font-weight: 600; }
+.about dd { margin: 0; }

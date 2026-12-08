@@ -1,0 +1,777 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-08",
+  "calls": 28
+ },
+ "items": [
+  {
+   "key": "bcb31aaab98713981eef4d46fd08103b3b30fbac4c4d5e65bb3ece230344f947",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0QT201C7ZGX87ZWAAXP4C_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"target\": \"USER.md\", \"content\": \"代码注释一律用中文；回答先给结论再讲原因。\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 583,
+     "completion_tokens": 98,
+     "total_tokens": 681,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 16
+     }
+    }
+   }
+  },
+  {
+   "key": "4243dffa9d5579c6efb099b699adb0dbdf198409b6a509ea1a683f686a434cc5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "已记下：注释用中文，回答先结论后原因。"
+    },
+    "usage": {
+     "prompt_tokens": 711,
+     "completion_tokens": 16,
+     "total_tokens": 727,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "89fad977acdeac7125c1243f8bacade914a19072b79747241484668d197c5476",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0QZBX96A1X57YYWRTG2C3_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"商城项目统一用 pnpm 安装依赖。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 747,
+     "completion_tokens": 123,
+     "total_tokens": 870,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 44
+     }
+    }
+   }
+  },
+  {
+   "key": "ad69e01488c129fc64724d615d080f47050a2204725dbc23953fe63243e8e4d0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "已记下：依赖统一用 pnpm。入口 `src/main.ts` 能从代码里直接看到，就不记了。"
+    },
+    "usage": {
+     "prompt_tokens": 869,
+     "completion_tokens": 48,
+     "total_tokens": 917,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    }
+   }
+  },
+  {
+   "key": "8187d3a404413b526118d67a9e494dd50bda66d94563ba2461bcbd63897739ac",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0R9M8ASV64DAHGNKYAY2W_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"lodash 4.18 要求 Node 20，本机与 CI 都是 Node 18，升级会导致构建失败（已回滚）。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 939,
+     "completion_tokens": 186,
+     "total_tokens": 1125,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 85
+     }
+    }
+   }
+  },
+  {
+   "key": "564d67121186fc6ca10b1f8f27645d2cefe1768964e3f3b5d36f88397322069a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "结论：lodash 4.18 暂时不要升级，除非先把本机和 CI 的 Node 都升到 20。\n\n原因：4.18 要求 Node 20，而你们本机和 CI 都还是 Node 18，所以构建会直接失败；昨天已经回滚。这条已记进项目记忆，以后遇到依赖升级我会先提醒 Node 版本这个前提。"
+    },
+    "usage": {
+     "prompt_tokens": 1116,
+     "completion_tokens": 84,
+     "total_tokens": 1200,
+     "prompt_tokens_details": {
+      "cached_tokens": 768
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "6470548cde0487df2d0418844df6b7a1d518191f20a1309d1615416ddae5dd08",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0REDED6QJ0QVSVFZZC24M_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"axios 升级后 20 多个测试失败，已锁回旧版本。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1225,
+     "completion_tokens": 224,
+     "total_tokens": 1449,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 138
+     }
+    }
+   }
+  },
+  {
+   "key": "c3d46d345a4d37ed21bbd3b9683956abeb1a762df41c97d453057d6bfb865803",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "结论：axios 先锁在旧版本，别急着升；要升的话，先单独开分支跑全量测试。\n\n原因：升级后二十多个测试失败，锁回旧版本才恢复，说明新版本有破坏性变更，或者测试里对它的行为有依赖。这条已记下。\n\n另外提醒一句：MEMORY.md 已用到 84%，快满了。要不要我把 lodash 和 axios 这两条合并成一条“依赖升级踩坑”记录，腾点空间？"
+    },
+    "usage": {
+     "prompt_tokens": 1404,
+     "completion_tokens": 108,
+     "total_tokens": 1512,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "c6c13f550c1be9d71bd1ef0ca2d4275c30ea2a5ecb8f8da5d2cb46a839a34f86",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0RM5Q0PX0W6J91ZSY0F37_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"old_text\": \"lodash 4.18 要求 Node 20\", \"content\": \"依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 Node 18）构建失败；axios 升级致 20+ 测试失败；均已回滚锁旧版。\", \"target\": \"MEMORY.md\"}"
+       }
+      },
+      {
+       "id": "call_req_azp100_01M9B0RM5Q0PX0W6J91ZSY0F37_1",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"remove\", \"old_text\": \"axios 升级后 20 多个测试失败\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1536,
+     "completion_tokens": 578,
+     "total_tokens": 2114,
+     "prompt_tokens_details": {
+      "cached_tokens": 1280
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 363
+     }
+    }
+   }
+  },
+  {
+   "key": "c5b32275956f488870b76b7bbb6715c7fda80512a2c486f67ad9d7b5ce8f6d94",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0RSE4ARN93Y43KTSZA6G7_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 Node 18）构建失败；axios 升级致 20+ 测试失败；均已回滚锁旧版。\", \"old_text\": \"lodash 4.18 要求 Node 20\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1865,
+     "completion_tokens": 159,
+     "total_tokens": 2024,
+     "prompt_tokens_details": {
+      "cached_tokens": 1536
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 15
+     }
+    }
+   }
+  },
+  {
+   "key": "ca0427471101feba89d01a97779d680a8133669537d31f9917de6263dca06dc4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0RYCBEVZHEDPGQMV2DHVJ_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"CI 用 GitHub Actions，合并到 main 自动部署预发环境。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2102,
+     "completion_tokens": 86,
+     "total_tokens": 2188,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "61e80934c815b7aab2765c3eb6bc895463442178f37b2f484591b82c28f9a7a5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0S0FJ62JPV9N48ZZKZRQF_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 Node 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。\", \"old_text\": \"依赖升级踩坑：lodash 4.18\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2229,
+     "completion_tokens": 554,
+     "total_tokens": 2783,
+     "prompt_tokens_details": {
+      "cached_tokens": 2048
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 413
+     }
+    }
+   }
+  },
+  {
+   "key": "61625998b3d54c244dbea79bcfc17dc80e15f9950e7ae780a39c21bed3bb7434",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0S77BPW0BG54948ZXDQFT_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"CI 用 GitHub Actions，合并到 main 自动部署预发环境。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2460,
+     "completion_tokens": 86,
+     "total_tokens": 2546,
+     "prompt_tokens_details": {
+      "cached_tokens": 2048
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "0f8af72b3a3196890e5c78bfd552de2392ecc38a4c4cf289e9c7d099e28d82da",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0SAKHHJ7PE7N39RVJXT4F_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖统一用 pnpm。\", \"old_text\": \"商城项目统一用 pnpm 安装依赖。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2587,
+     "completion_tokens": 1153,
+     "total_tokens": 3740,
+     "prompt_tokens_details": {
+      "cached_tokens": 2304
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1053
+     }
+    }
+   }
+  },
+  {
+   "key": "76a59d8ecc8e3e4c305cc5ca98b08691625b11ea87fda96d4448bcb4a6e890db",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0SK9DM5DVDPGAD8N8TKW2_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"CI 用 GitHub Actions，合并到 main 自动部署预发环境。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2773,
+     "completion_tokens": 86,
+     "total_tokens": 2859,
+     "prompt_tokens_details": {
+      "cached_tokens": 2560
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "09f28f34127f70bb1fdd3f3529bffe4bb73d2a5ed7f8d413c3728073c7e9e43b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0SRB0TSZ7VYC4X4ABSP40_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。\", \"old_text\": \"依赖升级踩坑：lodash 4.18\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2900,
+     "completion_tokens": 141,
+     "total_tokens": 3041,
+     "prompt_tokens_details": {
+      "cached_tokens": 2560
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "a7833c2f95f5276bcbb0279b2044b626fbe173b73fd937756adbf8d1ce88d27f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0STQ46J65D8H86HXZYM12_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"CI 用 GitHub Actions，合并到 main 自动部署预发环境。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3125,
+     "completion_tokens": 86,
+     "total_tokens": 3211,
+     "prompt_tokens_details": {
+      "cached_tokens": 2816
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "30b5e2f7ab68c55df379c41288bd8e78ca79b7c373c3fedd3b04cc5753dfd41b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "结论：已记下：CI 用 GitHub Actions，合并到 main 会自动部署到预发环境。\n\n原因：这条信息会影响以后的操作建议，比如依赖升级、回滚这类改动一旦合进 main，就会直接上预发，所以我会提醒你先在分支上验证。\n\n另外，MEMORY.md 已用到 98%（118/120），基本满了。我顺手把 lodash 和 axios 两条合并成了一条“依赖升级踩坑”，并精简了 pnpm 那条。下次再记新内容前，可能得先删掉或压缩旧条目，你到时候可以指定哪条不重要。"
+    },
+    "usage": {
+     "prompt_tokens": 3312,
+     "completion_tokens": 132,
+     "total_tokens": 3444,
+     "prompt_tokens_details": {
+      "cached_tokens": 3072
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "557df4d819748e19479748534e0cac5ebcaf2e10007d9c5126f2064c17dfa4a3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0SZMV22T87MG5Y4N7W9RB_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖统一用 bun（原 pnpm，团队已切换）。\", \"old_text\": \"依赖统一用 pnpm。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3459,
+     "completion_tokens": 125,
+     "total_tokens": 3584,
+     "prompt_tokens_details": {
+      "cached_tokens": 3072
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21
+     }
+    }
+   }
+  },
+  {
+   "key": "122ed58e0fb0d390ed7684541f6e317a8e83f730a83d8ecc3d611a1877cb3ead",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0TEAZ3A790SCNYKC2Y58B_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。\", \"old_text\": \"依赖升级踩坑：lodash 4.18\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3605,
+     "completion_tokens": 155,
+     "total_tokens": 3760,
+     "prompt_tokens_details": {
+      "cached_tokens": 3328
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 16
+     }
+    }
+   }
+  },
+  {
+   "key": "e22d6cade2e5718b55832ba59091a8afc32b55f8dbeee35a21e6a691bb3e0b79",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0TJGFRP4WEG4JAGQJS94P_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖统一用 bun（原 pnpm）。\", \"old_text\": \"依赖统一用 pnpm。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3845,
+     "completion_tokens": 101,
+     "total_tokens": 3946,
+     "prompt_tokens_details": {
+      "cached_tokens": 3584
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "1271d1a34245f8a97bd8c48b78180185baf50981a593bfbce336aa29f45e32a6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0TMHDCW3PVRYCT691M7EJ_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"CI 用 GitHub Actions，合并 main 自动部署预发。\", \"old_text\": \"CI 用 GitHub Actions\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3987,
+     "completion_tokens": 323,
+     "total_tokens": 4310,
+     "prompt_tokens_details": {
+      "cached_tokens": 3840
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 219
+     }
+    }
+   }
+  },
+  {
+   "key": "0ba85a7f628aef95f8268badb5eb81f4a2611877d60cfe06bd57135cc524f93f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp100_01M9B0TRE8A42V737045MJK25V_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"依赖统一用 bun（原 pnpm）。\", \"old_text\": \"依赖统一用 pnpm。\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 4190,
+     "completion_tokens": 101,
+     "total_tokens": 4291,
+     "prompt_tokens_details": {
+      "cached_tokens": 3840
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "5628948a341cba065568f8a0ca4d7e04435b6b8555f6852f554b1249c1198c56",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "结论：已更新为“依赖统一用 bun（原 pnpm）”。\n\n原因：团队已切换，旧记录会误导后续操作，所以直接改掉而不是新增一条。\n\n提醒：MEMORY.md 现在 120/120，完全满了。下次要记新东西前，得先删或压缩旧条目，比如“升级踩坑”那条可以再精简。"
+    },
+    "usage": {
+     "prompt_tokens": 4392,
+     "completion_tokens": 80,
+     "total_tokens": 4472,
+     "prompt_tokens_details": {
+      "cached_tokens": 4096
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "6793db7e71b6eee9967b1b0f533d3c65df3f19a441c26115680308146e87e0a2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "**结论：我这边没有终端权限，装依赖需要你自己跑 `bun install`（项目统一用 bun，别用 pnpm/npm）。React 19 升级建议单独开分支，先跑官方 codemod 再改代码。**\n\n装依赖：\n```bash\nbun install\n```\n\nReact 19 注意事项：\n\n1. **同步升级**：`react`、`react-dom`、`@types/react`、`@types/react-dom` 必须一起到 19，混版本会报类型错。\n2. **被移除的 API**（最容易踩）：\n   - `ReactDOM.render` / `hydrate` / `unmountComponentAtNode` → 改用 `createRoot` / `hydrateRoot`\n   - `ReactDOM.findDOMNode`、字符串 ref、函数组件的 `defaultProps`、`propTypes` 全部移除\n   - `react-test-renderer` 已弃用\n3. **类型变化**：`ReactElement` 的 props 默认变成 `unknown`，`JSX` 全局命名空间移到 `React.JSX`。跑 `npx types-react-codemod@latest preset-19 ./src` 自动改。\n4. **新写法**：`ref` 可以直接当 prop 传（不用 `forwardRef`）；`<Context>` 可直接当 Provider；新增 `use()`、`useOptimistic`、`useFormStatus`、Actions。\n5. **第三方库兼容**：升级前先确认 react-router、状态库、UI 库（antd v5 对 19 需要兼容补丁，v6 才原生支持）、动画库的 peer 版本；enzyme 不支持 19，测试库要 `@testing-library/react` v16+。\n6. **StrictMode 更严格**：ref 回调不能有返回值、effect 里不能有未清理的副作用，dev 下会多报错。\n7. **结合本项目历史**：之前 lodash/axios 升级都因 Node 18 和测试挂了回滚，React 19 本身不要求 Node 20，但配套工具链（vite 插件、eslint 插件）可能要求，先在本地跑通 `bun test` 和构建再合 main（合 main 会自动部署预发）。\n\n需要的话我可以帮你列出仓库里所有依赖 React 的包，逐个核对兼容性。"
+    },
+    "usage": {
+     "prompt_tokens": 665,
+     "completion_tokens": 1059,
+     "total_tokens": 1724,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 544
+     }
+    }
+   }
+  },
+  {
+   "key": "277925f16389e3382d4a9cdacb8684bd7e7b04923f8f9f5b82613b90e9804b16",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp102_01M9B0V98QJWEDRYSNSSCWX5GE_0",
+       "type": "function",
+       "function": {
+        "name": "read_memory",
+        "arguments": "{\"name\": \"testing.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 376,
+     "completion_tokens": 41,
+     "total_tokens": 417,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "6942514627266f2fc0b79b4fba69e576e677477b6459e2b6228d8b2e01bc0fc5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp102_01M9B0VBH4525ND80SCMENR751_0",
+       "type": "function",
+       "function": {
+        "name": "read_memory",
+        "arguments": "{\"name\": \"build.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 603,
+     "completion_tokens": 84,
+     "total_tokens": 687,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 44
+     }
+    }
+   }
+  },
+  {
+   "key": "cf3617aa76570d1c7c9671f3f2a860f91a148c2568bffb40a5e4b2becde0377b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "**测试工具**\n- 单元测试和组件测试：**vitest** + @testing-library/react\n- 端到端测试：**playwright**，只覆盖下单、支付、退款三条主流程\n\n**运行方式**：项目使用 bun 作为包管理器，因此用 `bun test` 运行测试；更新快照时用 `bun test -u`。\n\n**几个约定**\n- 测试文件与被测文件放在同一目录，命名为 `xxx.test.tsx`\n- 网络请求统一用 msw 模拟，不要直接请求测试环境\n- 新增组件至少写一个渲染测试和一个交互测试\n\n**常见失败原因**：CI 运行在 UTC，日期断言要固定时区；快照改动后要人工检查；偶发失败的 e2e 先重跑一次，不要直接加重试。"
+    },
+    "usage": {
+     "prompt_tokens": 875,
+     "completion_tokens": 180,
+     "total_tokens": 1055,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+# 依赖与构建产物（PDF 放在 GitHub Releases，不进 git）
+build/node_modules/
+build/pylib/
+build/__pycache__/
+build/cache/
+build/fonts/
+build/qa/
+build/book.html
+build/raw.pdf
+dist/
+
+# 本地备份与工作文件（不属于书）
+**/.history/
+build/.*
+theme/.*
+build/prepare.py
+theme/封面生图/
+theme/封面插画-提示词.md
+theme/cover-art.svg
+后续规划.md
+
+# 已从书中移除的第三方截图（阿里云开发者社区）
+assets/p2-07.jpg
+
+# 在线阅读站：页面由 build/site.py 从 src/ 生成
+site/node_modules/
+site/.vitepress/dist/
+site/.vitepress/cache/
+site/.vitepress/sidebar.json
+site/public/
+site/part1/
+site/part2/
+site/index.md
+site/preface.md
+site/references.md
+
+# 作者自己的整理记录，不面向读者
+CHANGELOG.md
+整合改动记录.md
+
+# 实验运行时生成的文件
+labs/**/__pycache__/
+labs/04-file-memory/.demo/
+site/guide/
+site/labs/
+
+# 大模型配置（含密钥）
+labs/.env

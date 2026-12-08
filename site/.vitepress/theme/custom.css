@@ -1,0 +1,55 @@
+/* 与 PDF 同一套配色：藏青、青绿、暖白 */
+:root {
+  --vp-c-brand-1: #23707a;
+  --vp-c-brand-2: #1c5b63;
+  --vp-c-brand-3: #163f44;
+  --vp-c-brand-soft: rgba(35, 112, 122, 0.12);
+  --vp-home-hero-name-color: #163f44;
+  --vp-font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+}
+/* 暖白纸色只用于浅色模式，深色模式保持 VitePress 默认 */
+html:not(.dark) {
+  --vp-c-bg: #fcfaf6;
+  --vp-c-bg-alt: #f4f1ea;
+  --vp-c-bg-elv: #fcfaf6;
+}
+.dark {
+  --vp-c-brand-1: #7fc3c8;
+  --vp-c-brand-2: #9cd2d5;
+  --vp-c-brand-3: #b8e0e2;
+  --vp-home-hero-name-color: #b8e0e2;
+}
+.vp-doc h1, .vp-doc h2, .vp-doc h3, .VPHero .name, .VPHero .text {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+.VPHero .name { font-weight: 900; }
+.VPHero .text { font-size: 1.6rem !important; line-height: 1.5 !important; font-weight: 600; }
+.VPHero .image-src { max-width: 420px; border-radius: 12px; }
+
+/* 图：居中，图题在下 */
+.vp-doc img { display: block; margin: 1.2rem auto 0; border-radius: 6px; }
+.dark .vp-doc img { background: #fcfaf6; padding: 6px; }
+.vp-doc p.fig-cap { text-align: center; color: var(--vp-c-text-2); font-size: 0.86rem; margin: 0.4rem 0 1.4rem; }
+.vp-doc p.fig-cap span { color: var(--vp-c-brand-1); font-weight: 600; margin-right: 0.6em; }
+.vp-doc p.fig-cap small { display: block; font-size: 0.78rem; color: var(--vp-c-text-3); }
+
+/* 原文的 <u> 强调改成记号笔效果，免得像链接 */
+.vp-doc u { text-decoration: none; background: linear-gradient(transparent 60%, rgba(240, 167, 176, 0.35) 60%, rgba(240, 167, 176, 0.35) 92%, transparent 92%); }
+
+.home-toc { max-width: 760px; margin: 2rem auto 0; padding: 0 24px; }
+.home-toc h2 { border-top: none; }
+
+/* 配图多为白底：浅色模式下用正片叠底，让白底融进暖白页面 */
+html:not(.dark) .vp-doc img, html:not(.dark) .VPHero .image-src { mix-blend-mode: multiply; }
+.home-toc a { text-decoration: none; }
+.home-toc a:hover { text-decoration: underline; }
+.home-toc ul { margin: 0.4rem 0 1rem; }
+
+/* mermaid 图：正文的行距不要套进节点里，否则节点高度不够、第二行被截 */
+.vp-doc .mermaid foreignObject div,
+.vp-doc .mermaid foreignObject span,
+.vp-doc .mermaid foreignObject p { line-height: 1.5 !important; margin: 0 !important; }
+.vp-doc .mermaid { text-align: center; margin: 1.2rem 0; }
+
+/* 正文里的动手实验框：运行命令保持一整行 */
+.vp-doc .custom-block.tip code { white-space: nowrap; }

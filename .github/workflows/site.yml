@@ -1,0 +1,53 @@
+# 在线阅读站：src/ → build/site.py → VitePress → GitHub Pages
+# 仓库是私有时整个任务跳过（免费账号的私有仓库用不了 Pages）；转公开后，
+# 到 Settings → Pages 把 Source 设成 GitHub Actions，再手动运行一次即可。
+name: 在线阅读站
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'assets/**', 'site/**', 'labs/**', 'guide/**', 'theme/cover-art.png', 'docs/images/**', 'build/site.py', 'README.md', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # “最后更新”时间要用 git 历史
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: python build/site.py
+      - run: npm ci --prefix site
+      - run: npm --prefix site run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

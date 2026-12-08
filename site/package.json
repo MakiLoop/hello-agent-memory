@@ -1,0 +1,17 @@
+{
+  "name": "hello-agent-memory-site",
+  "private": true,
+  "description": "《AI 如何拥有记忆？》在线阅读站（VitePress）",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "mermaid": "11.17.2",
+    "vitepress-plugin-mermaid": "2.0.17"
+  }
+}

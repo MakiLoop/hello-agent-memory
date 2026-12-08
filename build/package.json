@@ -1,0 +1,9 @@
+{
+  "name": "hello-agent-memory-build",
+  "private": true,
+  "description": "《AI 如何拥有记忆？》PDF 排版用的 Paged.js",
+  "license": "MIT",
+  "dependencies": {
+    "pagedjs": "^0.4.3"
+  }
+}

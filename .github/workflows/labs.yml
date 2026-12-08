@@ -1,0 +1,23 @@
+# 配套实验：每次改动实验代码或数据时，在两个 Python 版本上把五个实验跑一遍
+name: 配套实验
+
+on:
+  push:
+    branches: [main]
+    paths: ['labs/**', '.github/workflows/labs.yml']
+  pull_request:
+    paths: ['labs/**', '.github/workflows/labs.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s labs/tests -v
