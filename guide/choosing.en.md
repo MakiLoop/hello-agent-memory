@@ -20,7 +20,7 @@ flowchart TD
     F --> I["Very long sessions, model pages memory itself<br/>Operating system (MemGPT / Letta)"]
 ```
 
-A simple file-based system can perform well, as the Letta experiment cited in the book shows. The last set of branches summarizes the approaches in Chapter 7 and gives you a place to start. Test your choice with your own data and use case.
+A simple file-based system can perform well, as the Letta experiment cited in the book shows. The final branches summarize the approaches in Chapter 7 and give you a place to start. Test your choice with your own data and use case.
 
 ## Design Checklist
 

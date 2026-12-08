@@ -41,7 +41,7 @@ python build/build.py --fit    # 改了正文或图片后跑一次：自动调�
 python build/qa.py             # 逐页渲染成图片，检查版面
 ```
 
-When publishing a new release, copy the generated PDF from `dist/` to `pdf/AI如何拥有记忆.pdf` for GitHub's online preview and upload it to Releases. Then run `python build/readme_images.py` to update the README header image (the 3D book is rendered by `build/book3d.py`) and table-of-contents image (page numbers come from the newly generated PDF).
+When publishing a new release, copy the generated PDF from `dist/` to `pdf/AI如何拥有记忆.pdf` for GitHub's online preview and upload it to Releases. Then run `python build/readme_images.py` to update the README header image (the three-dimensional book is rendered by `build/book3d.py`) and table-of-contents image (page numbers come from the newly generated PDF).
 
 [Paged.js](https://pagedjs.org/) handles pagination in Chromium, with layout styles in `theme/book.css`. The fonts are Noto Sans SC and Noto Serif SC (SIL OFL 1.1). On the first build, `build/fonts.py` prepares them automatically.
 
@@ -58,9 +58,9 @@ python labs/update_outputs.py                        # 用回放更新各实验 
 
 Model responses can vary between runs. After re-recording, check each output against the claims in the book and the lab's recorded results section. If they differ, update the explanations to match the new output and make corresponding changes to the acceptance criteria in `labs/README.md` and the tests in `labs/tests/test_labs.py`. Keep the new recording without repeatedly re-recording to select a desired result. `labs/.env` contains a secret and is listed in `.gitignore`. Keep it out of commits.
 
-## Chinese and English documentation
+## Chinese and English Documentation
 
-The documentation exists in Chinese and English; the English files are named `*.en.md` (for example `README.en.md`, `labs/README.en.md`, `guide/systems.en.md`). When you change a Chinese document, please update its English counterpart as well. `python labs/update_outputs.py` writes the run logs at the end of the lab READMEs into both versions, so they do not need to be copied by hand. The book itself and the online reading site are currently in Chinese only.
+The documentation is available in Chinese and English. English filenames end in `*.en.md` (for example, `README.en.md`, `labs/README.en.md`, and `guide/systems.en.md`). When editing a Chinese document, update its English counterpart as well. The `python labs/update_outputs.py` command writes the run logs at the end of each lab guide in both versions automatically. The book itself and the online reading site are currently available in Chinese only.
 
 ## Previewing the Reading Site Locally
 
