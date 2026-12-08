@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # 实验 3：时间感知的事实
 
 > 对应书中[第七章（三）知识图谱派——Zep](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s3)、[第四章（二）维护流](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s2)

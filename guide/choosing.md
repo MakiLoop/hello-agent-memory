@@ -1,3 +1,5 @@
+**简体中文** | [English](choosing.en.md)
+
 # 我的 Agent 需要什么样的记忆
 
 这份指南把书中[第九章](https://makiloop.github.io/hello-agent-memory/part2/c9)的设计建议整理成一张决策图和一份检查清单，适合在动手设计之前过一遍。

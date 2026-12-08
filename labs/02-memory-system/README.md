@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # 实验 2：从零搭一个记忆系统
 
 > 对应书中[第三章 通用架构](https://makiloop.github.io/hello-agent-memory/part2/c3)、[第四章 三条数据流](https://makiloop.github.io/hello-agent-memory/part2/c4)、[第六章 记忆与上下文的交接](https://makiloop.github.io/hello-agent-memory/part2/c6)

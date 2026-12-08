@@ -16,10 +16,12 @@ for lab in sorted(p for p in LABS.iterdir() if (p / "run.py").exists()):
                          capture_output=True, text=True, encoding="utf-8", check=True).stdout
     out = out.replace(str(LABS.parent), "…")          # 不在文档里暴露本机路径
     out = re.sub(r"\A回放模式：.*\n+", "", out)       # 开头的模式说明不放进记录
-    readme = lab / "README.md"
-    text = readme.read_text(encoding="utf-8")
     fence = "`" * max(3, max((len(m) for m in re.findall(r"`{3,}", out)), default=0) + 1)   # 模型的回答里可能自带代码块
     block = f"<!-- output:start -->\n{fence}text\n{out.rstrip()}\n{fence}\n<!-- output:end -->"
-    new = re.sub(r"<!-- output:start -->.*?<!-- output:end -->", lambda m: block, text, flags=re.S)
-    readme.write_text(new, encoding="utf-8")
-    print("已更新", readme.relative_to(LABS.parent))
+    for readme in (lab / "README.md", lab / "README.en.md"):           # 中英文说明用同一份运行记录
+        if not readme.exists():
+            continue
+        text = readme.read_text(encoding="utf-8")
+        new = re.sub(r"<!-- output:start -->.*?<!-- output:end -->", lambda m: block, text, flags=re.S)
+        readme.write_text(new, encoding="utf-8")
+        print("已更新", readme.relative_to(LABS.parent))

@@ -45,7 +45,7 @@ def site_path(rel):
     """仓库里的相对路径 → 网站路径；不是要发布的页面时返回 None。"""
     rel = rel.strip("/")
     parts = rel.split("/")
-    if parts[0] not in EXTRA_DIRS:
+    if parts[0] not in EXTRA_DIRS or rel.endswith(".en.md"):   # 英文说明只在 GitHub 上看，网站只有中文
         return None
     if rel in EXTRA_DIRS or rel.endswith("README.md") and len(parts) == 2:
         return f"/{parts[0]}/"
@@ -84,7 +84,7 @@ def extras():
         shutil.rmtree(SITE / d, ignore_errors=True)
         (SITE / d).mkdir(parents=True)
     guide_items = []
-    for f in sorted((BK / "guide").glob("*.md")):
+    for f in sorted(p for p in (BK / "guide").glob("*.md") if not p.name.endswith(".en.md")):
         rel = f"guide/{f.name}"
         name = "index" if f.name == "README.md" else f.stem
         text = rewrite_links(f.read_text(encoding="utf-8"), rel)

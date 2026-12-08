@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # 实验 4：文件式记忆
 
 > 对应书中[第六章（二）记忆注入上下文的方式](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s2)、[第七章（四）Claude Code](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s4)、[第七章（五）Hermes Agent](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s5)

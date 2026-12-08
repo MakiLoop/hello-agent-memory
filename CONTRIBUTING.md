@@ -1,3 +1,5 @@
+**简体中文** | [English](CONTRIBUTING.en.md)
+
 # 参与贡献
 
 谢谢你愿意让这本书变得更好！
@@ -55,6 +57,10 @@ python labs/update_outputs.py                        # 用回放更新各实验 
 ```
 
 模型每次的回答会有差异。重新录制后，逐条核对输出与书中的说法、实验说明中“录制运行的结果”一节是否一致；不一致时按新的输出修改说明，并在 `labs/README.md` 的验收条件和 `labs/tests/test_labs.py` 中同步调整。不要为了得到某个结果反复录制而只保留其中一次。`labs/.env` 中有密钥，已列入 `.gitignore`，不要提交。
+
+## 中英文文档
+
+说明文档有中英文两版，英文版的文件名是 `*.en.md`（如 `README.en.md`、`labs/README.en.md`、`guide/systems.en.md`）。修改中文说明时，请同步更新对应的英文版。实验说明末尾的运行记录由 `python labs/update_outputs.py` 同时写入两版，不需要手动复制。书的正文与在线阅读站目前只有中文。
 
 ## 本地预览在线阅读站
 

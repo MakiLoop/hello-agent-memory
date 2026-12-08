@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # 实验 5：给记忆系统做一次小评测
 
 > 对应书中[第八章 如何评价一个记忆系统](https://makiloop.github.io/hello-agent-memory/part2/c8)

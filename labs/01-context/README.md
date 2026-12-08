@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # 实验 1：上下文的缩减、卸载与隔离
 
 > 对应书中[第二章（四）上下文工程与典型管理技术](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s4)
