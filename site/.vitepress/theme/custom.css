@@ -53,3 +53,10 @@ html:not(.dark) .vp-doc img, html:not(.dark) .VPHero .image-src { mix-blend-mode
 
 /* 正文里的动手实验框：运行命令保持一整行 */
 .vp-doc .custom-block.tip code { white-space: nowrap; }
+
+/* 带锚点直接打开页面时，浏览器自带的跳转会把标题顶到最上面、被导航栏挡住。
+   这里给标题留出和站内跳转相同的位置（VitePress 默认偏移 134px 减去标题上内边距 24px），
+   页面脚本加载完之前也能停在导航栏下方；之后由 theme/index.ts 的 pinHash 接手。 */
+.vp-doc :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 110px;
+}
