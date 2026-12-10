@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-10",
+  "calls": 17
+ },
+ "items": [
+  {
+   "key": "1ffb7142b9303cf55eca8e670a31d008a65cfc1d20aeb17aa6fe6f0fcb950227",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"Lin\", \"relation\": \"works at\", \"object\": \"Company A\", \"valid_at\": \"2026-09-01\"}, {\"subject\": \"Lin\", \"relation\": \"works on\", \"object\": \"frontend\", \"valid_at\": \"2026-09-01\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 259,
+     "completion_tokens": 302,
+     "total_tokens": 561,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 231
+     }
+    }
+   }
+  },
+  {
+   "key": "af04174237cf3e82fb8ca6a752a37fe18ea74f0a8b6479060102be2ae42b19ad",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"Lin\", \"relation\": \"works at\", \"object\": \"Company B\", \"valid_at\": \"2026-10-01\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 262,
+     "completion_tokens": 137,
+     "total_tokens": 399,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 98
+     }
+    }
+   }
+  },
+  {
+   "key": "09f5d2eb45f7fc67fa9945aab50cc3beeb188b63727763dc0565568d41b10437",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"invalidates\":[1]}"
+    },
+    "usage": {
+     "prompt_tokens": 176,
+     "completion_tokens": 579,
+     "total_tokens": 755,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 572
+     }
+    }
+   }
+  },
+  {
+   "key": "71d6890900039690615c7bc892007dbca322fc64241b8f2d3653b4a344cf25f9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"Company B's shop project\", \"relation\": \"installs dependencies with\", \"object\": \"pnpm\", \"valid_at\": \"2026-12-01\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 261,
+     "completion_tokens": 1120,
+     "total_tokens": 1381,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1075
+     }
+    }
+   }
+  },
+  {
+   "key": "6970e999f8c7b8538438d0f8bf4df12e6df7b11a6ad949a49d7b1165de5002fc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"invalidates\": []}"
+    },
+    "usage": {
+     "prompt_tokens": 182,
+     "completion_tokens": 105,
+     "total_tokens": 287,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 98
+     }
+    }
+   }
+  },
+  {
+   "key": "94681e5e02a646919ae7cba50523593caac4b9e4dabb3066d51ff2cf5a9f6908",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"facts\": [{\"subject\": \"Company B's shop project\", \"relation\": \"installs dependencies with\", \"object\": \"bun\", \"valid_at\": \"2026-12-03\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 270,
+     "completion_tokens": 201,
+     "total_tokens": 471,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 156
+     }
+    }
+   }
+  },
+  {
+   "key": "9bd8c880a7c975a9d6a91c8fc2bca183e825b0b4b7a4081bdffe540062597c04",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"invalidates\": [4]}"
+    },
+    "usage": {
+     "prompt_tokens": 207,
+     "completion_tokens": 117,
+     "total_tokens": 324,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 109
+     }
+    }
+   }
+  },
+  {
+   "key": "70b9fe3760216881c5c05e5557830c9ff868635ef7432521e1a64e8196f3d49a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Lin works at Company B."
+    },
+    "usage": {
+     "prompt_tokens": 153,
+     "completion_tokens": 68,
+     "total_tokens": 221,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 61
+     }
+    }
+   }
+  },
+  {
+   "key": "1933b8462efb73baabfde84a341345312807ad29a3d6b43c8bc7f292e179c4ef",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Lin works at Company B."
+    },
+    "usage": {
+     "prompt_tokens": 126,
+     "completion_tokens": 83,
+     "total_tokens": 209,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 76
+     }
+    }
+   }
+  },
+  {
+   "key": "523ce7659dc1b3ad670c066fa519a016ed0248325b545d39ee82ad15e46aba46",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Lin worked at Company A in mid-September 2026."
+    },
+    "usage": {
+     "prompt_tokens": 135,
+     "completion_tokens": 120,
+     "total_tokens": 255,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 106
+     }
+    }
+   }
+  },
+  {
+   "key": "008fbd730d1532cee6c2fcbee8388370eb751be43361575484ea338b37a5b187",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    },
+    "usage": {
+     "prompt_tokens": 132,
+     "completion_tokens": 163,
+     "total_tokens": 295,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 157
+     }
+    }
+   }
+  },
+  {
+   "key": "5600e3ab693feecc4262542c166033b205dfa1b290e8e32d57ee4c2ea22f4e49",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Lin worked at Company B on October 20, 2026."
+    },
+    "usage": {
+     "prompt_tokens": 136,
+     "completion_tokens": 154,
+     "total_tokens": 290,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 139
+     }
+    }
+   }
+  },
+  {
+   "key": "af93eecc99296971de8c8f8afd9c44279b57fb42b6d824ca8fe2f4b590a6649a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    },
+    "usage": {
+     "prompt_tokens": 133,
+     "completion_tokens": 202,
+     "total_tokens": 335,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 196
+     }
+    }
+   }
+  },
+  {
+   "key": "f8563d5db5530c75834d3666e1fd63f33aa8cc5f52da682ecca073a44c44bdc5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "The shop project used pnpm to install dependencies."
+    },
+    "usage": {
+     "prompt_tokens": 163,
+     "completion_tokens": 99,
+     "total_tokens": 262,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 88
+     }
+    }
+   }
+  },
+  {
+   "key": "bc1fa077a4042aab0cd4d75d78b1fe048c613c065fa301a37fe33a9ab581cc3b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "The shop project used bun to install dependencies."
+    },
+    "usage": {
+     "prompt_tokens": 135,
+     "completion_tokens": 294,
+     "total_tokens": 429,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 284
+     }
+    }
+   }
+  },
+  {
+   "key": "5600e3ab693feecc4262542c166033b205dfa1b290e8e32d57ee4c2ea22f4e49",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Lin worked at Company B on October 20, 2026."
+    },
+    "usage": {
+     "prompt_tokens": 136,
+     "completion_tokens": 152,
+     "total_tokens": 288,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 137
+     }
+    }
+   }
+  },
+  {
+   "key": "7541107c4479044f2a0e2b250d7e98c6595cb4b4e0fe304723a9415b8833a621",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Lin worked at Company A on October 20, 2026."
+    },
+    "usage": {
+     "prompt_tokens": 146,
+     "completion_tokens": 116,
+     "total_tokens": 262,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 101
+     }
+    }
+   }
+  }
+ ]
+}

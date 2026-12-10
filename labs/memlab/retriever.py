@@ -8,6 +8,7 @@
 """
 from dataclasses import dataclass
 
+from .lang import EN
 from .store import Memory, parse_time
 from .manager import line
 
@@ -21,6 +22,19 @@ RERANK_PROMPT = """用户问：{question}
 {items}
 
 只输出 JSON：{"scores": {"编号": 分数}}"""
+
+REWRITE_PROMPT_EN = """Rewrite the user's message into keywords for searching memory: keep the key people, things, and events, and add synonyms that the memories might use (for example, for "install deps" also add "install dependencies package manager"). Separate them with spaces, use no more than 10 words, and output only the keywords.
+
+{text}"""
+
+RERANK_PROMPT_EN = """The user asks: {question}
+Below are candidate memories retrieved from the memory store. For each one, judge whether it helps answer this question, and give a score from 0 to 1 (1 means directly relevant, 0 means irrelevant).
+
+{items}
+
+Output JSON only: {"scores": {"number": score}}"""
+if EN:
+    REWRITE_PROMPT, RERANK_PROMPT = REWRITE_PROMPT_EN, RERANK_PROMPT_EN
 
 
 @dataclass

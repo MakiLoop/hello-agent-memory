@@ -5,6 +5,7 @@
 运行：python -m unittest discover -s labs/tests -v
 """
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -194,6 +195,71 @@ class TestLabsReplay(unittest.TestCase):
         ctx = out.split("上下文是否到位")[1].split("回答是否正确")[0]
         tokens = {m: int(self.row(ctx.split("\n", 2)[2], m).split()[-2]) for m in ("全量历史", "朴素 RAG", "记忆系统 ")}
         self.assertEqual(min(tokens, key=tokens.get), "记忆系统 ")          # 记忆系统注入的上下文最少
+
+
+class TestLabsReplayEn(unittest.TestCase):
+    """英文模式（--lang en）：回放英文录制（recordings/*.en.json），检查同样的结论。
+    英文运行里模型给出的记忆编号可能和中文不同，所以只检查操作类型，不比对具体编号。"""
+    row = staticmethod(TestLabsReplay.row)
+
+    def test_lab01(self):
+        out = run_lab("01-context", "--lang", "en")
+        self.assertIn("Over the window", self.row(out, "None"))
+        for name in ("Trim", "Summarize"):
+            self.assertIn("✗", self.row(out, name))
+        for name in ("Offload", "Isolate"):
+            self.assertIn("✓ Copied exactly", self.row(out, name))
+        self.assertIn("read_file", out)
+
+    def test_lab02(self):
+        out = run_lab("02-memory-system", "--lang", "en")
+        self.assertIn("[Filter] Not remembered", out.split("· The project's entry file is src/main.ts.")[1].split("\n")[1])
+        self.assertRegex(out, r"\[Reconcile\] UPDATE #\d+")
+        self.assertRegex(out, r"\[Reconcile\] NOOP #\d+")
+        self.assertRegex(out, r"\[Reconcile\] DELETE #\d+")
+        self.assertIn("[Maintenance · merge]", out)
+        self.assertIn("[Maintenance · invalidate]", out)
+        install = out.split("User: Please install the dependencies for me.")[1].split("[Answer]")[1].split("\n")[0]
+        self.assertIn("bun", install)
+        blog = out.split("project blog ━")[-1].split("[Answer]")[1].split("\n")[0]
+        self.assertIn("npm", blog)
+        self.assertNotIn("bun", blog)
+        city = out.split("User: Which city do I live in?")[1].split("[Answer]")[1].split("\n")[0]
+        self.assertRegex(city.lower(), r"(don.t|do not) know")
+        # 缓存是否命中还取决于服务端（可能命中别处留下的缓存），这里检查由注入位置决定的“可复用前缀”
+        prefix = lambda part: [int(x) for x in re.findall(r"reusable prefix about (\d+)%", part)]   # noqa: E731
+        self.assertTrue(all(r < 10 for r in prefix(out.split("system_each_turn")[1].split("frozen_snapshot")[0])[1:]))
+        self.assertTrue(all(r >= 50 for r in prefix(out.split("before_user")[1])[1:]))
+
+    def test_lab02_sync(self):
+        out = run_lab("02-memory-system", "--sync", "--lang", "en")
+        self.assertRegex(out, r"UPDATE #\d+")
+
+    def test_lab03(self):
+        out = run_lab("03-temporal", "--lang", "en")
+        self.assertIn("Old fact invalidated (not deleted)", out)
+        past = out.split("Q: Where did Lin work in mid-September 2026?")[1]       # 回答里也会出现 mid-September，按整句问题切
+        self.assertTrue(past.split("Two timelines")[1].split("\n")[0].rstrip().endswith("✓"))
+        self.assertTrue(past.split("Overwrite")[1].split("\n")[0].rstrip().endswith("✗"))
+        self.assertIn("company a", out.split("By record time")[1].split("\n")[0].lower())
+        self.assertIn("company b", out.split("By valid time")[1].split("\n")[0].lower())
+
+    def test_lab04(self):
+        out = run_lab("04-file-memory", "--lang", "en")
+        self.assertRegex(out, r"writes failed [1-9]\d* times")
+        self.assertIn("stayed the same empty snapshot", out)
+        session2 = out.split("Session 2")[1].split("Index always loaded")[0]
+        self.assertIn("bun", session2.split("Assistant:")[1])
+        self.assertIn("read_memory(testing.md)", out)
+
+    def test_lab05(self):
+        out = run_lab("05-eval", "--lang", "en")
+        answers = out.split("Answer correctness")[1]
+        total = lambda name: int(self.row(answers.split("\n", 2)[2], name).split()[-1].split("/")[0])  # noqa: E731
+        self.assertGreater(total("Memory system  "), total("Memory system ·"))   # 整条替换会丢细节
+        ctx = out.split("Context sufficiency")[1].split("Answer correctness")[0]
+        tokens = {m: int(self.row(ctx.split("\n", 2)[2], m).split()[-2]) for m in ("Full history", "Naive RAG", "Memory system  ")}
+        self.assertEqual(min(tokens, key=tokens.get), "Memory system  ")    # 记忆系统注入的上下文最少
 
 
 if __name__ == "__main__":

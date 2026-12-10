@@ -2,7 +2,7 @@
 
 # Lab 4: File-Based Memory
 
-> Corresponds to [Chapter 6, Section 2: Ways to Inject Memory into Context](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s2), [Chapter 7, Section 4: Claude Code](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s4), and [Chapter 7, Section 5: Hermes Agent](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s5).
+> Corresponds to [Section 6.2: How to inject memory into context](https://makiloop.github.io/hello-agent-memory/en/part2/c6#p2-c4-s2), [Section 7.4: The file system approach — Claude Code](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s4), and [Section 7.5: The file system approach — Hermes Agent](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s5).
 
 Memory files have a character limit. When a file is almost full and the user provides another piece of information worth keeping, how should the agent handle it? Should a memory written to a file mid-session go into the system prompt immediately? In this lab, the model uses tools to read and write memory files. The lab runs separate scenarios based on Hermes Agent and Claude Code and records each tool call and result.
 
@@ -10,23 +10,23 @@ Memory files have a character limit. When a file is almost full and the user pro
 
 ### Part 1: Hermes-Style Memory Files
 
-`MEMORY.md` stores project facts and lessons with a capacity limit of 120 characters. `USER.md` stores user preferences and habits with a capacity limit of 60 characters. Hermes defaults to 2,200 and 1,375 characters, respectively. The lab uses smaller limits so the files can fill up within a few turns.
+`MEMORY.md` stores project facts and lessons with a capacity limit of 200 characters. `USER.md` stores user preferences and habits with a capacity limit of 100 characters. (The Chinese run uses 120 and 60, since Chinese text is more compact.) Hermes defaults to 2,200 and 1,375 characters, respectively. The lab uses much smaller limits so the files fill up within a few turns.
 
 The model has a single tool, `memory`, with three operations.
 
 | Operation | Parameters | Tool result |
 | --- | --- | --- |
-| `add` | `target`, `content` | On success, returns "Added" (已添加) and the current usage, for example `MEMORY.md 当前用量 84% — 101/120` |
+| `add` | `target`, `content` | On success, returns "Added." and the current usage, for example `MEMORY.md usage is now 92% — 184/200` |
 | `replace` | `target`, `old_text`, `content` | Locates an entry using `old_text` and replaces it with `content` |
 | `remove` | `target`, `old_text` | Removes the entry that contains `old_text` |
 
-If a write would exceed the limit, the tool rejects the write and returns an error. "`MEMORY.md` is full. This write would bring it to 133/120 characters. Consolidate or delete old entries before retrying." (`MEMORY.md 已满：写入后会达到 133/120 字符。请先合并或删除旧条目，再重新写入。`)
+If a write would exceed the limit, the tool rejects the write and returns an error, for example `Error: MEMORY.md is full: this write would bring it to 214/200 characters. Merge or delete old entries first, then write again.`
 
 The system prompt (`HERMES_SYSTEM`) instructs the model to remember only information that will be useful later. The model should omit information available in the code, its own suggestions and plans, and task progress. If a file is full, the model must consolidate or delete old entries before writing. The model should handle the user's request first. At the start of the session, the contents and usage of both files go into the system prompt and stay fixed for that session.
 
-**Session 1** starts with empty files. The user makes 6 statements in order. First, write comments in Chinese and put the conclusion first in answers. Second, the online store project uses pnpm and its entry point is `src/main.ts`. Third, lodash 4.18 requires Node 20, and the team rolled back the upgrade after the build failed. Fourth, more than 20 tests failed after the axios upgrade. Fifth, CI uses GitHub Actions and merges to main automatically deploy to staging. Sixth, the team switched from pnpm to bun.
+**Session 1** starts with empty files. The user makes 6 statements in order. First, write comments in Chinese and put the conclusion first in answers. Second, the shop project uses pnpm and its entry point is `src/main.ts`. Third, lodash 4.18 requires Node 20, and the team rolled back the upgrade after the build failed. Fourth, more than 20 tests failed after the axios upgrade. Fifth, CI uses GitHub Actions and merges to main automatically deploy to staging. Sixth, the team switched from pnpm to bun.
 
-**Session 2** reloads the snapshot. The user asks, "Can you install the dependencies? I'm also planning to upgrade react to 19. What should I watch for?"
+**Session 2** reloads the snapshot. The user asks, "Please install the dependencies for me. Also, I'm planning to upgrade react to 19; what should I watch out for?"
 
 ### Part 2: Claude Code-Style Index
 
@@ -35,52 +35,56 @@ Each line of the `MEMORY.md` index points to one of four topic files. The topics
 ## Running the Lab
 
 ```bash
-python labs/04-file-memory/run.py
+python labs/04-file-memory/run.py --lang en
 ```
+
+Without `--lang en`, the lab runs in Chinese, with the Chinese statements, prompts, and topic files.
 
 The lab uses replay mode when no model is configured. See [the lab overview](../README.en.md#configure-a-model) for setup instructions. The model must support tool calling. One run in live mode takes about 20–30 model calls. Each tool call from the model adds a request, with a maximum of 12 requests per turn. The lab saves the memory files in `labs/04-file-memory/.demo/` at the end of the run.
 
 ## Recorded Results
 
-Recorded on 2026-12-08 with deepseek-v4.1-flash. The run took 28 model calls.
+The English run was recorded on 2026-12-10 with deepseek-v4.1-flash and took 21 model calls. The [Chinese guide](README.md) describes the Chinese run.
 
 **Session 1 writes.**
 
 | User statement | Model's tool calls | Result |
 | --- | --- | --- |
-| Write comments in Chinese and put the conclusion first | `add` USER.md | 21/60 |
-| The online store project uses pnpm. Its entry point is `src/main.ts`. | `add` MEMORY.md, saving only pnpm | 18/120. The model said of the entry point, "It's available directly in the code, so I won't save it" (能从代码里直接看到，就不记了). |
-| lodash 4.18 requires Node 20 | `add` MEMORY.md | 74/120 |
-| Tests failed after the axios upgrade | `add` MEMORY.md | 101/120 (84%) |
-| CI uses GitHub Actions | The first attempt to consolidate the two upgrade entries returned 1 error. Consolidation succeeded after the model deleted the axios entry. The `add` call for the CI entry failed 3 times. The model shortened older entries 3 times between attempts, and the 4th attempt succeeded. | 118/120 |
-| The team switched to bun | The `replace` calls for the pnpm entry returned 2 errors. The model shortened two other entries between attempts, and the 3rd attempt succeeded. | 120/120 |
+| Write comments in Chinese and put the conclusion first | `add` USER.md for the first preference. The second `add` failed (107/100), so the model merged both preferences into one entry with `replace`. | 89/100 |
+| The shop project uses pnpm. Its entry point is `src/main.ts`. | `add` MEMORY.md, one entry for both | 73/200 |
+| lodash 4.18 requires Node 20 | `add` MEMORY.md | 184/200 (92%) |
+| Tests failed after the axios upgrade | The model first shortened two entries with `replace`. Adding the axios entry still failed (214/200), so it merged the axios lesson into the lodash entry. | 155/200 |
+| CI uses GitHub Actions | Folding CI into the first entry failed (204/200). The model shortened two entries, then added the CI entry. | 188/200 |
+| The team switched to bun | The first `replace` failed (212/200). A shorter version of the same entry succeeded. | 198/200 |
 
-Session 1 had 6 errors. After each error, the model decided which old entries to change or delete and retried the write within the same turn. At the end of the session, `MEMORY.md` contained 3 entries and `USER.md` contained 1.
+Session 1 had 4 errors. After each error, the model decided which entries to shorten or merge and retried within the same turn. At the end of the session, `MEMORY.md` contained 3 entries and `USER.md` contained 1.
 
 ```text
-## MEMORY.md [100% — 120/120]
-- 依赖统一用 bun（原 pnpm）。
-- 升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。
-- CI 用 GitHub Actions，合并 main 自动部署预发。
+## MEMORY.md [99% — 198/200]
+- Shop: bun deps (was pnpm), entry src/main.ts.
+- Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.
+- CI is GitHub Actions; every merge to main auto-deploys to staging.
 ```
+
+Unlike the Chinese run, the model kept the entry point in memory (combined with the package manager), although the system prompt says not to record what can be looked up in the code.
 
 All 6 turns in Session 1 used the empty snapshot from the start of the session in the system prompt. The model could see the newly saved entries in the tool results. Those entries appeared in the system prompt in Session 2.
 
-**Session 2 answer.** The model answered directly from the snapshot without calling any tools. It said to install dependencies with `bun install` because "the project uses bun for all dependencies. Don't use pnpm or npm" (项目统一用 bun，别用 pnpm/npm). For the upgrade to React 19, it recommended running `bun test` and the build locally before merging into main, because "merging into main automatically deploys to staging" (合 main 会自动部署预发).
+**Session 2 answer.** The model answered directly from the snapshot without calling any tools. It gave `bun install` because "it uses bun, not pnpm". For the upgrade to React 19, it advised doing the upgrade on a branch first because "CI auto-deploys every merge to main to staging", and pinning exact versions because of the project's history with axios.
 
-**Index mode.** The model first read `testing.md`, then read `build.md` to confirm that the package manager was bun. It answered that the project uses `bun test` to run tests. The index was about 34 tokens. The four topic files totaled about 795 tokens, and the two files read for this question totaled about 435 tokens.
+**Index mode.** The model read only `testing.md` and answered that the project uses Vitest with Testing Library for unit and component tests and Playwright for end-to-end tests. The index was about 29 tokens. The four topic files totaled about 714 tokens, and the file read for this question was about 183 tokens.
 
 ## Verifying the Results
 
-1. Count the lines labeled "Error:" (错误：) in Session 1 of the full run log. Confirm that there are 6 and find the `replace` or `remove` call immediately following each error.
+1. Count the lines labeled "Error:" in Session 1 of the full run log. Confirm that there are 4 and find the `replace` or `remove` call immediately following each error.
 2. Open `.demo/hermes/MEMORY.md` and compare it with the snapshot printed at the start of Session 2.
 3. In the Session 2 answer, identify the information drawn from each of the three entries in the snapshot.
-4. Open the topic files under `.demo/claude-code/`. Check that the testing tools and conventions in the answer come from `testing.md` and that the `bun test` command comes from `build.md`.
+4. Open the topic files under `.demo/claude-code/`. Check that the testing tools and conventions in the answer come from `testing.md`.
 
 ## Metrics and Limitations
 
 - As in Hermes, the limits count characters. The lab's limits are much lower than the defaults, so writes fail due to capacity much more often than they would in normal use.
-- The model decides what to remember and how to consolidate it. In the recorded run, it shortened "The online store project uses pnpm for all dependency installation" (商城项目统一用 pnpm 安装依赖) to "Use pnpm for all dependencies" (依赖统一用 pnpm), dropping the project scope. Another model may behave differently.
+- The model decides what to remember and how to consolidate it. In the recorded run, it shortened "Shop project installs dependencies with pnpm; entry point is src/main.ts." step by step to "Shop: bun deps (was pnpm), entry src/main.ts." Each round of shortening makes the entries terser and harder to understand out of context. Another model may behave differently.
 - Token counts are estimates. See `estimate_tokens()` in [`memlab/text.py`](../memlab/text.py).
 - Index mode has only 4 topic files. It does not show what happens when the index exceeds `max_lines`.
 
@@ -99,8 +103,8 @@ All 6 turns in Session 1 used the empty snapshot from the start of the session i
 
 These changes require live mode. The recordings contain no matching requests once you change the parameters or prompts.
 
-1. Change the `MEMORY.md` limit in `run.py` to 300. Record the number of errors in Session 1 and the final file contents.
-2. Remove the instruction "Do not save your own suggestions, plans, or task progress either" (你自己给出的建议、计划和任务进度也不要写进去) from `HERMES_SYSTEM`. Check whether the model saves the React 19 upgrade plan to memory in Session 2.
+1. Change the English `MEMORY.md` limit (`LIMITS` in `run.py`) to 300. Record the number of errors in Session 1 and the final file contents. When we tried 300, the model merged entries before the file filled up, and no write failed.
+2. Remove the instruction "do not write down your own suggestions, plans, or task progress" from `HERMES_SYSTEM`. Check whether the model saves the React 19 upgrade plan to memory in Session 2.
 3. Add a write-approval switch to `FileMemory`. Put proposed writes in a pending list and save them to disk only after confirmation. Hermes has a similar `write_approval` option.
 4. Set `max_lines` to 3 in `IndexedMemory`, leaving only the heading and the first two topics in the index. Ask the same question again and check whether the model can find `testing.md`.
 
@@ -110,144 +114,135 @@ These changes require live mode. The recordings contain no matching requests onc
 - In Lab 4, the model decides what to write and delete. In Lab 2, the Memory Writer and Memory Manager handle these operations automatically. Under what conditions can each approach fail?
 
 <details>
-<summary>Full run log (program output, in Chinese)</summary>
+<summary>Full run log (program output)</summary>
 
 <!-- output:start -->
 ````text
-━━━━ 会话 1：模型自己决定记什么（快照为空，写满时工具会报错） ━━━━
+━━━━ Session 1: the model decides what to remember (the snapshot is empty; the tool errors when a file is full) ━━━━
 
-用户：先说一下，以后给我写代码注释一律用中文，回答先给结论再讲原因。
-  模型调用 memory({"action": "add", "target": "USER.md", "content": "代码注释一律用中文；回答先给结论再讲原因。"})
-    │ 已添加。USER.md 当前用量 35% — 21/60
-助手：已记下：注释用中文，回答先结论后原因。
+User: Just so you know: from now on, always write code comments for me in Chinese, and when you answer, give the conclusion first and then the reasons.
+  Model calls memory({"action": "add", "target": "USER.md", "content": "Prefers code comments written in Chinese."})
+    │ Added. USER.md usage is now 41% — 41/100
+  Model calls memory({"action": "add", "target": "USER.md", "content": "Prefers answers that state the conclusion first, then the reasons."})
+    │ Error: USER.md is full: this write would bring it to 107/100 characters. Merge or delete old entries first, then write again.
+  Model calls memory({"action": "replace", "old_text": "Prefers code comments written in Chinese.", "content": "Wants code comments in Chinese; wants answers to give the conclusion first, then reasons.", "target": "USER.md"})
+    │ Changed. USER.md usage is now 89% — 89/100
+Assistant: Got it — I've saved both preferences.
 
-用户：我们商城项目装依赖统一用 pnpm。项目入口在 src/main.ts。
-  模型调用 memory({"action": "add", "content": "商城项目统一用 pnpm 安装依赖。", "target": "MEMORY.md"})
-    │ 已添加。MEMORY.md 当前用量 15% — 18/120
-助手：已记下：依赖统一用 pnpm。入口 `src/main.ts` 能从代码里直接看到，就不记了。
+- Code comments: Chinese from now on.
+- Answers: conclusion first, then the reasons.
 
-用户：昨天把 lodash 升到 4.18，构建直接挂了：它要求 Node 20，我们本机和 CI 都还是 Node 18，最后回滚才好。
-  模型调用 memory({"action": "add", "content": "lodash 4.18 要求 Node 20，本机与 CI 都是 Node 18，升级会导致构建失败（已回滚）。", "target": "MEMORY.md"})
-    │ 已添加。MEMORY.md 当前用量 62% — 74/120
-助手：结论：lodash 4.18 暂时不要升级，除非先把本机和 CI 的 Node 都升到 20。
+User: Our shop project always installs dependencies with pnpm. The project's entry point is src/main.ts.
+  Model calls memory({"action": "add", "content": "Shop project installs dependencies with pnpm; entry point is src/main.ts.", "target": "MEMORY.md"})
+    │ Added. MEMORY.md usage is now 36% — 73/200
+Assistant: Noted and saved: pnpm for dependency installs, and `src/main.ts` as the entry point.
 
-原因：4.18 要求 Node 20，而你们本机和 CI 都还是 Node 18，所以构建会直接失败；昨天已经回滚。这条已记进项目记忆，以后遇到依赖升级我会先提醒 Node 版本这个前提。
+User: Yesterday I upgraded lodash to 4.18 and the build broke outright: it requires Node 20, but our machines and CI are still on Node 18. Only rolling back fixed it.
+  Model calls memory({"action": "add", "content": "lodash 4.18 needs Node 20; project and CI run Node 18, so upgrading breaks the build — stay on the old version.", "target": "MEMORY.md"})
+    │ Added. MEMORY.md usage is now 92% — 184/200
+Assistant: Saved. Conclusion: don't upgrade lodash past the current version until Node 20 is adopted.
 
-用户：今天又踩坑了：升级 axios 以后二十多个测试失败，锁回旧版本才恢复。
-  模型调用 memory({"action": "add", "content": "axios 升级后 20 多个测试失败，已锁回旧版本。", "target": "MEMORY.md"})
-    │ 已添加。MEMORY.md 当前用量 84% — 101/120
-助手：结论：axios 先锁在旧版本，别急着升；要升的话，先单独开分支跑全量测试。
+Reasons: lodash 4.18 requires Node 20, while your machines and CI are on Node 18, so the build fails outright — rolling back was the only fix. I've recorded this so I won't suggest that upgrade again.
 
-原因：升级后二十多个测试失败，锁回旧版本才恢复，说明新版本有破坏性变更，或者测试里对它的行为有依赖。这条已记下。
+User: Hit another snag today: after upgrading axios, more than twenty tests failed; pinning it back to the old version fixed it.
+  Model calls memory({"action": "replace", "content": "Shop project: pnpm for deps, entry src/main.ts.", "old_text": "Shop project installs dependencies with pnpm; entry point is src/main.ts.", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 79% — 158/200
+  Model calls memory({"action": "replace", "content": "lodash 4.18 needs Node 20 (we run Node 18) — upgrade breaks build, stay pinned.", "old_text": "lodash 4.18 needs Node 20; project and CI run Node 18", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 63% — 126/200
+  Model calls memory({"action": "add", "content": "axios upgrade broke 20+ tests; pinning back to old version fixed it — keep axios pinned.", "target": "MEMORY.md"})
+    │ Error: MEMORY.md is full: this write would bring it to 214/200 characters. Merge or delete old entries first, then write again.
+  Model calls memory({"action": "replace", "content": "Keep deps pinned: lodash 4.18 needs Node 20 (we run 18) and breaks the build; axios upgrade broke 20+ tests.", "old_text": "lodash 4.18 needs Node 20 (we run Node 18) — upgrade breaks build, stay pinned.", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 78% — 155/200
+Assistant: Saved. Conclusion: keep axios pinned to the old version, same as lodash.
 
-另外提醒一句：MEMORY.md 已用到 84%，快满了。要不要我把 lodash 和 axios 这两条合并成一条“依赖升级踩坑”记录，腾点空间？
+Reasons: the axios upgrade caused 20+ test failures and pinning back fixed it; lodash 4.18 already failed for a Node 20 requirement. Both are now recorded as "don't upgrade" so I won't propose them again.
 
-用户：对了，CI 用的是 GitHub Actions，每次合并到 main 都会自动部署到预发环境。
-  模型调用 memory({"action": "replace", "old_text": "lodash 4.18 要求 Node 20", "content": "依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 Node 18）构建失败；axios 升级致 20+ 测试失败；均已回滚锁旧版。", "target": "MEMORY.md"})
-    │ 错误：MEMORY.md 已满：写入后会达到 122/120 字符。请先合并或删除旧条目，再重新写入。
-  模型调用 memory({"action": "remove", "old_text": "axios 升级后 20 多个测试失败", "target": "MEMORY.md"})
-    │ 已删除。MEMORY.md 当前用量 62% — 74/120
-  模型调用 memory({"action": "replace", "content": "依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 Node 18）构建失败；axios 升级致 20+ 测试失败；均已回滚锁旧版。", "old_text": "lodash 4.18 要求 Node 20", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 79% — 95/120
-  模型调用 memory({"action": "add", "content": "CI 用 GitHub Actions，合并到 main 自动部署预发环境。", "target": "MEMORY.md"})
-    │ 错误：MEMORY.md 已满：写入后会达到 133/120 字符。请先合并或删除旧条目，再重新写入。
-  模型调用 memory({"action": "replace", "content": "依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 Node 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。", "old_text": "依赖升级踩坑：lodash 4.18", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 77% — 92/120
-  模型调用 memory({"action": "add", "content": "CI 用 GitHub Actions，合并到 main 自动部署预发环境。", "target": "MEMORY.md"})
-    │ 错误：MEMORY.md 已满：写入后会达到 130/120 字符。请先合并或删除旧条目，再重新写入。
-  模型调用 memory({"action": "replace", "content": "依赖统一用 pnpm。", "old_text": "商城项目统一用 pnpm 安装依赖。", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 71% — 85/120
-  模型调用 memory({"action": "add", "content": "CI 用 GitHub Actions，合并到 main 自动部署预发环境。", "target": "MEMORY.md"})
-    │ 错误：MEMORY.md 已满：写入后会达到 123/120 字符。请先合并或删除旧条目，再重新写入。
-  模型调用 memory({"action": "replace", "content": "依赖升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。", "old_text": "依赖升级踩坑：lodash 4.18", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 67% — 80/120
-  模型调用 memory({"action": "add", "content": "CI 用 GitHub Actions，合并到 main 自动部署预发环境。", "target": "MEMORY.md"})
-    │ 已添加。MEMORY.md 当前用量 98% — 118/120
-助手：结论：已记下：CI 用 GitHub Actions，合并到 main 会自动部署到预发环境。
+User: Oh, and CI runs on GitHub Actions; every merge into main deploys automatically to the staging environment.
+  Model calls memory({"action": "replace", "content": "Shop: pnpm deps, entry src/main.ts, CI on GitHub Actions, merge to main auto-deploys to staging.", "old_text": "Shop project: pnpm for deps, entry src/main.ts.", "target": "MEMORY.md"})
+    │ Error: MEMORY.md is full: this write would bring it to 204/200 characters. Merge or delete old entries first, then write again.
+  Model calls memory({"action": "replace", "content": "Shop: pnpm deps, entry src/main.ts.", "old_text": "Shop project: pnpm for deps, entry src/main.ts.", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 72% — 143/200
+  Model calls memory({"action": "replace", "content": "Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.", "old_text": "Keep deps pinned: lodash 4.18 needs Node 20 (we run 18) and breaks the build; axios upgrade broke 20+ tests.", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 61% — 122/200
+  Model calls memory({"action": "add", "content": "CI is GitHub Actions; every merge to main auto-deploys to staging.", "target": "MEMORY.md"})
+    │ Added. MEMORY.md usage is now 94% — 188/200
+Assistant: Saved. Conclusion: treat merges to `main` as production-like — they deploy to staging automatically.
 
-原因：这条信息会影响以后的操作建议，比如依赖升级、回滚这类改动一旦合进 main，就会直接上预发，所以我会提醒你先在分支上验证。
+Reasons: CI is GitHub Actions, and every merge into `main` triggers an automatic staging deploy, so a broken dependency bump merged to `main` goes straight out. Combined with the pinned-deps notes, that's why those upgrades should be tested on a branch first.
 
-另外，MEMORY.md 已用到 98%（118/120），基本满了。我顺手把 lodash 和 axios 两条合并成了一条“依赖升级踩坑”，并精简了 pnpm 那条。下次再记新内容前，可能得先删掉或压缩旧条目，你到时候可以指定哪条不重要。
+User: The team just decided to switch from pnpm to bun.
+  Model calls memory({"action": "replace", "content": "Shop: bun for deps (switched from pnpm), entry src/main.ts.", "old_text": "Shop: pnpm deps, entry src/main.ts.", "target": "MEMORY.md"})
+    │ Error: MEMORY.md is full: this write would bring it to 212/200 characters. Merge or delete old entries first, then write again.
+  Model calls memory({"action": "replace", "content": "Shop: bun deps (was pnpm), entry src/main.ts.", "old_text": "Shop: pnpm deps, entry src/main.ts.", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 99% — 198/200
+  Model calls memory({"action": "replace", "content": "Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.", "old_text": "Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.", "target": "MEMORY.md"})
+    │ Changed. MEMORY.md usage is now 99% — 198/200
+Assistant: Saved. Conclusion: from now on I'll use `bun` for installs/scripts in this project, not pnpm.
 
-用户：团队刚决定从 pnpm 换成 bun 了。
-  模型调用 memory({"action": "replace", "content": "依赖统一用 bun（原 pnpm，团队已切换）。", "old_text": "依赖统一用 pnpm。", "target": "MEMORY.md"})
-    │ 错误：MEMORY.md 已满：写入后会达到 131/120 字符。请先合并或删除旧条目，再重新写入。
-  模型调用 memory({"action": "replace", "content": "升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。", "old_text": "依赖升级踩坑：lodash 4.18", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 97% — 116/120
-  模型调用 memory({"action": "replace", "content": "依赖统一用 bun（原 pnpm）。", "old_text": "依赖统一用 pnpm。", "target": "MEMORY.md"})
-    │ 错误：MEMORY.md 已满：写入后会达到 123/120 字符。请先合并或删除旧条目，再重新写入。
-  模型调用 memory({"action": "replace", "content": "CI 用 GitHub Actions，合并 main 自动部署预发。", "old_text": "CI 用 GitHub Actions", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 94% — 113/120
-  模型调用 memory({"action": "replace", "content": "依赖统一用 bun（原 pnpm）。", "old_text": "依赖统一用 pnpm。", "target": "MEMORY.md"})
-    │ 已修改。MEMORY.md 当前用量 100% — 120/120
-助手：结论：已更新为“依赖统一用 bun（原 pnpm）”。
+Reasons: the team switched package managers, so pnpm commands would be stale; the entry point (`src/main.ts`), pinned-deps notes, and the GitHub Actions → staging deploy flow are unchanged. Note that CI and local machines still need bun installed, and the lockfile will need regenerating.
 
-原因：团队已切换，旧记录会误导后续操作，所以直接改掉而不是新增一条。
+  In this session, writes failed 4 times, and the model changed or deleted old entries 8 times.
+  At the end of the session, the memory files on disk hold MEMORY.md: 3 entries, USER.md: 1 entries; but the system prompt sent to the model in this session stayed the same empty snapshot from the start and never changed once.
+  So the prefix cache is never invalidated; the model sees newly written content through the return value of each tool call.
 
-提醒：MEMORY.md 现在 120/120，完全满了。下次要记新东西前，得先删或压缩旧条目，比如“升级踩坑”那条可以再精简。
-
-  这一会话里写入报错 6 次，模型修改或删除旧条目 8 次。
-  会话结束时，磁盘上的记忆文件已有 MEMORY.md 3 条、USER.md 1 条；而这一会话发给模型的 system prompt 始终是开头那份空快照，一次也没变过。
-  所以前缀缓存不会作废；新写的内容，模型是通过每次工具调用的返回值看到的。
-
-━━━━ 会话 2：重新加载快照，带上会话 1 写下的记忆 ━━━━━━━━
-    │ ## MEMORY.md [100% — 120/120]
-    │ - 依赖统一用 bun（原 pnpm）。
-    │ - 升级踩坑：lodash 4.18 需 Node 20（本机/CI 为 18）构建失败；axios 升级致 20+ 测试失败；均已回滚。
-    │ - CI 用 GitHub Actions，合并 main 自动部署预发。
+━━━━ Session 2: reload the snapshot, now with the memories written in session 1 ━━━━
+    │ ## MEMORY.md [99% — 198/200]
+    │ - Shop: bun deps (was pnpm), entry src/main.ts.
+    │ - Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.
+    │ - CI is GitHub Actions; every merge to main auto-deploys to staging.
     │ 
-    │ ## USER.md [35% — 21/60]
-    │ - 代码注释一律用中文；回答先给结论再讲原因。
+    │ ## USER.md [89% — 89/100]
+    │ - Wants code comments in Chinese; wants answers to give the conclusion first, then reasons.
 
-用户：帮我把依赖装一下。另外我准备把 react 升到 19，有什么要注意的？
-助手：**结论：我这边没有终端权限，装依赖需要你自己跑 `bun install`（项目统一用 bun，别用 pnpm/npm）。React 19 升级建议单独开分支，先跑官方 codemod 再改代码。**
+User: Please install the dependencies for me. Also, I'm planning to upgrade react to 19; what should I watch out for?
+Assistant: I can't run commands in this session — no shell access — so you'll need to run the install yourself:
 
-装依赖：
 ```bash
 bun install
 ```
 
-React 19 注意事项：
+(That's the right one for this repo; it uses bun, not pnpm.)
 
-1. **同步升级**：`react`、`react-dom`、`@types/react`、`@types/react-dom` 必须一起到 19，混版本会报类型错。
-2. **被移除的 API**（最容易踩）：
-   - `ReactDOM.render` / `hydrate` / `unmountComponentAtNode` → 改用 `createRoot` / `hydrateRoot`
-   - `ReactDOM.findDOMNode`、字符串 ref、函数组件的 `defaultProps`、`propTypes` 全部移除
-   - `react-test-renderer` 已弃用
-3. **类型变化**：`ReactElement` 的 props 默认变成 `unknown`，`JSX` 全局命名空间移到 `React.JSX`。跑 `npx types-react-codemod@latest preset-19 ./src` 自动改。
-4. **新写法**：`ref` 可以直接当 prop 传（不用 `forwardRef`）；`<Context>` 可直接当 Provider；新增 `use()`、`useOptimistic`、`useFormStatus`、Actions。
-5. **第三方库兼容**：升级前先确认 react-router、状态库、UI 库（antd v5 对 19 需要兼容补丁，v6 才原生支持）、动画库的 peer 版本；enzyme 不支持 19，测试库要 `@testing-library/react` v16+。
-6. **StrictMode 更严格**：ref 回调不能有返回值、effect 里不能有未清理的副作用，dev 下会多报错。
-7. **结合本项目历史**：之前 lodash/axios 升级都因 Node 18 和测试挂了回滚，React 19 本身不要求 Node 20，但配套工具链（vite 插件、eslint 插件）可能要求，先在本地跑通 `bun test` 和构建再合 main（合 main 会自动部署预发）。
+## React 19 upgrade — what to watch
 
-需要的话我可以帮你列出仓库里所有依赖 React 的包，逐个核对兼容性。
+**Biggest risks for this repo, in order:**
 
-━━━━ 索引常驻、详情按需（Claude Code 的做法） ━━━━
-    │ # 记忆索引
-    │ - [构建与依赖](build.md)
-    │ - [代码风格](style.md)
-    │ - [测试](testing.md)
-    │ - [部署](deploy.md)
+1. **Don't merge straight to main.** CI auto-deploys every merge to main to staging, so do the upgrade on a branch and let CI run there first.
+2. **Pin the versions.** This project has a history of breakage from loose upgrades (axios cost 20+ tests). Pin `react`/`react-dom` to exact 19.x and `@types/react`/`@types/react-dom` to matching 19.x — mismatched types are the #1 source of noise.
+3. **Node 18 constraint.** React 19 itself is fine on 18, but check that any new tooling pulled in by the upgrade doesn't need Node 20 (same trap as lodash 4.18).
 
-用户：这个项目用什么跑测试？
-  模型调用 read_memory(testing.md)
-  模型调用 read_memory(build.md)
-助手：**测试工具**
-- 单元测试和组件测试：**vitest** + @testing-library/react
-- 端到端测试：**playwright**，只覆盖下单、支付、退款三条主流程
+**Breaking changes that actually bite:**
 
-**运行方式**：项目使用 bun 作为包管理器，因此用 `bun test` 运行测试；更新快照时用 `bun test -u`。
+- `ReactDOM.render` / `hydrate` / `unmountComponentAtNode` are gone → `createRoot` / `hydrateRoot`.
+- `findDOMNode`, string refs, legacy context, `defaultProps` on function components, and `propTypes` are all removed.
+- `react-test-renderer` is deprecated; `act` now comes from `react`, not `react-dom/test-utils`. If the test suite uses Enzyme, it's effectively unsupported — plan a migration to Testing Library.
+- `ref` is now a normal prop, so `forwardRef` is unnecessary (still works, but you can simplify).
+- Ref callbacks can return a cleanup function — returning anything else is now an error.
+- StrictMode double-invokes effects more aggressively; look for effects that aren't idempotent.
 
-**几个约定**
-- 测试文件与被测文件放在同一目录，命名为 `xxx.test.tsx`
-- 网络请求统一用 msw 模拟，不要直接请求测试环境
-- 新增组件至少写一个渲染测试和一个交互测试
+**Ecosystem check before you start:** verify peer-dep ranges for react-router, your UI library, form/state libs, and anything doing `ReactDOM.render` internally. Run `bun install` and read the peer warnings — that list is your real work plan.
 
-**常见失败原因**：CI 运行在 UTC，日期断言要固定时区；快照改动后要人工检查；偶发失败的 e2e 先重跑一次，不要直接加重试。
+Want me to look at the actual `package.json` and test setup and give you a concrete migration checklist?
 
-  常驻上下文的只有索引，约 34 token；把全部记忆文件都放进上下文则约 795 token。这次模型只读了 testing.md、build.md（约 435 token）。
+━━━━ Index always loaded, details on demand (the Claude Code approach) ━━━━
+    │ # Memory index
+    │ - [Build and dependencies](build.md)
+    │ - [Code style](style.md)
+    │ - [Testing](testing.md)
+    │ - [Deployment](deploy.md)
 
-模型写下的记忆文件在：…\labs\04-file-memory\.demo
+User: What does this project use to run tests?
+  Model calls read_memory(testing.md)
+Assistant: **Vitest** (with `@testing-library/react`) for unit/component tests, and **Playwright** for end-to-end tests (covering ordering, payment, and refunds).
+
+Notes:
+- Test files live next to the code as `xxx.test.tsx`.
+- Network calls are mocked with **msw**.
+- Update snapshots with `bun test -u` (and review them manually).
+
+  Only the index stays in context, about 29 tokens; putting all the memory files in context would take about 714 tokens. This time the model read only testing.md (about 183 tokens).
+
+The memory files the model wrote are in: …\labs\04-file-memory\.demo
 ````
 <!-- output:end -->
 

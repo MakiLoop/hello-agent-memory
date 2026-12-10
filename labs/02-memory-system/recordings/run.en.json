@@ -1,0 +1,929 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-10",
+  "calls": 46
+ },
+ "items": [
+  {
+   "key": "41034538281ca6db488e256d06383b38077f50c093d12ece0a4fdd94ee03055a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"The message is a one-off request to continue today's frontend work, containing no durable preference, correction, lesson, or stable fact worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 416,
+     "completion_tokens": 126,
+     "total_tokens": 542,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 85
+     }
+    }
+   }
+  },
+  {
+   "key": "897e079cb4b397db5f545e7aeb8bf0f1d591fb326192e595e3bf6d9a36e89bba",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user prefers code comments to be written in Chinese.\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The user stated a lasting preference about how code comments should be written, which is worth remembering across projects.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 418,
+     "completion_tokens": 109,
+     "total_tokens": 527,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 35
+     }
+    }
+   }
+  },
+  {
+   "key": "4f2327e75f962ecfc88e374f99ae366dbf659f998b66d1cc5f2946fce13d274b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"The entry file path is code structure information that can be looked up directly in the repository, so it is not worth long-term memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 410,
+     "completion_tokens": 78,
+     "total_tokens": 488,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 40
+     }
+    }
+   }
+  },
+  {
+   "key": "9d9939d6c05b2e0d2d7d06849489690eb4707907185dfb4ea47ef595c9946f88",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The shop-web project's team rule is to install dependencies with pnpm rather than npm or yarn.\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"The message states a stable team convention for the current project, which is worth remembering for future dependency installs.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 419,
+     "completion_tokens": 154,
+     "total_tokens": 573,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 70
+     }
+    }
+   }
+  },
+  {
+   "key": "1b4dea31cc25e73545124aa48b3c6adb4635a56ab0938b920145e96de6ac2063",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"Upgrading lodash to the latest version on 2026-11-30 broke the shop-web build outright, and only rolling back to the previous version fixed it; lodash upgrades should be treated cautiously in this project.\", \"kind\": \"lesson\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"The message records a concrete build-breaking pitfall and its workaround, which is a useful long-term lesson for this project.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 422,
+     "completion_tokens": 212,
+     "total_tokens": 634,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 100
+     }
+    }
+   }
+  },
+  {
+   "key": "5af8bbedd7c1efd44f11ce08afc6811349da64f5bcdda73225e0ea1ac9f71d6f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new memory records a lodash upgrade incident and cautionary lesson for shop-web, which is unrelated to the existing pnpm dependency-installation preference, so it should be added as a new memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 406,
+     "completion_tokens": 105,
+     "total_tokens": 511,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 42
+     }
+    }
+   }
+  },
+  {
+   "key": "8be186bdc9dbd801365ead5e0d8912f988647cf8cda86c936574d3d4118e00e6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user lives in Hangzhou.\", \"kind\": \"fact\", \"importance\": 6, \"scope\": \"user\", \"expires_at\": null}, {\"content\": \"The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week.\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": \"2026-12-06T23:59\"}], \"reason\": \"The user's residence is a stable personal fact, and the request for brief replies is a preference tied to a stated deadline this week, so it is recorded with an expiry.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 425,
+     "completion_tokens": 284,
+     "total_tokens": 709,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 135
+     }
+    }
+   }
+  },
+  {
+   "key": "18440352b28cb4f46f321870c949e2f4effff8c63bda9fdb4a9a0d405f3d2738",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The user's residence in Hangzhou is unrelated to the existing preference about Chinese code comments, so it is new information to add.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 358,
+     "completion_tokens": 69,
+     "total_tokens": 427,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21
+     }
+    }
+   }
+  },
+  {
+   "key": "b6cfb5a1d02c1fa821090395a0eebe3f0477c99b019525bcab2b3134596683ab",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new preference about short replies during the week of 2026-12-01 is unrelated to the existing memories about code comment language and the user's location, so it should be added as a new memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 397,
+     "completion_tokens": 111,
+     "total_tokens": 508,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 46
+     }
+    }
+   }
+  },
+  {
+   "key": "15de7a6e06a7854bd16a088ed7f9245c38476e50d22cb58965737705c32896f2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The shop-web project switched from pnpm to bun in late November 2026, so dependencies should be installed with bun from now on.\", \"kind\": \"fact\", \"importance\": 8, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"The message states a durable project-level tooling change (pnpm to bun) that affects how dependencies are installed going forward, so it is worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 425,
+     "completion_tokens": 240,
+     "total_tokens": 665,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 140
+     }
+    }
+   }
+  },
+  {
+   "key": "0fb98303d97f1754e765e44877f895c62ac7c08fb9302e8eabfdd94149bcfe6a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 2, \"content\": \"The shop-web project's team rule was to install dependencies with pnpm rather than npm or yarn, but the project switched from pnpm to bun in late November 2026, so dependencies should now be installed with bun.\", \"reason\": \"The new memory changes the same dependency-installation rule recorded in memory #2, so that memory should be updated to reflect the switch to bun.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 446,
+     "completion_tokens": 187,
+     "total_tokens": 633,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 90
+     }
+    }
+   }
+  },
+  {
+   "key": "040f19ec713de1fdc94bc7d131589cef0390c56bf599791109faf99d128c2675",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user prefers code comments to be written in Chinese.\", \"kind\": \"preference\", \"importance\": 6, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The message expresses a durable preference about comment language, which is worth remembering for future work.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 409,
+     "completion_tokens": 227,
+     "total_tokens": 636,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 156
+     }
+    }
+   }
+  },
+  {
+   "key": "66f01a83203b928fbf1223f9cc3cecba578f7e5415ad8b3a68b6b7fd1671756a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"NOOP\", \"target\": 1, \"content\": null, \"reason\": \"Existing memory #1 already states the user prefers code comments in Chinese, so the new memory adds nothing.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 420,
+     "completion_tokens": 58,
+     "total_tokens": 478,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 13
+     }
+    }
+   }
+  },
+  {
+   "key": "b3c55add2bd7056db9fe7e396c5b8062b6ce956cbd5be64d49be00c3cb25efd9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\":[{\"content\":\"The user prefers answers to state the conclusion first, followed by the reasons.\",\"kind\":\"preference\",\"importance\":7,\"scope\":\"user\",\"expires_at\":null}],\"reason\":\"The message expresses a stable answer-format preference that applies across the user's projects.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 415,
+     "completion_tokens": 153,
+     "total_tokens": 568,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 89
+     }
+    }
+   }
+  },
+  {
+   "key": "40f75d2b4595d890d6911a9e9d38862bc9affb0015e9e27818c6f391484a09d5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The preference for conclusion-first answers is new information not covered by any existing memory, which concern comment language, reply brevity, and location.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 424,
+     "completion_tokens": 87,
+     "total_tokens": 511,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 37
+     }
+    }
+   }
+  },
+  {
+   "key": "33781a0c442bcc26e989027535e49fc67c62c7a3216be9740348d26911c23dab",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"Upgrading axios in the shop-web project caused more than twenty tests to fail at once on 2026-12-03, and only rolling back to the previous axios version resolved the failures.\", \"kind\": \"lesson\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"The message records a concrete pitfall and its resolution in the current project, which is useful long-term experience for future dependency upgrades.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 424,
+     "completion_tokens": 215,
+     "total_tokens": 639,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 108
+     }
+    }
+   }
+  },
+  {
+   "key": "619a7738d64d4fd44f2132d722dfff88566a782cd65ad3cee54548032582a15f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new lesson concerns an axios upgrade causing test failures on 2026-12-03, a distinct incident from the existing lodash build-break lesson, so it neither duplicates nor conflicts with any stored memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 483,
+     "completion_tokens": 126,
+     "total_tokens": 609,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 61
+     }
+    }
+   }
+  },
+  {
+   "key": "a3ea67af9c0d3186e212fde169d4e6c66a740564912e09c4932ea9d83babc04b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"The message is a one-off statement of what the user is working on today, which is already reflected in the current project context and carries no lasting preference, fact, or lesson.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 410,
+     "completion_tokens": 171,
+     "total_tokens": 581,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 124
+     }
+    }
+   }
+  },
+  {
+   "key": "3ee43af5c4682f6e0f5b74eaf30ddb8b34c6ed41c53112143a78b760ac4462be",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The blog project uses npm as its package manager, and the user does not want it switched to any other package manager.\", \"kind\": \"preference\", \"importance\": 7, \"scope\": \"project\", \"expires_at\": null}], \"reason\": \"The user gave a stable project-level constraint about the package manager that should guide future work.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 412,
+     "completion_tokens": 123,
+     "total_tokens": 535,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "7027e0e9f2c2b16a06ac1f7f151d393bca2e5c5928e013c03a25d9cd03429564",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new preference about the blog project's package manager (npm, not to be switched) is not covered by any existing memory, so it should be added.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 460,
+     "completion_tokens": 79,
+     "total_tokens": 539,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "c9d95668ca1ef99e05132579c8b6c2f89fac9db15c3401fe3385f67939b83966",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"rules\": [{\"from\": [3, 8], \"rule\": \"Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.\"}]}"
+    },
+    "usage": {
+     "prompt_tokens": 246,
+     "completion_tokens": 124,
+     "total_tokens": 370,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 73
+     }
+    }
+   }
+  },
+  {
+   "key": "fb35b7576fe4bda3ea5bb93219c846fa2b26a7240e0f9e110c90013dc650823c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user's home location/residence information, previously shared with the assistant, is to be forgotten and no longer retained.\", \"kind\": \"forget\", \"importance\": 8, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The user explicitly requested deletion of previously shared residence information, so a single forget record was output.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 412,
+     "completion_tokens": 99,
+     "total_tokens": 511,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 14
+     }
+    }
+   }
+  },
+  {
+   "key": "ad3aa43f92a657752d2be357be16763efcd6d8b0129b584e83fcb5e560328070",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"DELETE\", \"target\": 4, \"content\": null, \"reason\": \"The user requests that their home location/residence information be forgotten, which corresponds to existing memory #4 stating they live in Hangzhou.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 423,
+     "completion_tokens": 87,
+     "total_tokens": 510,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 37
+     }
+    }
+   }
+  },
+  {
+   "key": "90867038453c642f1ddfc3b091506dc020848a88fc401578a2f894af72e24c85",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "install dependencies deps package manager setup"
+    },
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 213,
+     "total_tokens": 316,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 205
+     }
+    }
+   }
+  },
+  {
+   "key": "355b6204828614ab1caf506b31660d4c67f8e1d97bffb16cebacbe4c62e6ef13",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"6\": 1, \"10\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 218,
+     "completion_tokens": 116,
+     "total_tokens": 334,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 99
+     }
+    }
+   }
+  },
+  {
+   "key": "253f025fd47109e5af4690620deb0ed91921b6ed1b852c4f527ce08847693070",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Run `bun install` in the shop-web project—dependencies are managed with bun now, not pnpm."
+    },
+    "usage": {
+     "prompt_tokens": 178,
+     "completion_tokens": 154,
+     "total_tokens": 332,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 129
+     }
+    }
+   }
+  },
+  {
+   "key": "99903263ac748645a277c6058a0e8c5ce3dbdbc8f380476e81c2dd4170cdf4ba",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "React 19 upgrade breaking changes migration compatibility pitfalls watch out"
+    },
+    "usage": {
+     "prompt_tokens": 112,
+     "completion_tokens": 203,
+     "total_tokens": 315,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 191
+     }
+    }
+   }
+  },
+  {
+   "key": "b3f6a407e429311bb9819d996e4d5133e7c410a34c0eff3fa2777f286510b076",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 0.4}}"
+    },
+    "usage": {
+     "prompt_tokens": 170,
+     "completion_tokens": 140,
+     "total_tokens": 310,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 127
+     }
+    }
+   }
+  },
+  {
+   "key": "45a93ef9bd00769e9766702916f23330e9fd6a0d50cdd2843546bc3ebe117afc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Watch for removed legacy APIs (ReactDOM.render, findDOMNode, string refs, function-component defaultProps), ref-as-prop and cleanup-return changes, stricter act/StrictMode behavior, and TypeScript/type-package updates. Also verify your router, state, UI, and test libraries support React 19 before upgrading."
+    },
+    "usage": {
+     "prompt_tokens": 112,
+     "completion_tokens": 180,
+     "total_tokens": 292,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 111
+     }
+    }
+   }
+  },
+  {
+   "key": "ab0fb061dbe78c44945d2f4e17fc0eecd8581088bed8d81ebf582b02ba3cfbc0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "comments language code documentation programming comment language"
+    },
+    "usage": {
+     "prompt_tokens": 105,
+     "completion_tokens": 226,
+     "total_tokens": 331,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 218
+     }
+    }
+   }
+  },
+  {
+   "key": "a66d03ecdcd12b007271388d7822dc7942b41d036f53223a2c79637574bd2bac",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"1\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 144,
+     "completion_tokens": 70,
+     "total_tokens": 214,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 59
+     }
+    }
+   }
+  },
+  {
+   "key": "aceeec6d6c6e02bb4234f5da11cbb97bd979025ffb27e099884057757b392c40",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Comments should be written in Chinese."
+    },
+    "usage": {
+     "prompt_tokens": 146,
+     "completion_tokens": 9,
+     "total_tokens": 155,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "ff07a46d7537e61d50999f6663fdc8fdb1644b71dd7406ba607e55f27f7edbf9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "blog tool install dependencies package manager dependency installation"
+    },
+    "usage": {
+     "prompt_tokens": 106,
+     "completion_tokens": 139,
+     "total_tokens": 245,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 130
+     }
+    }
+   }
+  },
+  {
+   "key": "27d921626abf321e84cd6ed90617c8594fcb72288fa0852e506cf1c65485a989",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"9\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 158,
+     "completion_tokens": 70,
+     "total_tokens": 228,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 59
+     }
+    }
+   }
+  },
+  {
+   "key": "bec10ee2fbc409451661e820fd01aaed9cabdb65563278b91a4b47ccc286ad10",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "The blog project uses **npm** to install dependencies."
+    },
+    "usage": {
+     "prompt_tokens": 159,
+     "completion_tokens": 29,
+     "total_tokens": 188,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "0f6df40113bf8988db1eeef12b7f7dff7b4e134b0aa80904d869776b70ac1de5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "city live location residence hometown current address"
+    },
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 171,
+     "total_tokens": 274,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 163
+     }
+    }
+   }
+  },
+  {
+   "key": "94e0739bcb9472ca974d662e4e95bd312b8cb9761bd0b7f810ae6f608f1d324c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know — I don't have any information about where you live."
+    },
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 45,
+     "total_tokens": 148,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "5d1dd2b8d33ed24a6c4d409661958f2bc7d93651108e4cc7d47cb3452c1a510b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Use bun (the project switched from pnpm to bun in late November 2026):\n\n```bash\nbun install\n```\n\nIf you want a clean reinstall:\n\n```bash\nrm -rf node_modules && bun install\n```\n\nDon't use `pnpm install` or `npm install` — that would regenerate a different lockfile and drift from the team setup. If `bun install` fails, paste the error and I'll help debug."
+    },
+    "usage": {
+     "prompt_tokens": 1805,
+     "completion_tokens": 185,
+     "total_tokens": 1990,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 92
+     }
+    }
+   }
+  },
+  {
+   "key": "4c72b18a62e2a66c65e49487d7f660698e94b5f426504c8b716ff7d0f6bdf316",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I can't see your repo, so treat this as a checklist to run against your actual `package.json` and source. Do it on a branch, pin `react`/`react-dom` to the latest 19.x, and bump `@types/react`/`@types/react-dom` to `^19` at the same time.\n\n**Hard removals — grep for these first**\n- `ReactDOM.render` / `ReactDOM.hydrate` / `unmountComponentAtNode` / `findDOMNode` → `createRoot` / `hydrateRoot` / `root.unmount()`\n- String refs, legacy context (`contextTypes`/`childContextTypes`), `React.createFactory`\n- `defaultProps` on function components (still fine on classes), `propTypes`\n- `react-dom/test-utils`'s `act` → `React.act`\n- `react-dom/server`'s `renderToNodeStream` / `renderToStaticNodeStream`\n- `react-test-renderer` is deprecated — move to Testing Library\n\n**Behavior changes that actually bite**\n- `ref` is now a normal prop: `forwardRef` still works but isn't needed. `element.ref` is gone — use `element.props.ref`. Some third-party libs break on this.\n- Ref callbacks can return a cleanup function, and StrictMode will call it. If a ref callback returns a non-function value, TS errors.\n- `useId` format changed (now `«r0»`-style instead of `:r0:`). Any CSS selector or snapshot test hardcoding the old format breaks.\n- `<title>`, `<meta>`, `<link>` rendered anywhere are hoisted to `<head>`. If you use `react-helmet`/`react-helmet-async`, check for conflicts.\n- `<Context>` works as a provider; `<Context.Provider>` still works.\n- Hydration mismatch error messages changed — snapshot tests will need updating.\n- `useFormState` → `useActionState` (from `react`), `useFormStatus` stays in `react-dom`.\n\n**TypeScript is usually the biggest pain**\n`@types/react@19` changed: `ReactElement` props default to `unknown` (not `any`), the global `JSX` namespace is gone (use `React.JSX`), `useRef` now requires an argument, and `ReactNode` no longer includes `{}`. Run the codemod:\n```bash\nnpx types-react-codemod@latest preset-19 ./src\n```\n\n**Libraries to verify peer deps on**\n`react-router` (v7 for 19), `react-hook-form` (recent 7.x), `react-window` (1.8 peers cap at 18 — check for a 19-compatible release), your UI kit (antd needs the v5 React 19 patch; MUI v6+), `framer-motion`/`motion`, `@testing-library/react` v16, `zustand` v5, `@tanstack/react-query` v5.5x+. `bun outdated` plus a look at each package's peer range is faster than guessing.\n\n**Rollout**\nRun the official codemod (`npx codemod@latest react/19/migration-recipe`), then tests, then staging. You don't have to adopt Actions/`use`/`useOptimistic` — the upgrade is mostly compatible; adopt them later.\n\nOne tie-in to your cart page: React 19's `preload`/`preinit` from `react-dom` and the new `onCaughtError`/`onUncaughtError` options on `createRoot` are worth wiring into your tracking setup.\n\nAlso — I don't have access to your repo, so the tooling details I mentioned in the previous answer (bun, the lockfile switch) should be verified against your actual `package.json` and lockfile before you rely on them."
+    },
+    "usage": {
+     "prompt_tokens": 1842,
+     "completion_tokens": 7254,
+     "total_tokens": 9096,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6402
+     }
+    }
+   }
+  },
+  {
+   "key": "704af3adce1627f828514380fb65c79215f9a065026f5d25507f52407dc0b3f8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Chinese — that's your stated preference. I'll write code comments in Chinese going forward. If a file already has a consistent style in another language, I'll match the file rather than mix."
+    },
+    "usage": {
+     "prompt_tokens": 2747,
+     "completion_tokens": 70,
+     "total_tokens": 2817,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     }
+    }
+   }
+  },
+  {
+   "key": "59d0366f7a8d90080081a9b3a6e305d5336bbbabc9197abd86937457ba29ff39",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Use `bun install` in the shop-web root. I can't run commands in this session, so please execute it yourself.\n\nReasons:\n- The team switched from pnpm to bun in late November 2026, so bun is now the standard package manager.\n- Don't mix package managers: if a `pnpm-lock.yaml` is still in the repo, delete it and commit `bun.lock` instead, otherwise dependency versions will drift between machines.\n\nIf the install fails, paste the error and I'll help debug."
+    },
+    "usage": {
+     "prompt_tokens": 1893,
+     "completion_tokens": 250,
+     "total_tokens": 2143,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 138
+     }
+    }
+   }
+  },
+  {
+   "key": "50945087d440ca94744f17fe1c5f06c5ebf6ebe3b4a2a1f2325a23d33431e426",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Upgrade on a separate branch, and after each step run `bun install`, the build, and the test suite; if anything breaks, roll back to the previous version. React 19 has several breaking changes, so don't upgrade everything at once.\n\nMain things to watch for:\n\n- **Removed legacy APIs**: `ReactDOM.render`, `ReactDOM.hydrate`, `unmountComponentAtNode`, `findDOMNode`, string refs, and `defaultProps` on function components are all gone. Search the codebase for these first.\n- **`ref` is now a normal prop**: `forwardRef` is no longer required, but existing `forwardRef` code still works. If you use `ref` as a prop name for other purposes, check for conflicts.\n- **Context**: you can now write `<Context value={...}>` instead of `<Context.Provider>`; the old form still works.\n- **TypeScript**: types moved into `@types/react@19`; some type signatures changed (e.g. `useRef` now requires an argument), so expect a batch of type errors.\n- **Third-party compatibility**: check peer dependency ranges for react-router, UI component libraries, react-hook-form, react-window, and similar. Many libraries only added React 19 support in later versions, so upgrade those together.\n- **Error handling**: `onUncaughtError` / `onCaughtError` / `onRecoverableError` options changed; if you have a custom error boundary setup, review it.\n- **UMD builds removed**: if anything loads React from a CDN script tag, switch to ESM.\n\nUseful codemods: `npx types-react-codemod@latest preset-19 ./src` for types, and the React team's migration recipe codemod for the API removals. Run them, then fix what's left by hand."
+    },
+    "usage": {
+     "prompt_tokens": 2024,
+     "completion_tokens": 682,
+     "total_tokens": 2706,
+     "prompt_tokens_details": {
+      "cached_tokens": 1792
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 286
+     }
+    }
+   }
+  },
+  {
+   "key": "72a7c65bc1db8c244f69a8c83c3d4479164ec96d7ec48c17ddaa9c2811090bb7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Chinese.\n\nThat's your stated preference from earlier: code comments in Chinese. Keep identifiers, API names, and technical terms in English as usual; only the explanatory text is in Chinese."
+    },
+    "usage": {
+     "prompt_tokens": 2432,
+     "completion_tokens": 63,
+     "total_tokens": 2495,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "793a2e383749176afad380bd772a4c5c40d750ca8380e733405149365ea70c41",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Use bun, since the project switched from pnpm to bun in late November 2026:\n\n```bash\nbun install\n```\n\nIf you have a stale `pnpm-lock.yaml` lying around, delete it first so it doesn't confuse anyone, and commit the `bun.lock` that gets generated."
+    },
+    "usage": {
+     "prompt_tokens": 1805,
+     "completion_tokens": 183,
+     "total_tokens": 1988,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 117
+     }
+    }
+   }
+  },
+  {
+   "key": "03e064b2af2d3fc912a3794d7f67165ebd1ffb7a824430370e02546f85ec28c2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Run the official codemod first, then fix what it can't handle:\n\n```bash\nnpx codemod@latest react/19/migration-recipe\n```\n\n**Breaking changes to check:**\n- `ReactDOM.render` / `hydrate` / `unmountComponentAtNode` are gone — use `createRoot` / `hydrateRoot` / `root.unmount()`.\n- `findDOMNode` is removed. Any component or library that relies on it will break.\n- String refs and legacy context are removed.\n- `defaultProps` on function components is ignored — switch to default parameters.\n- `propTypes` is ignored on function components.\n- UMD builds are gone; if anything loads React from a CDN script tag, it needs a bundler now.\n- `act` moved from `react-dom/test-utils` to `react`.\n\n**TypeScript:**\n- Upgrade `@types/react` and `@types/react-dom` to v19 together with React.\n- `useRef` now requires an argument — `useRef<T>()` becomes `useRef<T>(null)`.\n- `ReactElement` props default changed from `any` to `unknown`, which surfaces as errors in generic wrapper components.\n- The global `JSX` namespace moved to `React.JSX`.\n\n**In this project specifically:** check the peer dependency ranges of `react-hook-form`, `zod`'s resolver, `react-window`, and your UI/styling library before bumping. Older versions of some of these still use `findDOMNode` or `defaultProps`. Also check your router and any animation library.\n\n**Then:** run the test suite, and manually click through cart and checkout — those are the flows most likely to hit ref and form-library issues.\n\nOne correction on my previous message: I don't actually have visibility into this project's package manager history, so the \"switched to bun in late November 2026\" claim was not something I could know. Check `packageManager` in `package.json` and the lockfile that's actually committed before running `bun install`."
+    },
+    "usage": {
+     "prompt_tokens": 1815,
+     "completion_tokens": 1181,
+     "total_tokens": 2996,
+     "prompt_tokens_details": {
+      "cached_tokens": 1536
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 740
+     }
+    }
+   }
+  },
+  {
+   "key": "4f292981c9fd9da1382f0831838879e5414e43d4b198a3505d3383119077e625",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Chinese — that's your stated preference. I'll write code comments in Chinese going forward."
+    },
+    "usage": {
+     "prompt_tokens": 2309,
+     "completion_tokens": 41,
+     "total_tokens": 2350,
+     "prompt_tokens_details": {
+      "cached_tokens": 1792
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    }
+   }
+  }
+ ]
+}

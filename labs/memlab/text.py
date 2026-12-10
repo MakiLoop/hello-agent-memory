@@ -7,14 +7,33 @@ import math
 import re
 from collections import Counter
 
+from .lang import EN
+
 _WORD = re.compile(r"[a-z0-9][a-z0-9_.+\-]*")
 _CJK = re.compile(r"[\u4e00-\u9fff]+")
 STOPWORDS = set("的 了 是 在 我 你 他 她 它 们 和 与 及 也 就 都 而 着 吧 呢 吗 啊 呀 哈 这 那 个 一 有 要 会 能 把 被 给 让 对 从 到 为 以 之 么 什 怎 用 下 说 再 还 很 得 地 先".split())
+# 英文模式：去掉虚词，再做一点最简单的词形归并（dependencies / dependency、upgraded / upgrade 能互相匹配）
+EN_STOPWORDS = set("""a an the and or but nor of to in on at for with by from as into onto about over under after before
+is are was were be been being am do does did done have has had having it its this that these those there here
+i me my mine we us our you your he him his she her they them their what which who whom whose when where why how
+all any both each few more most other some such no not only own same so than too very can could will would shall
+should may might must just also again then once up down out off if s t don doesn didn won let""".split())
+
+
+def _stem(w):
+    for suf, keep in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
+        if w.endswith(suf) and len(w) - len(suf) >= 3 and not w.endswith("ss"):
+            w = w[: -len(suf)] + keep
+            break
+    return w[:-1] if w.endswith("e") and len(w) > 4 else w     # upgrade / upgraded / upgrading → upgrad
 
 
 def tokenize(text):
     """'升级 lodash 后构建挂了' -> ['lodash', '升级', '后构', '构建', '建挂', '升', '级', '构', '建', '挂']"""
     text = text.lower()
+    if EN:
+        words = (w.rstrip("._+-") for w in _WORD.findall(text))
+        return [_stem(w) for w in words if w and w not in EN_STOPWORDS]
     toks = _WORD.findall(text)
     for run in _CJK.findall(text):
         toks += [a + b for a, b in zip(run, run[1:])]

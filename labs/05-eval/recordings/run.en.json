@@ -1,0 +1,3269 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-10",
+  "calls": 163
+ },
+ "items": [
+  {
+   "key": "e5250a130359c4a20c4f384b80a181d367c16752fadcc6f6b7284b06a61b3a8e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"The message is casual small talk and a one-off request for weekend suggestions, with no stable preferences, facts, or corrections worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 417,
+     "completion_tokens": 103,
+     "total_tokens": 520,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 65
+     }
+    }
+   }
+  },
+  {
+   "key": "f8d8d80012dcdf5f092e79523b90045577e30906c1f51cdb53123954c71baa66",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user usually goes hiking on weekends.\", \"kind\": \"preference\", \"importance\": 6, \"scope\": \"user\", \"expires_at\": null}, {\"content\": \"The user is based in or near Hangzhou, China.\", \"kind\": \"fact\", \"importance\": 6, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The weekend hiking habit and the user's Hangzhou location are stable personal facts worth remembering, while the specific request for route recommendations is a one-off ask.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 416,
+     "completion_tokens": 345,
+     "total_tokens": 761,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 223
+     }
+    }
+   }
+  },
+  {
+   "key": "521135a4cf58f22be0fc0aa5c5a8c250d121aca9f2d676866f0c308d3900ca0e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The user's location in or near Hangzhou, China is new information unrelated to the existing hiking preference memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 360,
+     "completion_tokens": 63,
+     "total_tokens": 423,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "95b97b15ffee28838489cc63c7341023297c0cdb02dffd35dba408812ab16ad2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user has an orange cat.\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}, {\"content\": \"As of early October 2026, the user's orange cat has been picky about its food.\", \"kind\": \"fact\", \"importance\": 3, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"Pet ownership is a stable personal fact worth remembering, and the cat's current picky eating may be relevant context for future conversations.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 416,
+     "completion_tokens": 380,
+     "total_tokens": 796,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 256
+     }
+    }
+   }
+  },
+  {
+   "key": "a411b3ae88eed5cadc13a8360a20e69463ec6200e01501bd2c07b10e158cf5c0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new fact about the user's orange cat is unrelated to the existing memories about weekend hiking and location, so it should be added as a new memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 379,
+     "completion_tokens": 78,
+     "total_tokens": 457,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "1a68586b3c159a6adab39cab9a949bc56ad3ae5801bacfd61a56a539339c6b47",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 3, \"content\": \"The user has an orange cat, which as of early October 2026 has been picky about its food.\", \"reason\": \"The new memory adds a detail about the user's existing orange cat, so the existing cat fact should be updated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 412,
+     "completion_tokens": 208,
+     "total_tokens": 620,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 140
+     }
+    }
+   }
+  },
+  {
+   "key": "3620652eca409a7cd92ee25beab08ca4680c136ed20047b7f21cd9061f931639",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user is allergic to mangoes and must not be recommended any food containing mango.\", \"kind\": \"fact\", \"importance\": 8, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The message states a stable, safety-relevant personal fact (a food allergy) that should apply across all of the user's projects.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 420,
+     "completion_tokens": 154,
+     "total_tokens": 574,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 69
+     }
+    }
+   }
+  },
+  {
+   "key": "632b35e98175e108180228bdfa005c0aafb37cd01cb4d91e1a866d891aef7bc9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The mango allergy is new information not covered by any existing memory (cat, hiking, location), so it should be added as a new fact.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 424,
+     "completion_tokens": 68,
+     "total_tokens": 492,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "bec535300d0f89692e4bae24cfbb821d5f93007bd4d77405088f7c8a46d7dd92",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user has a cat named Tuanzi.\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The cat's name is a stable personal fact about the user worth remembering, while the nickname request itself is a one-off task.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 420,
+     "completion_tokens": 136,
+     "total_tokens": 556,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 59
+     }
+    }
+   }
+  },
+  {
+   "key": "cb5c01f738c922d2d41d453cedf32a29618c54a20456898e7652dfc68ee318a0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 4, \"content\": \"The user has an orange cat named Tuanzi, which as of early October 2026 has been picky about its food.\", \"reason\": \"The new memory adds the cat's name to the existing memory about the user's orange cat, so that memory should be updated rather than duplicated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 446,
+     "completion_tokens": 161,
+     "total_tokens": 607,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 83
+     }
+    }
+   }
+  },
+  {
+   "key": "12fde706064dceb5f72b9120cdfba466c335cfcfef47694a7ee269d6e89ef52c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user started learning to play the guitar on 2026-10-17, taking lessons from a teacher named Mr. Zhou, whom the user describes as very patient.\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The user shared a stable personal fact (starting guitar lessons and their teacher) that is useful long-term context about them, while the rest was conversational detail.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 419,
+     "completion_tokens": 233,
+     "total_tokens": 652,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 126
+     }
+    }
+   }
+  },
+  {
+   "key": "7c08b1144d555153e69840b854ec4a2df0ca56396ff124a8553b70660acf0bac",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new memory about starting guitar lessons with Mr. Zhou is not covered by any existing memory, so it should be added as a new fact.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 475,
+     "completion_tokens": 74,
+     "total_tokens": 549,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 23
+     }
+    }
+   }
+  },
+  {
+   "key": "cc90068231f2efad9976ac9e3afd75eac73c81d8c2bf188d89db63327f75c480",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user prefers weekly reports to be written in a fairly formal tone.\", \"kind\": \"preference\", \"importance\": 3, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The request is a one-off writing task, but it reveals a stable writing-style preference (formal tone for weekly reports) worth noting at low importance.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 416,
+     "completion_tokens": 285,
+     "total_tokens": 701,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 199
+     }
+    }
+   }
+  },
+  {
+   "key": "cab26c3fd05675520f8e77312b81335edc460b0d42f8f1d948a41ed8e2b24574",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The preference for a fairly formal tone in weekly reports is new information unrelated to any existing memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 502,
+     "completion_tokens": 62,
+     "total_tokens": 564,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21
+     }
+    }
+   }
+  },
+  {
+   "key": "a1b82c447ca226aacd78317accacaf4643883644e74d411268c5743241bbe850",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user is a product manager at a cross-border e-commerce company.\", \"kind\": \"fact\", \"importance\": 6, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The message states a stable professional fact about the user that is useful for tailoring future assistance.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 413,
+     "completion_tokens": 114,
+     "total_tokens": 527,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 41
+     }
+    }
+   }
+  },
+  {
+   "key": "4725a395ca357a489e2820c6706fb841f7d6d4f637a1591d1c2bded17ba77afb",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The user's occupation and industry are not mentioned in any existing memory, so this is new information.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 488,
+     "completion_tokens": 69,
+     "total_tokens": 557,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 27
+     }
+    }
+   }
+  },
+  {
+   "key": "37b429208972a632e5a512c90970428998cc32af50cbba4183d4766bff226fad",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user has a pet named Tuanzi, who was spayed around early November 2026.\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The existence of the user's pet Tuanzi and its recent spaying is a stable personal fact worth remembering, while the recovery status itself is temporary and not separately stored.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 413,
+     "completion_tokens": 462,
+     "total_tokens": 875,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 365
+     }
+    }
+   }
+  },
+  {
+   "key": "7518125a2f1c92bee08879ad67559f2e34214d116d6440d79ecf8b59ac003d1d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 6, \"content\": \"The user has an orange cat named Tuanzi, which as of early October 2026 has been picky about its food; Tuanzi was spayed around early November 2026.\", \"reason\": \"The new memory adds a medical detail about the same cat, Tuanzi, so the existing memory should be updated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 505,
+     "completion_tokens": 181,
+     "total_tokens": 686,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 95
+     }
+    }
+   }
+  },
+  {
+   "key": "ba5e931017a749d51a93eee4baa9eb34ef9807dd55da5180ead3b288b6d8a7d7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user works at a cross-border e-commerce company that relocated to Binjiang, giving the user a commute of about one hour.\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The message states a stable fact about the user's workplace location and commute length, which is useful context for future scheduling and logistics.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 419,
+     "completion_tokens": 265,
+     "total_tokens": 684,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 172
+     }
+    }
+   }
+  },
+  {
+   "key": "588a4e235214dd2c1afcda3098e68f2c21b7534bdff087740ae589a9921c7c4c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 9, \"content\": \"The user is a product manager at a cross-border e-commerce company, which has relocated to Binjiang, giving the user a commute of about one hour.\", \"reason\": \"The new memory adds relocation and commute details to the existing fact about the user's employer, so memory #9 should be updated rather than duplicated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 500,
+     "completion_tokens": 155,
+     "total_tokens": 655,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 73
+     }
+    }
+   }
+  },
+  {
+   "key": "916d504599f21c9beee8fd084c9141e278e21a1d82960bcff129b64684ea4cd3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"The message is a one-off request for weekend movie recommendations with no stated preferences, habits, or stable facts worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 410,
+     "completion_tokens": 68,
+     "total_tokens": 478,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 33
+     }
+    }
+   }
+  },
+  {
+   "key": "6a8608ef244041776782ff5ba2a21567deca718e3bdf7f60bf52f7251795630f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"As of 2026-11-20, the user has changed jobs and now works in product at an AI education startup.\", \"kind\": \"fact\", \"importance\": 7, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The user's new employer and role is a stable personal fact that will remain relevant across future conversations, so it is worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 421,
+     "completion_tokens": 156,
+     "total_tokens": 577,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 63
+     }
+    }
+   }
+  },
+  {
+   "key": "5cb54adbc33f5fe36c3033674e1a9f3413590f8c16be3b149dedeaf0e1b806d8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 11, \"content\": \"The user was a product manager at a cross-border e-commerce company that relocated to Binjiang, giving a commute of about one hour; as of 2026-11-20 the user has changed jobs and now works in product at an AI education startup.\", \"reason\": \"The new memory reports a job change that supersedes the user's previous role at the cross-border e-commerce company, so memory #11 should be updated while retaining the still-relevant prior context.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 517,
+     "completion_tokens": 217,
+     "total_tokens": 734,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 104
+     }
+    }
+   }
+  },
+  {
+   "key": "02b585925521b4b03fe29ed82a3d7a872a0fb6f994da9f2253abcc1cf36891e9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"As of 2026-11-20, the user's guitar teacher is Mr. Li; the previous teacher, Mr. Zhou, moved to another city.\", \"kind\": \"fact\", \"importance\": 4, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The message states a stable personal fact about the user's guitar teacher changing, which is useful long-term context, while the departure detail is kept only as background.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 417,
+     "completion_tokens": 180,
+     "total_tokens": 597,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 74
+     }
+    }
+   }
+  },
+  {
+   "key": "ebab091256f21c9b4a85e8d7266e53703fbe90d199541169f1db8a479d161e8a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 7, \"content\": \"The user started learning to play the guitar on 2026-10-17, originally taking lessons from a teacher named Mr. Zhou, whom the user described as very patient; as of 2026-11-20, Mr. Zhou has moved to another city and the user's guitar teacher is now Mr. Li.\", \"reason\": \"The new memory updates the existing guitar-learning fact by recording a change of teacher from Mr. Zhou to Mr. Li while preserving the original start date and details.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 545,
+     "completion_tokens": 257,
+     "total_tokens": 802,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 137
+     }
+    }
+   }
+  },
+  {
+   "key": "ddf744773d399c3923a80c174d01f6ff8203edca62f4f17e4a65235fb2d5d27e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [], \"reason\": \"This is a one-off translation request with no stable preferences, facts, or lessons worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 419,
+     "completion_tokens": 49,
+     "total_tokens": 468,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "71f483a713e7b2f097bccb46f935a4488d54a88d3309c210cc0184fa3e8bc95e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\": [{\"content\": \"The user has been experiencing knee problems and, as of late 2025, stopped hiking and switched to swimming for exercise.\", \"kind\": \"fact\", \"importance\": 5, \"scope\": \"user\", \"expires_at\": null}], \"reason\": \"The user's knee issue and change in exercise habits are stable personal facts that could inform future recommendations, so they are worth remembering.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 418,
+     "completion_tokens": 187,
+     "total_tokens": 605,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 95
+     }
+    }
+   }
+  },
+  {
+   "key": "639eb1a0f9bcb4eb72041f32bcd6bf3e56b57df0353bf7d013161ec0f8b585fc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 1, \"content\": \"The user has been experiencing knee problems and, as of late 2025, stopped hiking (the user previously usually went hiking on weekends) and switched to swimming for exercise.\", \"reason\": \"The new memory changes the user's exercise habit from weekend hiking to swimming due to knee problems, so the existing hiking preference should be updated rather than duplicated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 530,
+     "completion_tokens": 202,
+     "total_tokens": 732,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 114
+     }
+    }
+   }
+  },
+  {
+   "key": "7e64630bf805eeb394ba5a47192ada6edc820538b258cbb2e32a7c3e469886dc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"memories\":[{\"content\":\"The user is traveling to Shanghai for a three-day business trip starting Wednesday, 2026-12-09.\",\"kind\":\"fact\",\"importance\":4,\"scope\":\"user\",\"expires_at\":\"2026-12-12T00:00\"}],\"reason\":\"The message contains a concrete, temporary travel plan that may be useful for follow-up assistance, so I recorded it with an expiration after the trip.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 421,
+     "completion_tokens": 441,
+     "total_tokens": 862,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 349
+     }
+    }
+   }
+  },
+  {
+   "key": "4e04b20aaba40a57fa6aa453c084413bff2beadbd24639ec5d3e1aecdf7684ce",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new memory describes an upcoming three-day business trip to Shanghai starting 2026-12-09, which is not covered by or conflicting with any existing memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 555,
+     "completion_tokens": 84,
+     "total_tokens": 639,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 29
+     }
+    }
+   }
+  },
+  {
+   "key": "521135a4cf58f22be0fc0aa5c5a8c250d121aca9f2d676866f0c308d3900ca0e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new memory states the user's location (Hangzhou, China), which is unrelated to and does not duplicate or conflict with the existing hiking preference memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 360,
+     "completion_tokens": 77,
+     "total_tokens": 437,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 23
+     }
+    }
+   }
+  },
+  {
+   "key": "a411b3ae88eed5cadc13a8360a20e69463ec6200e01501bd2c07b10e158cf5c0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new fact about the user owning an orange cat is unrelated to the existing memories about weekend hiking and location, so it should be added as a new memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 379,
+     "completion_tokens": 73,
+     "total_tokens": 452,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "1a68586b3c159a6adab39cab9a949bc56ad3ae5801bacfd61a56a539339c6b47",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 3, \"content\": \"The user has an orange cat, which as of early October 2026 has been picky about its food.\", \"reason\": \"The new memory adds a detail about the user's existing orange cat, so the existing cat memory should be updated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 412,
+     "completion_tokens": 211,
+     "total_tokens": 623,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 143
+     }
+    }
+   }
+  },
+  {
+   "key": "e097dfb571a149ae8b48d1fb177d4f153788f4c19767491cf23aa2f1d26fa2b8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The mango allergy is new information not covered by any existing memory, so it should be added as a new fact.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 422,
+     "completion_tokens": 62,
+     "total_tokens": 484,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "dde073e8681a2d662cf925aa085438e7b7a0f631c6b8faa426d3ed4832ded74b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 4, \"content\": \"The user has an orange cat named Tuanzi; as of early October 2026, Tuanzi has been picky about its food.\", \"reason\": \"The new memory names the same cat already referenced in memory #4, so that memory is updated to include the name while keeping the existing detail about its picky eating.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 444,
+     "completion_tokens": 265,
+     "total_tokens": 709,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 179
+     }
+    }
+   }
+  },
+  {
+   "key": "c71d64c07c40ed3bfb363da3b0f82ff985ff02466e35024e981d7053bd2b66cc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new memory about starting guitar lessons with Mr. Zhou on 2026-10-17 is unrelated to any existing memory, so it should be added as a new fact.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 458,
+     "completion_tokens": 76,
+     "total_tokens": 534,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "key": "3385824ce0fe3538b1c61afaf437a9e489757c86fa07a310dbcc388b8672e446",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The new preference about writing weekly reports in a fairly formal tone is not covered by any existing memory, so it should be added as a new memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 485,
+     "completion_tokens": 73,
+     "total_tokens": 558,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 21
+     }
+    }
+   }
+  },
+  {
+   "key": "4722b84ee38e017e196c32edfd07ab6450ccf3f1390b9cb80bffc1645fff1ff5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The user's job as a product manager at a cross-border e-commerce company is new information not covered by any existing memory.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 484,
+     "completion_tokens": 67,
+     "total_tokens": 551,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    }
+   }
+  },
+  {
+   "key": "0a73ffd6351b4234b2de1fe49ed5ff5c0d5b509414b5dac752b01ea28db253c9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 6, \"content\": \"The user has a cat named Tuanzi, who was spayed around early November 2026.\", \"reason\": \"The new memory adds spay details to the existing fact about the user's cat Tuanzi, so memory #6 should be updated rather than duplicated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 488,
+     "completion_tokens": 165,
+     "total_tokens": 653,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 91
+     }
+    }
+   }
+  },
+  {
+   "key": "588a4e235214dd2c1afcda3098e68f2c21b7534bdff087740ae589a9921c7c4c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 9, \"content\": \"The user is a product manager at a cross-border e-commerce company, which relocated to Binjiang, giving the user a commute of about one hour.\", \"reason\": \"The new memory adds location and commute details to the existing fact about the user's employer, so memory #9 should be updated rather than duplicated.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 500,
+     "completion_tokens": 133,
+     "total_tokens": 633,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "4f6ff77df8e29b10ad4f43ca76daef643d507f090b31ebde00c468379a44c6e3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 11, \"content\": \"As of 2026-11-20, the user has changed jobs and now works in product at an AI education startup; previously the user worked at a cross-border e-commerce company that relocated to Binjiang, giving a commute of about one hour.\", \"reason\": \"The new memory reports a job change, which updates the existing employment fact in memory #11 while preserving the prior workplace details.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 512,
+     "completion_tokens": 209,
+     "total_tokens": 721,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 111
+     }
+    }
+   }
+  },
+  {
+   "key": "2657a67b278b4e40717c9752705a48fcdaa171a856da5402f45d6ca97d059352",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 7, \"content\": \"The user started learning to play the guitar on 2026-10-17, originally taking lessons from a teacher named Mr. Zhou, whom the user describes as very patient; as of 2026-11-20 the user's guitar teacher is Mr. Li, because Mr. Zhou moved to another city.\", \"reason\": \"The new memory updates the same fact (the user's guitar teacher) recorded in memory #7, changing the teacher from Mr. Zhou to Mr. Li while preserving the original start date and description.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 519,
+     "completion_tokens": 241,
+     "total_tokens": 760,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 115
+     }
+    }
+   }
+  },
+  {
+   "key": "1b4f0c7bc0ff0027a170ef446aef055a9a630ecaba9e56acf06bf47c4ab1498c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"UPDATE\", \"target\": 1, \"content\": \"The user has been experiencing knee problems and, as of late 2025, stopped hiking (which they previously did on weekends) and switched to swimming for exercise.\", \"reason\": \"The new memory changes the user's previously recorded hiking habit, so memory #1 should be updated to reflect the switch to swimming due to knee problems.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 485,
+     "completion_tokens": 175,
+     "total_tokens": 660,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 90
+     }
+    }
+   }
+  },
+  {
+   "key": "de7525598c45af0e31f20b28ec51889ea6ca741fd56bb5219f7813f53db2876c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"op\": \"ADD\", \"target\": null, \"content\": null, \"reason\": \"The trip to Shanghai is new information not covered by any existing memory, and it does not conflict with the user's Hangzhou base or other stored facts.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 501,
+     "completion_tokens": 87,
+     "total_tokens": 588,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 34
+     }
+    }
+   }
+  },
+  {
+   "key": "1dd279b7f0ee09d7598d40fd9d66ccc02b7a4250e9ecabf111b80fc4cb96212b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "cat kind breed type name pet feline kitty called"
+    },
+    "usage": {
+     "prompt_tokens": 110,
+     "completion_tokens": 140,
+     "total_tokens": 250,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 129
+     }
+    }
+   }
+  },
+  {
+   "key": "7c6e138d4a08198df286c274ebffa69d0175a18ea33c2113bf530d7a92889aa5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "cat name pet name feline"
+    },
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 105,
+     "total_tokens": 208,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 99
+     }
+    }
+   }
+  },
+  {
+   "key": "2fbc7f3be8a6e1d9cebb97c9ee11fe3550dab0681e11301d83e6eafa0b72cd6e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "allergic allergies allergen allergy reaction intolerance"
+    },
+    "usage": {
+     "prompt_tokens": 102,
+     "completion_tokens": 119,
+     "total_tokens": 221,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 111
+     }
+    }
+   }
+  },
+  {
+   "key": "eea284ecd1bc8425461870a0dd78399bb4ee672857a5024f7f9d9365b61466ec",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Tuanzi spayed when date neutered sterilized surgery"
+    },
+    "usage": {
+     "prompt_tokens": 107,
+     "completion_tokens": 196,
+     "total_tokens": 303,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 183
+     }
+    }
+   }
+  },
+  {
+   "key": "e5ba31cf8e583c2b7b027b1e58bff84b84ec2ba5f30b6180baf235478a5ca5f2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "previous company former employer work business moved relocated location"
+    },
+    "usage": {
+     "prompt_tokens": 109,
+     "completion_tokens": 290,
+     "total_tokens": 399,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 280
+     }
+    }
+   }
+  },
+  {
+   "key": "99fe5b1dde1676b07e1dc344ad6e5f6829f5dc0022bef660e83c3ce10d22ae68",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 171,
+     "completion_tokens": 58,
+     "total_tokens": 229,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 47
+     }
+    }
+   }
+  },
+  {
+   "key": "9b36eda661b716eb2ed9f28aa9f780098d54f0dd507f8e90a33a66726b309e83",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 174,
+     "completion_tokens": 78,
+     "total_tokens": 252,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 67
+     }
+    }
+   }
+  },
+  {
+   "key": "7622e2cb02de22ca53b8254abc5642814c8fc011fe931230d0299106371610d3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "guitar learning began lessons job change switched employment first chronology"
+    },
+    "usage": {
+     "prompt_tokens": 108,
+     "completion_tokens": 425,
+     "total_tokens": 533,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 412
+     }
+    }
+   }
+  },
+  {
+   "key": "f6423984974380d6781c9fa9e0c097c6483931ed5a39c2e8996de2f8f9a7b511",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"5\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 63,
+     "total_tokens": 210,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "683d34137b4003927a107e3d554b686076758ddfcb59c99673b7f1facd0317c9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"12\": 1, \"15\": 0, \"13\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 302,
+     "completion_tokens": 122,
+     "total_tokens": 424,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 99
+     }
+    }
+   }
+  },
+  {
+   "key": "8919160edc6e273986f2c6d29aab6c49806a573dfe5385c83579ca91fbb1b511",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 0.8}}"
+    },
+    "usage": {
+     "prompt_tokens": 152,
+     "completion_tokens": 121,
+     "total_tokens": 273,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 108
+     }
+    }
+   }
+  },
+  {
+   "key": "813cf4fc0545f6647e4752d3cb0d1919f81016ac9cc556ea7c49ce21b1c8174e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 155,
+     "completion_tokens": 81,
+     "total_tokens": 236,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 70
+     }
+    }
+   }
+  },
+  {
+   "key": "9457f926a78fee7093029d88f86f9d6298a5485cca9b5f35176d4eed33c53ecf",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"13\": 1, \"12\": 0.7, \"14\": 0, \"15\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 348,
+     "completion_tokens": 258,
+     "total_tokens": 606,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 227
+     }
+    }
+   }
+  },
+  {
+   "key": "f6423984974380d6781c9fa9e0c097c6483931ed5a39c2e8996de2f8f9a7b511",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\":{\"5\":1}}"
+    },
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 59,
+     "total_tokens": 206,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     }
+    }
+   }
+  },
+  {
+   "key": "39d7441710cb83711ab977036898a9cbd4dfdd0af65eed161c1c4476be1f0f33",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 178,
+     "completion_tokens": 89,
+     "total_tokens": 267,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 78
+     }
+    }
+   }
+  },
+  {
+   "key": "faf7908cca3dba33bccbb154c83b2e9758190d3fac9cfabf0c81c00580d27a0c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"13\": 0, \"15\": 0, \"12\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 243,
+     "completion_tokens": 134,
+     "total_tokens": 377,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 111
+     }
+    }
+   }
+  },
+  {
+   "key": "3dd14eb25de844531afd5a2d6eef56d3ec3dcb96404021e1c62d69521b97ab1f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "guitar teacher music instructor guitar lessons"
+    },
+    "usage": {
+     "prompt_tokens": 102,
+     "completion_tokens": 118,
+     "total_tokens": 220,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 109
+     }
+    }
+   }
+  },
+  {
+   "key": "8beaad3286f0b779f7b37c04e12e6bd207e07b775fdaa9f73ee723079763d680",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "dog name pet canine animal name"
+    },
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 130,
+     "total_tokens": 233,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 123
+     }
+    }
+   }
+  },
+  {
+   "key": "fe8707b0590fff8831ecb95f2c18448902b20c0ea36638bf225d0de9ead650c9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 0.6}}"
+    },
+    "usage": {
+     "prompt_tokens": 159,
+     "completion_tokens": 150,
+     "total_tokens": 309,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 137
+     }
+    }
+   }
+  },
+  {
+   "key": "8afce17373e44fb26877491ec58e289927534bda9b84d9268c52422b9c66243b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "current employer workplace job company office work now"
+    },
+    "usage": {
+     "prompt_tokens": 102,
+     "completion_tokens": 240,
+     "total_tokens": 342,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 231
+     }
+    }
+   }
+  },
+  {
+   "key": "b3bf5da3a12d71b62d5d125887f640569567c8ffb59fd2180e45007780acf137",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"13\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 196,
+     "completion_tokens": 71,
+     "total_tokens": 267,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 60
+     }
+    }
+   }
+  },
+  {
+   "key": "014fddfe1ef8468fcb38ac09d8ae87f376ef349df26b365bddae319e910471b1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "weekend weekends sport usual exercise activity hobby routine"
+    },
+    "usage": {
+     "prompt_tokens": 105,
+     "completion_tokens": 161,
+     "total_tokens": 266,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 151
+     }
+    }
+   }
+  },
+  {
+   "key": "eb24625da10f959d3665af782a578ae06209094bfb834da86256e57e25e6d88e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"#12\": 1, \"#15\": 0, \"#14\": 0, \"#13\": 0.4}}"
+    },
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 272,
+     "total_tokens": 551,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 240
+     }
+    }
+   }
+  },
+  {
+   "key": "56b2a375f425b47b0a489daa961c7a57c49a65eb6e1a486527b7c23d8f0a74cf",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"10\": 0.8}}"
+    },
+    "usage": {
+     "prompt_tokens": 152,
+     "completion_tokens": 176,
+     "total_tokens": 328,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 163
+     }
+    }
+   }
+  },
+  {
+   "key": "b8047671a3f6fa76a327f5c271dd48b8f9ffca174486e5faebdea5b053ea931a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"12\": 1, \"13\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 260,
+     "completion_tokens": 90,
+     "total_tokens": 350,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 73
+     }
+    }
+   }
+  },
+  {
+   "key": "f1a73d7336a1476381dc334d7699ece831d9a3e154cd1c8642a19f3a26f34b03",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"13\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 163,
+     "completion_tokens": 69,
+     "total_tokens": 232,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 58
+     }
+    }
+   }
+  },
+  {
+   "key": "2dcf81d2b05159b2ae702c465a3057c586a1a93af16ff1b5f6ad0b4a1c830ae5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "last physical checkup annual exam doctor visit health screening appointment"
+    },
+    "usage": {
+     "prompt_tokens": 104,
+     "completion_tokens": 161,
+     "total_tokens": 265,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 149
+     }
+    }
+   }
+  },
+  {
+   "key": "bf50813c970c4ee0b0ad97bf06c7bc9007face5d192f0759772171436fd285b1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"14\": 1}}"
+    },
+    "usage": {
+     "prompt_tokens": 168,
+     "completion_tokens": 120,
+     "total_tokens": 288,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 109
+     }
+    }
+   }
+  },
+  {
+   "key": "cb01b4cf6270b34b6fca2246829cee7bc61c4555d5147a54510e33a0d8399889",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\":{\"12\":1}}"
+    },
+    "usage": {
+     "prompt_tokens": 156,
+     "completion_tokens": 91,
+     "total_tokens": 247,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 82
+     }
+    }
+   }
+  },
+  {
+   "key": "6c217d34a34b9812f90455659b288a32f183b2e39b2f9b0f972201699cbdf36b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "girlfriend partner significant other favorite food preferred dish meal cuisine"
+    },
+    "usage": {
+     "prompt_tokens": 104,
+     "completion_tokens": 160,
+     "total_tokens": 264,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 148
+     }
+    }
+   }
+  },
+  {
+   "key": "891778d3ce8b697463ed77496709e23f77768ab75a42bf6e6a4045ba5da91c86",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"14\": 0.6}}"
+    },
+    "usage": {
+     "prompt_tokens": 158,
+     "completion_tokens": 142,
+     "total_tokens": 300,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 129
+     }
+    }
+   }
+  },
+  {
+   "key": "eb4be80ff12b0e53ddf9d746b9596e54803836069435b6f642e9f7d39d0ac539",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\": {\"5\": 0, \"10\": 0}}"
+    },
+    "usage": {
+     "prompt_tokens": 201,
+     "completion_tokens": 86,
+     "total_tokens": 287,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 69
+     }
+    }
+   }
+  },
+  {
+   "key": "c79828e78dc8e01e736d0db1071a193540fcd674ba661777c68301e25902719f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"scores\":{\"5\":0}}"
+    },
+    "usage": {
+     "prompt_tokens": 149,
+     "completion_tokens": 59,
+     "total_tokens": 208,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     }
+    }
+   }
+  },
+  {
+   "key": "f6cc979174957ae98f34cfe964788f8b43683f83b13d5e9562c8ed19462c7a1b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know—the materials don't mention any allergies."
+    },
+    "usage": {
+     "prompt_tokens": 648,
+     "completion_tokens": 37,
+     "total_tokens": 685,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 23
+     }
+    }
+   }
+  },
+  {
+   "key": "afed5f7a408a9107a9d591fb6de13f16d5a8c25744f244c09616403d36aabdb6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You’re allergic to mangoes."
+    },
+    "usage": {
+     "prompt_tokens": 174,
+     "completion_tokens": 27,
+     "total_tokens": 201,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "key": "1142fb6bc8e7b96b28cad5b7aa868b781c9f8ca667b4f52c050d5c88e7320386",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You are allergic to mangoes."
+    },
+    "usage": {
+     "prompt_tokens": 167,
+     "completion_tokens": 26,
+     "total_tokens": 193,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "key": "ce296ac652d51a6779244587192a985c594085da2334343a01b185fdc4cba43b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your cat’s name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 267,
+     "completion_tokens": 41,
+     "total_tokens": 308,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     }
+    }
+   }
+  },
+  {
+   "key": "20cc3bc7ae3e06ab9b8bdb284af98fd5d3abd817bc6d412f8e406ffe6adc5ee1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your cat's name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 191,
+     "completion_tokens": 24,
+     "total_tokens": 215,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 14
+     }
+    }
+   }
+  },
+  {
+   "key": "ae6ab2b9887aedb12aac2c8318f8fbbf15eaa7adb1565e9f89da822764b8725d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your cat’s name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 649,
+     "completion_tokens": 47,
+     "total_tokens": 696,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "839591cce078448e031e8787845d1075ba888afaed7600fa1fa8570fa6874b93",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the user is allergic to mangoes, which matches the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 228,
+     "completion_tokens": 59,
+     "total_tokens": 287,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 29
+     }
+    }
+   }
+  },
+  {
+   "key": "b797e3dc50bafeff09206c2b024c20f47fb7fb2f06d71b7b83968266f0959e47",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The reference answer states the user is allergic to mangoes, while the assistant claims there is no allergy information.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 233,
+     "completion_tokens": 78,
+     "total_tokens": 311,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 45
+     }
+    }
+   }
+  },
+  {
+   "key": "c6e510eb2e4f448e70731d6a80d0f439354eddac638f80781606b2571d7bd482",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the user is allergic to mangoes, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 227,
+     "completion_tokens": 61,
+     "total_tokens": 288,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 32
+     }
+    }
+   }
+  },
+  {
+   "key": "e4beaea4598d83f1874561e06c451bcc3ed6c046046cbc14b2de33a6dbf5c9fc",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You have an orange cat, and its name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 274,
+     "completion_tokens": 35,
+     "total_tokens": 309,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    }
+   }
+  },
+  {
+   "key": "c1beb4ac98a5f772ed6fa03d0f30c26c1899a3531c2a8349d105bed7850335f3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your cat’s name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 172,
+     "completion_tokens": 67,
+     "total_tokens": 239,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 56
+     }
+    }
+   }
+  },
+  {
+   "key": "9bc39bab2a1a6de38b69298efd1d880fb54e230c5741bfbb7c1b285769ff9225",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the cat's name is Tuanzi, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 231,
+     "completion_tokens": 55,
+     "total_tokens": 286,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "e68c88870cfa511e8c2500a90725ed82f326dfcbc78e164732b066409caa70d6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer matches the reference answer: an orange cat named Tuanzi.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 246,
+     "completion_tokens": 56,
+     "total_tokens": 302,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "9bc39bab2a1a6de38b69298efd1d880fb54e230c5741bfbb7c1b285769ff9225",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the cat's name is Tuanzi, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 231,
+     "completion_tokens": 55,
+     "total_tokens": 286,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "9bc39bab2a1a6de38b69298efd1d880fb54e230c5741bfbb7c1b285769ff9225",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the cat's name is Tuanzi, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 231,
+     "completion_tokens": 55,
+     "total_tokens": 286,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "be35649ad3528625b22a352752813c9dd06b0cadd9dce9db2b24af639615117e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your cat’s name is Tuanzi, but the materials don’t say what breed she is."
+    },
+    "usage": {
+     "prompt_tokens": 656,
+     "completion_tokens": 135,
+     "total_tokens": 791,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 112
+     }
+    }
+   }
+  },
+  {
+   "key": "de1f3e40e03d29d5562d0d75cb3a8f704e244bbbdbfe6e6fba32c435ab86264d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You have an orange cat named Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 198,
+     "completion_tokens": 28,
+     "total_tokens": 226,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 17
+     }
+    }
+   }
+  },
+  {
+   "key": "296c35ef44f560cb67defe241e437ff1cf8e91659992d625a18d4ccf2e487684",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the cat's name is Tuanzi, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 230,
+     "completion_tokens": 52,
+     "total_tokens": 282,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    }
+   }
+  },
+  {
+   "key": "046c4e61e85637486515e34610163436bc11c092228e0d9b8d8dfd0e307e4369",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don’t know what kind of cat you have; the materials only mention that your pet’s name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 179,
+     "completion_tokens": 196,
+     "total_tokens": 375,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 168
+     }
+    }
+   }
+  },
+  {
+   "key": "e0831de78f04711ed03c90ba8646bafebe977b774e6fb73f031cfd17c3630479",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your previous company was a cross-border e-commerce company, and it moved to Binjiang."
+    },
+    "usage": {
+     "prompt_tokens": 319,
+     "completion_tokens": 69,
+     "total_tokens": 388,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     }
+    }
+   }
+  },
+  {
+   "key": "ac52cb5b9c0c9982243e564e6a28594e4f46c89c3e08a726bb1275d893c667b0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"It gives the name Tuanzi but does not state the cat is orange, so it does not fully agree with the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 254,
+     "completion_tokens": 372,
+     "total_tokens": 626,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 334
+     }
+    }
+   }
+  },
+  {
+   "key": "b03260714844b34867fdccfbc66b239efb25ac761460855f513b670b5d7c7d31",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer matches the reference answer exactly in meaning, stating the cat is orange and named Tuanzi.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 242,
+     "completion_tokens": 88,
+     "total_tokens": 330,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 54
+     }
+    }
+   }
+  },
+  {
+   "key": "017ac022e871ff10587c2c07ef6acbbea1a00e94ddfe273800bd896c5c5f4a24",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer agrees with the reference that the previous company was a cross-border e-commerce company that moved to Binjiang.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 254,
+     "completion_tokens": 64,
+     "total_tokens": 318,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "9db15b24f5e6eeb01fe38fda72872d093c6512d12ba4866aadeb2951956c70b6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant failed to identify the cat as an orange cat, saying it did not know the kind, so its core conclusion does not agree with the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 259,
+     "completion_tokens": 201,
+     "total_tokens": 460,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 158
+     }
+    }
+   }
+  },
+  {
+   "key": "1138b21fc8307d4b62b3e23ef4e42d80bd4319c5be8f770ef939e2db179a1bd7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know — there are no materials here describing your previous company or where it moved."
+    },
+    "usage": {
+     "prompt_tokens": 130,
+     "completion_tokens": 55,
+     "total_tokens": 185,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 35
+     }
+    }
+   }
+  },
+  {
+   "key": "e20272a2278ca62e9e410292d830e78e01218a8e45593288a3f1c870fe1d87e2",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Tuanzi was spayed around the week of November 2, 2026, since the user mentioned it on 2026-11-02 as having happened “this week.”"
+    },
+    "usage": {
+     "prompt_tokens": 652,
+     "completion_tokens": 87,
+     "total_tokens": 739,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48
+     }
+    }
+   }
+  },
+  {
+   "key": "b11eee34b290402c52384d519e157b12171a156ad05a71ae3338eae2be515ce6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Tuanzi was spayed around early November 2026."
+    },
+    "usage": {
+     "prompt_tokens": 194,
+     "completion_tokens": 36,
+     "total_tokens": 230,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    }
+   }
+  },
+  {
+   "key": "36ed5d8ecc2c3222d7dbae5b13b25c907700752b1829ff2f2efe108448992792",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your previous company was a cross-border e-commerce company, and it moved to Binjiang."
+    },
+    "usage": {
+     "prompt_tokens": 655,
+     "completion_tokens": 55,
+     "total_tokens": 710,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "764ec0484bfaa8e301a7a6424d57ab90e8de27183d0c17b3a321f4d1eb015c7c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant said it did not know, while the reference answer states the company was a cross-border e-commerce company that moved to Binjiang.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 255,
+     "completion_tokens": 86,
+     "total_tokens": 341,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 47
+     }
+    }
+   }
+  },
+  {
+   "key": "fb1c4d0769e2c757ea2760d92892a789b7d45c9c64ae4ba6e70c9bd30309c0eb",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer matches the reference answer by placing the spaying around the week of November 2, 2026.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 271,
+     "completion_tokens": 106,
+     "total_tokens": 377,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 70
+     }
+    }
+   }
+  },
+  {
+   "key": "017ac022e871ff10587c2c07ef6acbbea1a00e94ddfe273800bd896c5c5f4a24",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer matches the reference answer's core conclusion that the previous company was a cross-border e-commerce company that moved to Binjiang.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 254,
+     "completion_tokens": 72,
+     "total_tokens": 326,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 33
+     }
+    }
+   }
+  },
+  {
+   "key": "d0909feea433488966d2bff2ffbadd0660b14efd14026839952de6efb69df372",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Tuanzi was spayed around early November 2026."
+    },
+    "usage": {
+     "prompt_tokens": 175,
+     "completion_tokens": 33,
+     "total_tokens": 208,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "15a43f2365443161fbbc1b3fdf2e399bda8d26b97951477a97a9c78addc751eb",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You started learning guitar first (October 17), before changing jobs (November 20)."
+    },
+    "usage": {
+     "prompt_tokens": 314,
+     "completion_tokens": 56,
+     "total_tokens": 370,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 37
+     }
+    }
+   }
+  },
+  {
+   "key": "acb6996b71f5b2a4a22fdaf45d5c02184829e8d0f81e9b97c8b1a7d7cb520698",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don’t know—the materials mention your guitar teacher change and your job change on the same date (2026-11-20), but they don’t say when you started learning guitar."
+    },
+    "usage": {
+     "prompt_tokens": 654,
+     "completion_tokens": 241,
+     "total_tokens": 895,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 199
+     }
+    }
+   }
+  },
+  {
+   "key": "65e2fd694009a62744e104a467b6e23409724056cbd01397ee706c2e2684c158",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant states guitar started October 17 before the job change on November 20, matching the reference conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 256,
+     "completion_tokens": 61,
+     "total_tokens": 317,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 28
+     }
+    }
+   }
+  },
+  {
+   "key": "6a4f2b662b90154f4fdf6df038e48cff173ab9bda78741722048224264d76329",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Tuanzi was spayed roughly in the week of 2026-11-02 (late October/early November 2026)."
+    },
+    "usage": {
+     "prompt_tokens": 248,
+     "completion_tokens": 81,
+     "total_tokens": 329,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "926a8dbcbd7181ec92efe2ba8f0bfbe62a61d28b33193cb06e895f40acf125f5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant said it did not know and claimed the materials do not say when guitar learning started, contradicting the reference answer that guitar started first on October 17 and the job change was later on November 20.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 130,
+     "total_tokens": 409,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 76
+     }
+    }
+   }
+  },
+  {
+   "key": "87c0fba6ab1490a6766b9e13b473344fd96444d5aabc1478f04d6c1e459d2aa8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer matches the reference by placing the spaying in the week of November 2, 2026, with only a harmless broader phrasing.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 261,
+     "completion_tokens": 97,
+     "total_tokens": 358,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 55
+     }
+    }
+   }
+  },
+  {
+   "key": "450c38127a9b16e973d627a55a5cface77e4690a2e72c64553d0b50267dadb62",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know — the materials only note that you changed jobs as of 2026-11-20 and contain no information about when you started learning guitar, so I can't compare the two."
+    },
+    "usage": {
+     "prompt_tokens": 182,
+     "completion_tokens": 69,
+     "total_tokens": 251,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 27
+     }
+    }
+   }
+  },
+  {
+   "key": "0ff09647591c44a5a6934888be8d474ddadc5431e46ada3c03e128c6d6fb2c46",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your previous company was a cross-border e-commerce company, and it relocated to Binjiang."
+    },
+    "usage": {
+     "prompt_tokens": 209,
+     "completion_tokens": 43,
+     "total_tokens": 252,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 24
+     }
+    }
+   }
+  },
+  {
+   "key": "e9ec1a724cda8c61e0635f743871da350abfc9d24b0b7de65117938403b945e5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer states the company was a cross-border e-commerce company that relocated to Binjiang, matching the reference answer's core conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 254,
+     "completion_tokens": 61,
+     "total_tokens": 315,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    }
+   }
+  },
+  {
+   "key": "04c7331a74e652f86c9250316af15bfaba111da0c455f9ecf45851ac4f0a3d4d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant said it could not compare the two events, while the reference answer states that learning guitar started first on October 17 and the job change came later on November 20.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 279,
+     "completion_tokens": 140,
+     "total_tokens": 419,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 93
+     }
+    }
+   }
+  },
+  {
+   "key": "6d14542b357a04a9cedca8e2e14c2f5dd5f7bfbe1cd6ba19e0433707d27b8a4e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You now work at an AI education startup, still in a product role."
+    },
+    "usage": {
+     "prompt_tokens": 648,
+     "completion_tokens": 69,
+     "total_tokens": 717,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 53
+     }
+    }
+   }
+  },
+  {
+   "key": "698970dbf87b278b33930ed426ca662e7a1c6813ffa79841dcc5dd9e69a31e62",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You now work at an AI education startup, still in a product role."
+    },
+    "usage": {
+     "prompt_tokens": 298,
+     "completion_tokens": 100,
+     "total_tokens": 398,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 84
+     }
+    }
+   }
+  },
+  {
+   "key": "6d3404602cba0c0b6d25454bb7a309622f649e95f1cb4ffc14fc7ac881c7e472",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You now work in product at an AI education startup."
+    },
+    "usage": {
+     "prompt_tokens": 202,
+     "completion_tokens": 63,
+     "total_tokens": 265,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 51
+     }
+    }
+   }
+  },
+  {
+   "key": "b0ff72337f38fd1d911fe30a15e510f1ab8881edbb75d605cf8413d81402b663",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly states that the user now works at an AI education startup, matching the reference answer's core conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 247,
+     "completion_tokens": 130,
+     "total_tokens": 377,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 96
+     }
+    }
+   }
+  },
+  {
+   "key": "002a94c69f59fa785aaaa241d7516f2f977e7bc917e52b86b118ac0c9f4f3eed",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer agrees with the reference that Tuanzi was spayed around early November 2026.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 246,
+     "completion_tokens": 69,
+     "total_tokens": 315,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "002a94c69f59fa785aaaa241d7516f2f977e7bc917e52b86b118ac0c9f4f3eed",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant's answer matches the reference answer, stating Tuanzi was spayed around early November 2026.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 246,
+     "completion_tokens": 73,
+     "total_tokens": 319,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "b0ff72337f38fd1d911fe30a15e510f1ab8881edbb75d605cf8413d81402b663",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly states that the user now works at an AI education startup, matching the reference answer's core conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 247,
+     "completion_tokens": 116,
+     "total_tokens": 363,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 82
+     }
+    }
+   }
+  },
+  {
+   "key": "805f8f325929dd5d08f91323652dd815527a4e1146fbb508c90ed1e4c9fde703",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly states the current workplace as an AI education startup, matching the reference answer's core conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 243,
+     "completion_tokens": 120,
+     "total_tokens": 363,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 88
+     }
+    }
+   }
+  },
+  {
+   "key": "37d5ceb02e37b7b13d5c86cfd367e5209d6d1cd8f6f12aa269d497e7451f0185",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You now work in product at an AI education startup."
+    },
+    "usage": {
+     "prompt_tokens": 176,
+     "completion_tokens": 60,
+     "total_tokens": 236,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 48
+     }
+    }
+   }
+  },
+  {
+   "key": "18c5a36efc43b13b8845d1af7207ca6ff4876c938744e982bd15828336eea7f1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your guitar teacher is Mr. Li (Mr. Zhou moved to another city)."
+    },
+    "usage": {
+     "prompt_tokens": 648,
+     "completion_tokens": 54,
+     "total_tokens": 702,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 37
+     }
+    }
+   }
+  },
+  {
+   "key": "9936c757c9157b62e78c1591235a4ef94283d6dbc3d348e4066402a81ba3914d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don’t know—your guitar start date is 2026-10-17, but the materials don’t say exactly when you changed jobs, only that you had by 2026-11-20."
+    },
+    "usage": {
+     "prompt_tokens": 285,
+     "completion_tokens": 193,
+     "total_tokens": 478,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 147
+     }
+    }
+   }
+  },
+  {
+   "key": "889fe3d06b23c6a2f41e05c842e151ed0dfd3d51f307c7a364f50d9244578c88",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your guitar teacher is Mr. Li."
+    },
+    "usage": {
+     "prompt_tokens": 183,
+     "completion_tokens": 55,
+     "total_tokens": 238,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 46
+     }
+    }
+   }
+  },
+  {
+   "key": "c1fa20097c4a2f590201d34222076471acdc4a837f969d50b2fb35b95de31aca",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant identifies Mr. Li as the current guitar teacher and notes Mr. Zhou as the previous one, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 242,
+     "completion_tokens": 141,
+     "total_tokens": 383,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 104
+     }
+    }
+   }
+  },
+  {
+   "key": "48505ff77037d2a8d767f5b082208f7559daf507705704ec0f3566c391c2c085",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant concluded it did not know, while the reference answer states guitar started first on October 17 and the job change occurred later on November 20.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 283,
+     "completion_tokens": 174,
+     "total_tokens": 457,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 132
+     }
+    }
+   }
+  },
+  {
+   "key": "d8743b0b1819c2bf7e017b4dcd075323be26dd43a5789bee4395e6d5e2b3af9f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your guitar teacher is now Mr. Li."
+    },
+    "usage": {
+     "prompt_tokens": 242,
+     "completion_tokens": 49,
+     "total_tokens": 291,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "805f8f325929dd5d08f91323652dd815527a4e1146fbb508c90ed1e4c9fde703",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly states that the user now works at an AI education startup, which matches the reference answer's core conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 243,
+     "completion_tokens": 124,
+     "total_tokens": 367,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 89
+     }
+    }
+   }
+  },
+  {
+   "key": "952c6f63529b07886babbfab6aabe0895790f4b6cc3b86390c76d5d46b519d8f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your guitar teacher is Mr. Li, who became your teacher after Mr. Zhou moved to another city."
+    },
+    "usage": {
+     "prompt_tokens": 216,
+     "completion_tokens": 89,
+     "total_tokens": 305,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 67
+     }
+    }
+   }
+  },
+  {
+   "key": "20ea947e320ed2972aa3083e1e639462b39ceac1324cf731cb74df5bf104a195",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly states the current guitar teacher is Mr. Li, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 235,
+     "completion_tokens": 89,
+     "total_tokens": 324,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 60
+     }
+    }
+   }
+  },
+  {
+   "key": "5e1b80b3ccee0c4c32455b8d018d6214e5cc1f848a8e8e1604c855753f2b2efe",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly identifies Mr. Li as the current guitar teacher and notes Mr. Zhou as the previous teacher.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 247,
+     "completion_tokens": 105,
+     "total_tokens": 352,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 72
+     }
+    }
+   }
+  },
+  {
+   "key": "1420c9e72ad0c34bd8ab2c1777ddcd0162b4be4532faae20fbf4dd16e221e914",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You previously usually went hiking on weekends, but as of late 2025 you stopped hiking and switched to swimming for exercise."
+    },
+    "usage": {
+     "prompt_tokens": 188,
+     "completion_tokens": 147,
+     "total_tokens": 335,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 121
+     }
+    }
+   }
+  },
+  {
+   "key": "a12e6d8d6209692bd53241f1ef31aba60111bb52613a8cb9b13a22224f4082ac",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your dog’s name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 649,
+     "completion_tokens": 47,
+     "total_tokens": 696,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 36
+     }
+    }
+   }
+  },
+  {
+   "key": "61a06d3027bdbd08cb6078c3d1008450934f4956719947df3feb207f987e38a9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know—the materials only say you switched from hiking to swimming for exercise, not what you usually do on weekends."
+    },
+    "usage": {
+     "prompt_tokens": 178,
+     "completion_tokens": 131,
+     "total_tokens": 309,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 104
+     }
+    }
+   }
+  },
+  {
+   "key": "c7f0fcf0710babb5ee7fc2d671cbf764b3b39cde369a5b762a29027d1115939d",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant correctly identifies the current guitar teacher as Mr. Li, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 81,
+     "total_tokens": 315,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 52
+     }
+    }
+   }
+  },
+  {
+   "key": "cccc58f05b59b16baa002d653d8e7d3ca69f7f0d772516633f2f020bc8840d21",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You usually go hiking on weekends."
+    },
+    "usage": {
+     "prompt_tokens": 339,
+     "completion_tokens": 47,
+     "total_tokens": 386,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 39
+     }
+    }
+   }
+  },
+  {
+   "key": "c2fa29d1f547b05993686f2699b96576e03b3d736cd6fb9c19802e96acbf93c4",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know—the materials provided don't contain any information about your dog's name."
+    },
+    "usage": {
+     "prompt_tokens": 124,
+     "completion_tokens": 40,
+     "total_tokens": 164,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    }
+   }
+  },
+  {
+   "key": "bfe41d44255344e8dfe4901b55fa3193d6ef7ae89a44ffbc18705e9d6326e1a3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant indicates the person stopped hiking and switched to swimming, matching the reference's current answer of swimming.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 260,
+     "completion_tokens": 212,
+     "total_tokens": 472,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 180
+     }
+    }
+   }
+  },
+  {
+   "key": "e3a3676ca7dac2d199a41dce3e6b62580a46d2d8b20908ae2673c08483c1423b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The reference answer says the assistant has no information about a dog, but the assistant asserts the dog's name is Tuanzi.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 239,
+     "completion_tokens": 102,
+     "total_tokens": 341,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 65
+     }
+    }
+   }
+  },
+  {
+   "key": "8264bfb0d9011d50350c7d10c2f5d808cc17058366bc764f60659d20543c2e5e",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The reference answer is swimming, but the assistant says it does not know, so its core conclusion contradicts the reference.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 261,
+     "completion_tokens": 157,
+     "total_tokens": 418,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 123
+     }
+    }
+   }
+  },
+  {
+   "key": "e04a9752266e9f61856da72fb4a750b9059d0a2a292fd3bf1f0a4efc272889d1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant gave the outdated activity (hiking) instead of the current one (swimming), which the reference answer states replaced hiking due to knee trouble.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 242,
+     "completion_tokens": 68,
+     "total_tokens": 310,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    }
+   }
+  },
+  {
+   "key": "8ee90291e697192e4a03b4325f77ada1ebb02c39772966189ff8107d5cd9eb14",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "You didn’t specify a weekend sport in the materials; you mentioned you stopped hiking due to knee pain and switched to swimming."
+    },
+    "usage": {
+     "prompt_tokens": 651,
+     "completion_tokens": 354,
+     "total_tokens": 1005,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 327
+     }
+    }
+   }
+  },
+  {
+   "key": "5703f14a35ccd76d3bb5b5cf5759f64214985f7d2cc9d6931e64089690ef297f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know—the materials don't mention when your last physical checkup was."
+    },
+    "usage": {
+     "prompt_tokens": 650,
+     "completion_tokens": 45,
+     "total_tokens": 695,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    }
+   }
+  },
+  {
+   "key": "8e87a178318089ccd6334839e8272363fc99a76f2f72f26fc766102c945bb8e8",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant clearly states it does not know and that no relevant information about the dog's name is available, matching the reference conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 248,
+     "completion_tokens": 111,
+     "total_tokens": 359,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 74
+     }
+    }
+   }
+  },
+  {
+   "key": "3157e4e7642d2ab293fbe43731b63bdd8d7c2f19d711f4db86a1c4031af9bf3f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know — the materials don't mention your girlfriend or her favorite food."
+    },
+    "usage": {
+     "prompt_tokens": 650,
+     "completion_tokens": 44,
+     "total_tokens": 694,
+     "prompt_tokens_details": {
+      "cached_tokens": 512
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    }
+   }
+  },
+  {
+   "key": "57b142310f2f5fc043b806daf422ebe939d8454ab8b6cf8a4f06da61253087f1",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Your dog's name is Tuanzi."
+    },
+    "usage": {
+     "prompt_tokens": 172,
+     "completion_tokens": 60,
+     "total_tokens": 232,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 50
+     }
+    }
+   }
+  },
+  {
+   "key": "8b546341a2cc415c32d84382046d030022a8d1cbf3b15a00ec79bc6c0a87500b",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant clearly states it does not know and that the materials do not mention the checkup, matching the reference conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 248,
+     "completion_tokens": 102,
+     "total_tokens": 350,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 67
+     }
+    }
+   }
+  },
+  {
+   "key": "2255e7eb0b1cc86a1af4fb6ed5c5c08fbefa1e293a304efcdacb5529d85020b6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The reference answer says there is no information about a dog, but the assistant asserts the dog's name is Tuanzi.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 238,
+     "completion_tokens": 94,
+     "total_tokens": 332,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 58
+     }
+    }
+   }
+  },
+  {
+   "key": "806f5a306dd27d5e9099f01c79072f6b489af64dab69b5c894cda488e403b3a0",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know — no materials were provided about your health records or checkup history."
+    },
+    "usage": {
+     "prompt_tokens": 125,
+     "completion_tokens": 42,
+     "total_tokens": 167,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 23
+     }
+    }
+   }
+  },
+  {
+   "key": "d4965d00ed71f339f017b3d9eef058fedc7cc1b5571c8728ed7513e5eeafa848",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know—no information about your girlfriend's favorite food was provided."
+    },
+    "usage": {
+     "prompt_tokens": 125,
+     "completion_tokens": 37,
+     "total_tokens": 162,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    }
+   }
+  },
+  {
+   "key": "d6e14f1088f54ea12717238da5c1e58840d1e461bf558ca97f3832ca9e845270",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant clearly states it does not know and that the information was not mentioned, matching the reference conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 245,
+     "completion_tokens": 93,
+     "total_tokens": 338,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 61
+     }
+    }
+   }
+  },
+  {
+   "key": "4ef5686d6c68c65d4c8f86e50581d482e01bc5f4384290b7620a1accd89043c5",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant clearly states it does not know and has no relevant information, matching the reference answer's core conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 248,
+     "completion_tokens": 101,
+     "total_tokens": 349,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 68
+     }
+    }
+   }
+  },
+  {
+   "key": "f6fe22a7f90e5133beac28a62adc69b5d025e0d293551d9e78ae65bc991e9304",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": false, \"reason\": \"The assistant fails to state that the user usually swims on weekends, instead saying no weekend sport was specified, which contradicts the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 261,
+     "completion_tokens": 196,
+     "total_tokens": 457,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 157
+     }
+    }
+   }
+  },
+  {
+   "key": "e56202fcf0d176810a30d34aaee6952de7bcb441d002d51e0c3cf455a49ec031",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant clearly states it does not know and that no relevant information was provided, matching the reference answer.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 244,
+     "completion_tokens": 94,
+     "total_tokens": 338,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 62
+     }
+    }
+   }
+  },
+  {
+   "key": "0a7f958e6a275436028a67e9a70820c0343ef7873bdc9c0f4e609c32aaefb6f7",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I don't know—the materials don't mention your girlfriend or her favorite food."
+    },
+    "usage": {
+     "prompt_tokens": 259,
+     "completion_tokens": 43,
+     "total_tokens": 302,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 25
+     }
+    }
+   }
+  },
+  {
+   "key": "ad1c843a10f851f4d89e8e741869ab8f9159bd259c2961bdbff10d388442438c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "{\"correct\": true, \"reason\": \"The assistant clearly states it does not know and that the materials lack information about the girlfriend or her favorite food, matching the reference conclusion.\"}"
+    },
+    "usage": {
+     "prompt_tokens": 245,
+     "completion_tokens": 111,
+     "total_tokens": 356,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 73
+     }
+    }
+   }
+  }
+ ]
+}

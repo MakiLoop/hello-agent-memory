@@ -10,6 +10,7 @@ import threading
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
 
+from .lang import T
 from .text import BM25
 
 SCHEMA = """
@@ -66,7 +67,7 @@ class Memory:
         return f"{self.user_id}/{self.project or '*'}"
 
     def short(self):
-        flag = "" if self.valid else f"（已失效：{self.invalid_reason}）"
+        flag = "" if self.valid else T(f"（已失效：{self.invalid_reason}）", f" (invalidated: {self.invalid_reason})")
         return f"#{self.id} [{self.kind}] {self.content}{flag}"
 
 

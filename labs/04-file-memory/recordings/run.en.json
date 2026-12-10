@@ -1,0 +1,591 @@
+{
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "recorded_at": "2026-12-10",
+  "calls": 21
+ },
+ "items": [
+  {
+   "key": "11b380ca9b420159dae33ab66807425f04e4e4e309d4db0277f4f28373bf6a88",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4GVT5WDX7RKCPM6BBHKVQ_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"target\": \"USER.md\", \"content\": \"Prefers code comments written in Chinese.\"}"
+       }
+      },
+      {
+       "id": "call_req_azp107_01M9G4GVT5WDX7RKCPM6BBHKVQ_1",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"target\": \"USER.md\", \"content\": \"Prefers answers that state the conclusion first, then the reasons.\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 633,
+     "completion_tokens": 166,
+     "total_tokens": 799,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    }
+   }
+  },
+  {
+   "key": "56d30de8f9242c8cc5d82887965fb2e0f34a3a2030ce9679f3536714cb9b359c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4GYPDNFK722W03ABBYX4S_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"old_text\": \"Prefers code comments written in Chinese.\", \"content\": \"Wants code comments in Chinese; wants answers to give the conclusion first, then reasons.\", \"target\": \"USER.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 855,
+     "completion_tokens": 117,
+     "total_tokens": 972,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8
+     }
+    }
+   }
+  },
+  {
+   "key": "8b9b5b373c8061288f487a1bf531dd569ed201ffc3849a94742537de38253f72",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Got it — I've saved both preferences.\n\n- Code comments: Chinese from now on.\n- Answers: conclusion first, then the reasons."
+    },
+    "usage": {
+     "prompt_tokens": 1012,
+     "completion_tokens": 30,
+     "total_tokens": 1042,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "ba68f2ab9a46c38c60a04dfd4df4b1ee9a9ad1a471556b35a8768a5217312cd6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4H4TVRM23887GV70AKRT9_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"Shop project installs dependencies with pnpm; entry point is src/main.ts.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1066,
+     "completion_tokens": 109,
+     "total_tokens": 1175,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 24
+     }
+    }
+   }
+  },
+  {
+   "key": "b027feff54ccc5d2c6216ea318d2c6c17e3946ab73b90c972637fb5ea1d7ef23",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Noted and saved: pnpm for dependency installs, and `src/main.ts` as the entry point."
+    },
+    "usage": {
+     "prompt_tokens": 1198,
+     "completion_tokens": 25,
+     "total_tokens": 1223,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "a3b4901acc5c6b70d2ed838517609f0e4b338b3559eb01f02af4816e232ef26c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4HA36CQWVCPTBG3J9M9FW_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"lodash 4.18 needs Node 20; project and CI run Node 18, so upgrading breaks the build — stay on the old version.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1266,
+     "completion_tokens": 375,
+     "total_tokens": 1641,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 275
+     }
+    }
+   }
+  },
+  {
+   "key": "d9a88f673f46cec57f885f8133c85d3ccb439adc3b1024fa226b3e9b2868af6f",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Saved. Conclusion: don't upgrade lodash past the current version until Node 20 is adopted.\n\nReasons: lodash 4.18 requires Node 20, while your machines and CI are on Node 18, so the build fails outright — rolling back was the only fix. I've recorded this so I won't suggest that upgrade again."
+    },
+    "usage": {
+     "prompt_tokens": 1445,
+     "completion_tokens": 73,
+     "total_tokens": 1518,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "42c9f9a868257ff4199d4ce8f2528477b5e946ff57a640499c4a0dd7ab0ac8b3",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4HMQKQEQ48YDZ0EB0B6SV_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Shop project: pnpm for deps, entry src/main.ts.\", \"old_text\": \"Shop project installs dependencies with pnpm; entry point is src/main.ts.\", \"target\": \"MEMORY.md\"}"
+       }
+      },
+      {
+       "id": "call_req_azp107_01M9G4HMQKQEQ48YDZ0EB0B6SV_1",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"lodash 4.18 needs Node 20 (we run Node 18) — upgrade breaks build, stay pinned.\", \"old_text\": \"lodash 4.18 needs Node 20; project and CI run Node 18\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1548,
+     "completion_tokens": 678,
+     "total_tokens": 2226,
+     "prompt_tokens_details": {
+      "cached_tokens": 1280
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 446
+     }
+    }
+   }
+  },
+  {
+   "key": "ab07803db0a9a62e1ef14d4a3a778a7c601b20fc9f09e2e4e6d6c9c5a9fd8377",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4HV1X9RXQ46XYMD2V59K9_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"axios upgrade broke 20+ tests; pinning back to old version fixed it — keep axios pinned.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 1924,
+     "completion_tokens": 91,
+     "total_tokens": 2015,
+     "prompt_tokens_details": {
+      "cached_tokens": 1536
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "f8ef6322fcfb8719636a0d24450621f2eb2971451d7568153ff0e2cf82934346",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4J0C9D99XWRHC24RG8PQ7_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Keep deps pinned: lodash 4.18 needs Node 20 (we run 18) and breaks the build; axios upgrade broke 20+ tests.\", \"old_text\": \"lodash 4.18 needs Node 20 (we run Node 18) — upgrade breaks build, stay pinned.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2056,
+     "completion_tokens": 159,
+     "total_tokens": 2215,
+     "prompt_tokens_details": {
+      "cached_tokens": 768
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 16
+     }
+    }
+   }
+  },
+  {
+   "key": "977cfc2bd44bdcab41ddb9e80a8e38b54e59a347126aae4ed74be463e2cac3b6",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Saved. Conclusion: keep axios pinned to the old version, same as lodash.\n\nReasons: the axios upgrade caused 20+ test failures and pinning back fixed it; lodash 4.18 already failed for a Node 20 requirement. Both are now recorded as \"don't upgrade\" so I won't propose them again."
+    },
+    "usage": {
+     "prompt_tokens": 2279,
+     "completion_tokens": 71,
+     "total_tokens": 2350,
+     "prompt_tokens_details": {
+      "cached_tokens": 2048
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "6e543b570d38e870ca9c6804a52f4355ccd87e280741c6155be3e0734015c209",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4J8QRT0KMSC626Z04V437_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Shop: pnpm deps, entry src/main.ts, CI on GitHub Actions, merge to main auto-deploys to staging.\", \"old_text\": \"Shop project: pnpm for deps, entry src/main.ts.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2374,
+     "completion_tokens": 358,
+     "total_tokens": 2732,
+     "prompt_tokens_details": {
+      "cached_tokens": 2048
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 233
+     }
+    }
+   }
+  },
+  {
+   "key": "da85456bd1c7f318a224d82839b06e78978825188118f8bb4e5c86cfe52b8801",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4JDQHNEHHGDQNJRPGK6H7_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Shop: pnpm deps, entry src/main.ts.\", \"old_text\": \"Shop project: pnpm for deps, entry src/main.ts.\", \"target\": \"MEMORY.md\"}"
+       }
+      },
+      {
+       "id": "call_req_azp107_01M9G4JDQHNEHHGDQNJRPGK6H7_1",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.\", \"old_text\": \"Keep deps pinned: lodash 4.18 needs Node 20 (we run 18) and breaks the build; axios upgrade broke 20+ tests.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2541,
+     "completion_tokens": 484,
+     "total_tokens": 3025,
+     "prompt_tokens_details": {
+      "cached_tokens": 2304
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 237
+     }
+    }
+   }
+  },
+  {
+   "key": "55427a560215bef5b5a73c07fc90b11dc6529cdab904cb508d984d090e260f42",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4JJ9F1DJ3HS5756YXZF4K_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"add\", \"content\": \"CI is GitHub Actions; every merge to main auto-deploys to staging.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 2935,
+     "completion_tokens": 86,
+     "total_tokens": 3021,
+     "prompt_tokens_details": {
+      "cached_tokens": 2304
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "9854b090a9829fb5516ee5384405f79a4472e624b2b5a518d16bfedb62848148",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Saved. Conclusion: treat merges to `main` as production-like — they deploy to staging automatically.\n\nReasons: CI is GitHub Actions, and every merge into `main` triggers an automatic staging deploy, so a broken dependency bump merged to `main` goes straight out. Combined with the pinned-deps notes, that's why those upgrades should be tested on a branch first."
+    },
+    "usage": {
+     "prompt_tokens": 3110,
+     "completion_tokens": 79,
+     "total_tokens": 3189,
+     "prompt_tokens_details": {
+      "cached_tokens": 2816
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "d02ec3bdafe636a03355913aad93800303ca63253a88dd18ff08fe4472b48008",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4JQ5B003QTPAKMTCXT9PC_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Shop: bun for deps (switched from pnpm), entry src/main.ts.\", \"old_text\": \"Shop: pnpm deps, entry src/main.ts.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3204,
+     "completion_tokens": 136,
+     "total_tokens": 3340,
+     "prompt_tokens_details": {
+      "cached_tokens": 3072
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 22
+     }
+    }
+   }
+  },
+  {
+   "key": "bb18e02f9ae56b6311c3a869ac4c05e43ec71b83bded15153466468522098b5a",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_req_azp107_01M9G4JSJNA7GY7W332SARGD9W_0",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Shop: bun deps (was pnpm), entry src/main.ts.\", \"old_text\": \"Shop: pnpm deps, entry src/main.ts.\", \"target\": \"MEMORY.md\"}"
+       }
+      },
+      {
+       "id": "call_req_azp107_01M9G4JSJNA7GY7W332SARGD9W_1",
+       "type": "function",
+       "function": {
+        "name": "memory",
+        "arguments": "{\"action\": \"replace\", \"content\": \"Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.\", \"old_text\": \"Keep deps pinned: lodash 4.18 needs Node 20 (we run 18); axios upgrade broke 20+ tests.\", \"target\": \"MEMORY.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 3360,
+     "completion_tokens": 244,
+     "total_tokens": 3604,
+     "prompt_tokens_details": {
+      "cached_tokens": 3072
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "c5940210b0a25c8875227a41c120ea54ce24d5b11676628bc36fa6ad2c785d96",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "Saved. Conclusion: from now on I'll use `bun` for installs/scripts in this project, not pnpm.\n\nReasons: the team switched package managers, so pnpm commands would be stale; the entry point (`src/main.ts`), pinned-deps notes, and the GitHub Actions → staging deploy flow are unchanged. Note that CI and local machines still need bun installed, and the lockfile will need regenerating."
+    },
+    "usage": {
+     "prompt_tokens": 3785,
+     "completion_tokens": 91,
+     "total_tokens": 3876,
+     "prompt_tokens_details": {
+      "cached_tokens": 3328
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "5c6fbedccb967c7d4eb656d08cd46feaa126e1b0789f392650eafcc441fe66e9",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I can't run commands in this session — no shell access — so you'll need to run the install yourself:\n\n```bash\nbun install\n```\n\n(That's the right one for this repo; it uses bun, not pnpm.)\n\n## React 19 upgrade — what to watch\n\n**Biggest risks for this repo, in order:**\n\n1. **Don't merge straight to main.** CI auto-deploys every merge to main to staging, so do the upgrade on a branch and let CI run there first.\n2. **Pin the versions.** This project has a history of breakage from loose upgrades (axios cost 20+ tests). Pin `react`/`react-dom` to exact 19.x and `@types/react`/`@types/react-dom` to matching 19.x — mismatched types are the #1 source of noise.\n3. **Node 18 constraint.** React 19 itself is fine on 18, but check that any new tooling pulled in by the upgrade doesn't need Node 20 (same trap as lodash 4.18).\n\n**Breaking changes that actually bite:**\n\n- `ReactDOM.render` / `hydrate` / `unmountComponentAtNode` are gone → `createRoot` / `hydrateRoot`.\n- `findDOMNode`, string refs, legacy context, `defaultProps` on function components, and `propTypes` are all removed.\n- `react-test-renderer` is deprecated; `act` now comes from `react`, not `react-dom/test-utils`. If the test suite uses Enzyme, it's effectively unsupported — plan a migration to Testing Library.\n- `ref` is now a normal prop, so `forwardRef` is unnecessary (still works, but you can simplify).\n- Ref callbacks can return a cleanup function — returning anything else is now an error.\n- StrictMode double-invokes effects more aggressively; look for effects that aren't idempotent.\n\n**Ecosystem check before you start:** verify peer-dep ranges for react-router, your UI library, form/state libs, and anything doing `ReactDOM.render` internally. Run `bun install` and read the peer warnings — that list is your real work plan.\n\nWant me to look at the actual `package.json` and test setup and give you a concrete migration checklist?"
+    },
+    "usage": {
+     "prompt_tokens": 703,
+     "completion_tokens": 838,
+     "total_tokens": 1541,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 353
+     }
+    }
+   }
+  },
+  {
+   "key": "ec89431caf78d87d247642151d7c8f0c9aabc477b787fbd1a9566dcda9d6f90c",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "I'll check the testing memory file.",
+     "tool_calls": [
+      {
+       "id": "call_req_azp111_01M9G4K9EWG2759BMDFXH6RG5V_0",
+       "type": "function",
+       "function": {
+        "name": "read_memory",
+        "arguments": "{\"name\": \"testing.md\"}"
+       }
+      }
+     ]
+    },
+    "usage": {
+     "prompt_tokens": 395,
+     "completion_tokens": 48,
+     "total_tokens": 443,
+     "prompt_tokens_details": {
+      "cached_tokens": 256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  },
+  {
+   "key": "14b640c9ac86f854b28bf3651ed3a44ecccaab1c1742b1f638c73d31b41f43dd",
+   "response": {
+    "message": {
+     "role": "assistant",
+     "content": "**Vitest** (with `@testing-library/react`) for unit/component tests, and **Playwright** for end-to-end tests (covering ordering, payment, and refunds).\n\nNotes:\n- Test files live next to the code as `xxx.test.tsx`.\n- Network calls are mocked with **msw**.\n- Update snapshots with `bun test -u` (and review them manually)."
+    },
+    "usage": {
+     "prompt_tokens": 636,
+     "completion_tokens": 86,
+     "total_tokens": 722,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1
+     }
+    }
+   }
+  }
+ ]
+}

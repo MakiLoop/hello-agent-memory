@@ -9,11 +9,14 @@
 from collections import defaultdict
 from dataclasses import dataclass
 
+from .lang import EN, T
 from .store import Memory, parse_time
 from .writer import Candidate
 from .text import BM25
 
 KIND = {"preference": "偏好", "fact": "事实", "lesson": "经历", "rule": "规则"}
+if EN:
+    KIND = {"preference": "preference", "fact": "fact", "lesson": "lesson", "rule": "rule"}
 
 RECONCILE_PROMPT = """你是一个 AI 助手的记忆管理器。下面是一条新记忆，以及记忆库里与它最相近的几条已有记忆。请决定怎样处理这条新记忆：
 - ADD：这是新的信息，和已有记忆既不重复也不冲突
@@ -37,8 +40,34 @@ CONSOLIDATE_PROMPT = """下面是记忆库里同一位用户、同一个项目�
 
 只输出 JSON：{"rules": [{"from": [编号, ...], "rule": "……"}]}；没有可以归纳的就输出 {"rules": []}"""
 
+RECONCILE_PROMPT_EN = """You are the memory manager of an AI assistant. Below is a new memory, followed by the existing memories in the store that are closest to it. Decide how to handle the new memory:
+- ADD: it is new information that neither duplicates nor conflicts with existing memories
+- UPDATE: it is about the same thing as an existing memory and brings new details or a change (for example, a preference or a fact has changed); that memory should be rewritten into an updated version
+- NOOP: the existing memories already contain this information, so nothing needs to be written
+If the new memory is a deletion request:
+- DELETE: the user asks to delete an existing memory
+- NOOP: no memory to delete was found
+
+New memory ({kind}): {new}
+Existing memories:
+{existing}
+
+For UPDATE, also give content: the complete updated memory, in one or two sentences. Take the new information as authoritative while keeping whatever in the old memory is still useful (including meaningful times); the change itself can be recorded too (e.g. "used A before, switched to B on such-and-such date").
+
+Output JSON only: {"op": "ADD or UPDATE or NOOP or DELETE", "target": the number of the existing memory involved (null for ADD), "content": "the complete updated memory for UPDATE, otherwise null", "reason": "a one-sentence reason"}"""
+
+CONSOLIDATE_PROMPT_EN = """Below are several experiences from the memory store, all from the same user and the same project. If some of them reflect the same reusable lesson, generalize them into one rule (one sentence, in the imperative); do not force unrelated experiences together.
+
+{items}
+
+Output JSON only: {"rules": [{"from": [number, ...], "rule": "..."}]}; if nothing can be generalized, output {"rules": []}"""
+if EN:
+    RECONCILE_PROMPT, CONSOLIDATE_PROMPT = RECONCILE_PROMPT_EN, CONSOLIDATE_PROMPT_EN
+
 
 def line(m):
+    if EN:
+        return f"#{m.id} [{(m.created_at or '')[:10]} | {KIND.get(m.kind, m.kind)}] {m.content}"
     return f"#{m.id} [{(m.created_at or '')[:10]}｜{KIND.get(m.kind, m.kind)}] {m.content}"
 
 
@@ -65,18 +94,18 @@ class Manager:
         near = self._neighbors(cand.content, existing)
         if not near:
             if cand.kind == "forget":
-                return Decision("NOOP", None, "记忆库里没有相关的记忆可删")
-            return Decision("ADD", self._add(cand, user_id, proj, now, source), "记忆库里没有相近的记忆")
-        prompt = (RECONCILE_PROMPT.replace("{kind}", "删除请求" if cand.kind == "forget" else KIND.get(cand.kind, cand.kind))
+                return Decision("NOOP", None, T("记忆库里没有相关的记忆可删", "No related memory in the store to delete"))
+            return Decision("ADD", self._add(cand, user_id, proj, now, source), T("记忆库里没有相近的记忆", "No similar memory in the store"))
+        prompt = (RECONCILE_PROMPT.replace("{kind}", T("删除请求", "deletion request") if cand.kind == "forget" else KIND.get(cand.kind, cand.kind))
                   .replace("{new}", cand.content).replace("{existing}", "\n".join(line(m) for m in near)))
         d = self.llm.json([{"role": "user", "content": prompt}])
         op, reason = str(d.get("op", "ADD")).upper(), d.get("reason", "")
         target = next((m for m in near if str(m.id) == str(d.get("target")).lstrip("#")), None)
         if op == "DELETE" and target:
-            self.store.delete(target.id, now, f"用户要求删除：{cand.content}")
+            self.store.delete(target.id, now, T(f"用户要求删除：{cand.content}", f"Deleted at the user's request: {cand.content}"))
             return Decision("DELETE", target, reason)
         if cand.kind == "forget":
-            return Decision("NOOP", None, reason or "没有找到要删除的记忆")
+            return Decision("NOOP", None, reason or T("没有找到要删除的记忆", "No memory to delete was found"))
         if op == "NOOP" and target:
             self.store.touch(target.id, now)
             return Decision("NOOP", target, reason)
@@ -84,7 +113,7 @@ class Manager:
             merged = (d.get("content") if self.update == "merge" else None) or cand.content
             new = self._add(Candidate(merged, cand.kind, max(cand.importance, target.importance), cand.scope,
                                       cand.expires_at), user_id, proj, now, source)
-            self.store.invalidate(target.id, now, f"被 #{new.id} 取代", superseded_by=new.id)
+            self.store.invalidate(target.id, now, T(f"被 #{new.id} 取代", f"Superseded by #{new.id}"), superseded_by=new.id)
             return Decision("UPDATE", new, reason, old=target)
         return Decision("ADD", self._add(cand, user_id, proj, now, source), reason)
 
@@ -112,8 +141,8 @@ class Manager:
         # 失效：已经过期的记忆标记失效（检索时默认过滤，但不删除）
         for m in self.store.all(include_invalid=False):
             if m.expires_at and parse_time(m.expires_at) <= t:
-                self.store.invalidate(m.id, now, f"已于 {m.expires_at} 过期")
-                report.append(("失效", f"#{m.id} {m.content}（已过期）"))
+                self.store.invalidate(m.id, now, T(f"已于 {m.expires_at} 过期", f"Expired at {m.expires_at}"))
+                report.append((T("失效", "invalidate"), T(f"#{m.id} {m.content}（已过期）", f"#{m.id} {m.content} (expired)")))
 
         # 合并：同一作用域里的多条经历，交给模型判断能否归纳成规则（情景记忆 → 语义记忆）
         groups = defaultdict(list)
@@ -131,19 +160,22 @@ class Manager:
                     continue
                 rule = Memory(content=r["rule"], kind="rule", user_id=uid, project=proj,
                               importance=max(m.importance for m in src) + 1, created_at=now,
-                              source="维护流·合并 " + "、".join(f"#{m.id}" for m in src), last_accessed=now)
+                              source=T("维护流·合并 ", "maintenance·merge ") + T("、", ", ").join(f"#{m.id}" for m in src), last_accessed=now)
                 self.store.add(rule, at=now)
                 for m in src:
-                    self.store.invalidate(m.id, now, f"已归纳进规则 #{rule.id}")
-                report.append(("合并", f"{'、'.join('#%d' % m.id for m in src)} → 规则 #{rule.id}：{rule.content}"))
+                    self.store.invalidate(m.id, now, T(f"已归纳进规则 #{rule.id}", f"Generalized into rule #{rule.id}"))
+                if EN:
+                    report.append(("merge", f"{', '.join('#%d' % m.id for m in src)} → rule #{rule.id}: {rule.content}"))
+                else:
+                    report.append(("合并", f"{'、'.join('#%d' % m.id for m in src)} → 规则 #{rule.id}：{rule.content}"))
 
         # 遗忘：长期没有用到、又不太重要的记忆，保留分逐渐衰减，低于阈值就失效
         for m in self.store.all(include_invalid=False):
             if m.kind in ("rule", "preference"):
                 continue
             if self.retention(m, t) < self.forget_below:
-                self.store.invalidate(m.id, now, "长期未使用，已遗忘")
-                report.append(("遗忘", f"#{m.id} {m.content}"))
+                self.store.invalidate(m.id, now, T("长期未使用，已遗忘", "Unused for a long time; forgotten"))
+                report.append((T("遗忘", "forget"), f"#{m.id} {m.content}"))
 
         # 整理：每个作用域的有效记忆数超过上限时，按保留分从低到高淘汰
         if self.capacity:
@@ -152,8 +184,9 @@ class Manager:
                 scopes[(m.user_id, m.project)].append(m)
             for ms in scopes.values():
                 for m in sorted(ms, key=lambda m: self.retention(m, t))[:max(0, len(ms) - self.capacity)]:
-                    self.store.invalidate(m.id, now, f"超出容量上限 {self.capacity}，按保留分淘汰")
-                    report.append(("整理", f"#{m.id} {m.content}"))
+                    self.store.invalidate(m.id, now, T(f"超出容量上限 {self.capacity}，按保留分淘汰",
+                                                       f"Over the capacity limit of {self.capacity}; evicted by retention score"))
+                    report.append((T("整理", "organize"), f"#{m.id} {m.content}"))
         return report
 
     @staticmethod

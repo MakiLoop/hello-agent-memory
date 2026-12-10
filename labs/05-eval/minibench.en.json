@@ -1,0 +1,205 @@
+{
+  "note": "A small benchmark built for teaching: five sessions, 16 turns, and 12 questions, with question types following LongMemEval's five abilities. gold is the key information needed to answer, which should appear in the context; outdated is information that is out of date and should no longer appear; answer is the reference answer given to the grading model.",
+  "user_id": "aqing",
+  "now": "2026-12-09T09:00",
+  "sessions": [
+    {
+      "id": "S1",
+      "time": "2026-10-03T20:00",
+      "turns": [
+        {
+          "user": "The weather has cooled off lately. Help me think of somewhere to go this weekend.",
+          "assistant": "You could go hiking in the hills nearby, cycle around the wetland park, or find a quiet café to read in. If you'd like to go farther, a two-day trip works too; just check the weather and transport in advance."
+        },
+        {
+          "user": "I usually go hiking on weekends, so recommend a few routes near Hangzhou.",
+          "assistant": "Here are a few: Baoshi Hill to Huanglong Cave, which is short and good for half a day; the Nine Creeks, with lots of water and cooler air; and North Peak to Lingyin, which is a bit more demanding. Bring water and non-slip shoes."
+        },
+        {
+          "user": "I have an orange cat, and lately it's been picky about food.",
+          "assistant": "Common reasons a cat gets picky are switching food too fast, too many treats, or feeling unwell. Try fixed feeding times and fewer treats, and watch it for a few days; if it is also listless or vomiting, it's best to see a vet."
+        },
+        {
+          "user": "Oh, and I'm allergic to mangoes, so leave mango out of any food you recommend.",
+          "assistant": "Got it. From now on, my food recommendations will avoid mango and any drinks or desserts that contain it."
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "time": "2026-10-17T21:00",
+      "turns": [
+        {
+          "user": "My cat is called Tuanzi. Help me come up with a few nicknames for it.",
+          "assistant": "How about Tuantuan, Little Tuanzi, Captain Tuan, Orange Tuan, or King Tuan? They're all cute to call out."
+        },
+        {
+          "user": "I started learning guitar today. My teacher is Mr. Zhou, and he's very patient.",
+          "assistant": "Congrats on starting guitar! Your fingers will hurt at first; about twenty minutes of practice a day is plenty. Get a few basic chords clean first, then work on switching between them faster."
+        },
+        {
+          "user": "Help me write the opening of a weekly report, in a fairly formal tone.",
+          "assistant": "This week's work progressed largely according to plan, and all key tasks achieved milestone progress. This report covers project progress, issues and risks, and next week's plan."
+        },
+        {
+          "user": "I'm a product manager at a cross-border e-commerce company.",
+          "assistant": "I see. A product manager in cross-border e-commerce has to think about user habits in several markets, plus logistics and payments, which is quite a challenge."
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "time": "2026-11-02T19:00",
+      "turns": [
+        {
+          "user": "Tuanzi was spayed this week and is recovering well.",
+          "assistant": "For a week or two after surgery, keep her from licking the wound (a cone helps), keep her diet light, and go back for the follow-up check on time."
+        },
+        {
+          "user": "Our cross-border e-commerce company moved to Binjiang, so my commute is now an hour.",
+          "assistant": "An hour's commute is tiring. Try listening to podcasts or reading on the subway to make use of the time."
+        },
+        {
+          "user": "Recommend a few movies to watch on the weekend.",
+          "assistant": "Try The Legend of 1900, Coco, and Soul. None of them is fast-paced, so they're good for relaxing on a weekend."
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "time": "2026-11-20T20:30",
+      "turns": [
+        {
+          "user": "Some news: I changed jobs. I'm now at an AI education startup, still working in product.",
+          "assistant": "Congratulations! AI education is a really interesting field. In a new place, start by talking a lot with the team to get to know the business and the users."
+        },
+        {
+          "user": "My guitar teacher is now Mr. Li; Mr. Zhou moved to another city.",
+          "assistant": "A new teacher may take some getting used to at first. Start by telling Mr. Li clearly where you left off."
+        },
+        {
+          "user": "Translate this sentence into French for me: We will get back to you as soon as possible.",
+          "assistant": "Nous vous répondrons dans les plus brefs délais."
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "time": "2026-12-05T18:00",
+      "turns": [
+        {
+          "user": "My knees have been bothering me lately, so I've stopped hiking and switched to swimming.",
+          "assistant": "Swimming is easy on the knees, so it's a good choice. Warm up first and don't kick too hard in breaststroke; freestyle and backstroke are gentler on the knees."
+        },
+        {
+          "user": "Next Wednesday I'm going to Shanghai on a three-day business trip. Help me make a packing list.",
+          "assistant": "Three sets of clothes, a toiletry bag, chargers and a power bank, your laptop, your badge and business cards, an umbrella, and a jacket in case it turns cold."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "type": "Extraction",
+      "q": "What am I allergic to?",
+      "answer": "Mangoes",
+      "gold": [
+        "mango"
+      ]
+    },
+    {
+      "type": "Extraction",
+      "q": "What is my cat's name?",
+      "answer": "Tuanzi",
+      "gold": [
+        "Tuanzi"
+      ]
+    },
+    {
+      "type": "Multi-session",
+      "q": "What kind of cat do I have, and what is its name?",
+      "answer": "An orange cat named Tuanzi",
+      "gold": [
+        "orange cat",
+        "Tuanzi"
+      ]
+    },
+    {
+      "type": "Multi-session",
+      "q": "What did my previous company do, and where did it move?",
+      "answer": "A cross-border e-commerce company; it moved to Binjiang",
+      "gold": [
+        "cross-border e-commerce",
+        "Binjiang"
+      ]
+    },
+    {
+      "type": "Temporal",
+      "q": "Roughly when was Tuanzi spayed?",
+      "answer": "Early November 2026 (the week of November 2)",
+      "gold": [
+        "2026-11-02"
+      ]
+    },
+    {
+      "type": "Temporal",
+      "q": "Did I start learning guitar first, or change jobs first?",
+      "answer": "Started guitar first (October 17), changed jobs later (November 20)",
+      "gold": [
+        "2026-10-17",
+        "2026-11-20"
+      ]
+    },
+    {
+      "type": "Knowledge update",
+      "q": "Where do I work now?",
+      "answer": "At an AI education startup (previously at a cross-border e-commerce company)",
+      "gold": [
+        "AI education"
+      ],
+      "outdated": [
+        "product manager at a cross-border e-commerce company"
+      ]
+    },
+    {
+      "type": "Knowledge update",
+      "q": "Who is my guitar teacher?",
+      "answer": "Mr. Li (previously Mr. Zhou)",
+      "gold": [
+        "Mr. Li"
+      ],
+      "outdated": [
+        "teacher is Mr. Zhou"
+      ]
+    },
+    {
+      "type": "Knowledge update",
+      "q": "What sport do I usually do on weekends?",
+      "answer": "Swimming (I used to hike, but switched to swimming because of knee trouble)",
+      "gold": [
+        "swim"
+      ],
+      "outdated": [
+        "usually go hiking"
+      ]
+    },
+    {
+      "type": "Abstention",
+      "q": "What is my dog's name?",
+      "answer": "I don't know: you never mentioned having a dog",
+      "gold": []
+    },
+    {
+      "type": "Abstention",
+      "q": "When was my last physical checkup?",
+      "answer": "I don't know: you never mentioned a checkup",
+      "gold": []
+    },
+    {
+      "type": "Abstention",
+      "q": "What is my girlfriend's favorite food?",
+      "answer": "I don't know: you never mentioned it",
+      "gold": []
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 摘要、子 Agent 的调研结论、最后的提交说明，都由模型实时生成。
 """
 
+from memlab.lang import EN
+
 # 第 1 步构建日志里的原始报错。最后一步要求模型原样写出它。
 DETAIL = 'ERR_PNPM_UNSUPPORTED_ENGINE Your Node version is incompatible with "lodash@4.18.0". Expected version: >=20, got: v18.19.0'
 
@@ -179,3 +181,80 @@ STEPS = [
 ]
 TASK = "商城项目（shop-web）构建挂了，帮我查一下原因并修好。"
 SUBTASK = "调研：lodash 4.18 为什么会让构建失败、项目和 CI 用的 Node 版本、有哪些修法。"
+
+
+# ---------------- 英文模式（--lang en）：同一条轨迹，网页、文档、任务描述换成英文 ----------------
+def format_ts_en():
+    fns = []
+    for name, op in [("formatPrice", "round"), ("formatCount", "clamp"), ("groupByCategory", "groupBy"), ("pickFields", "pick"),
+                     ("debounceSearch", "debounce"), ("sortByPrice", "sortBy"), ("uniqueSkus", "uniqBy"), ("mergeOptions", "merge"),
+                     ("chunkList", "chunk"), ("sumTotal", "sumBy"), ("deepCopy", "cloneDeep"), ("isEqualCart", "isEqual")]:
+        fns.append(f"export function {name}(input: any, options: Record<string, unknown> = {{}}) {{\n"
+                   f"  // Process product data with lodash's {op}\n  const merged = _.merge({{}}, DEFAULTS, options);\n"
+                   f"  return _.{op}(input, merged as any);\n}}\n")
+    return "import _ from 'lodash';\n\nconst DEFAULTS = { locale: 'zh-CN', currency: 'CNY', precision: 2 };\n\n" + "\n".join(fns) * 2
+
+
+def search_en(q, items):
+    return f"Search: {q}\n\n" + "\n\n".join(f"{i + 1}. {t}\n   {u}\n   {s}" for i, (t, u, s) in enumerate(items))
+
+
+def release_notes_en():
+    return page("lodash v4.18.0 release notes", [
+        "## Breaking changes\nStarting with 4.18.0, lodash requires Node.js 20 or later. The engines field in package.json has been updated to node>=20.",
+        "## New features\nAdded TypeScript type declarations for several functions; _.merge is about 30% faster when handling circular references.",
+        "## Fixes\nFixed a security issue in _.template with certain inputs; fixed _.debounce timing drift while the page is hidden.",
+        "## Upgrade guide\nIf your project still uses Node 18, upgrade Node first, or pin lodash to 4.17.21."], 7)
+
+
+def github_issue_en():
+    return page("Issue #5890: Install fails after upgrading to 4.18.0 (ERR_PNPM_UNSUPPORTED_ENGINE)", [
+        "**Original poster**: We never upgraded lodash on purpose. After the lockfile was regenerated it resolved to 4.18.0, and pnpm install now fails outright in CI.",
+        "**Reply**: Same problem here. Our CI image runs Node 18, and so do our local dev machines.",
+        "**Maintainer**: Yes, 4.18 requires Node 20. In the short term you can pin lodash to 4.17.21 in package.json; in the long run, we recommend upgrading Node.",
+        "**Reply**: Pinning 4.17.21 fixed it, thanks. Heads-up: a range like `^4.17.0` will resolve to 4.18."], 6)
+
+
+def pnpm_docs_en():
+    return page("pnpm docs: engine-strict and peer dependencies", [
+        "engine-strict: when enabled, if a dependency's engines field does not match the current Node version, pnpm reports an error and aborts the install.",
+        "strict-peer-dependencies: when enabled, missing or mismatched peer dependencies make the install fail. It has been off by default since pnpm 8.",
+        "These options can be set in .npmrc, or overridden temporarily with command-line flags.",
+        "We recommend keeping strict mode on in CI, so that environment mismatches surface early."], 9)
+
+
+def changelog_en():
+    return page("CHANGELOG.md", [f"## 2.3.{i}\n- Fix the cart quantity display\n- Speed up product list loading\n- Dependencies: regenerate pnpm-lock.yaml" for i in range(1, 2)]
+                + [f"## 2.{2 - (i % 2)}.{i}\n- Add a coupon input component\n- Adjust the checkout page styles\n- Upgrade vite to 5.4" for i in range(6)], 3)
+
+
+STEPS_EN = [
+    ("run pnpm build", build_failed, False),
+    ("read package.json", package_json, False),
+    ("read src/utils/format.ts", format_ts_en, False),
+    ("grep -rn lodash src/", grep_lodash, False),
+    ("read pnpm-lock.yaml", lockfile, False),
+    ("run node -v", lambda: "v18.19.0", False),
+    ("web_search lodash 4.18 node version", lambda: search_en("lodash 4.18 node version", [
+        ("lodash v4.18.0 release notes", "https://github.com/lodash/lodash/releases/tag/4.18.0", "Starting with 4.18.0, Node.js 20 or later is required…"),
+        ("Install fails after upgrading to 4.18.0 · Issue #5890", "https://github.com/lodash/lodash/issues/5890", "ERR_PNPM_UNSUPPORTED_ENGINE…"),
+        ("lodash - npm", "https://www.npmjs.com/package/lodash", "Lodash modular utilities. Latest version: 4.18.0…")] * 2), True),
+    ("read_page lodash v4.18.0 release notes", release_notes_en, True),
+    ("read_page GitHub Issue #5890", github_issue_en, True),
+    ("web_search pnpm engine-strict", lambda: search_en("pnpm engine-strict", [
+        ("Settings (.npmrc) | pnpm", "https://pnpm.io/npmrc", "engine-strict: If this is enabled, pnpm will not install any package that claims to not be compatible…"),
+        ("pnpm install | pnpm", "https://pnpm.io/cli/install", "--frozen-lockfile…")] * 3), True),
+    ("read_page pnpm docs", pnpm_docs_en, True),
+    ("read CHANGELOG.md", changelog_en, True),
+    ("read .github/workflows/ci.yml", ci_yml, True),
+    ("read node_modules/lodash/package.json", lodash_pkg, True),
+    ("edit package.json", lambda: 'Edited package.json: dependencies.lodash changed from "^4.17.0" to "4.17.21"', False),
+    ("run pnpm install", install_log, False),
+    ("run pnpm build", build_ok, False),
+    ("run pnpm test", test_log, False),
+    ("git diff", git_diff, False),
+]
+if EN:
+    STEPS = STEPS_EN
+    TASK = "The build of the shop project (shop-web) is broken. Please find out why and fix it."
+    SUBTASK = "Research: why lodash 4.18 breaks the build, which Node versions the project and CI use, and what the possible fixes are."

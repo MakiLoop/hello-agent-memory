@@ -23,6 +23,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from .lang import EN, T
+
 LABS = Path(__file__).resolve().parent.parent
 KEYS = ("MEMLAB_LLM_BASE_URL", "MEMLAB_LLM_API_KEY", "MEMLAB_LLM_MODEL")
 
@@ -57,7 +59,7 @@ def _parse_json(text):
     except (ValueError, TypeError):
         m = re.search(r"\{.*\}|\[.*\]", text or "", re.S)
         if not m:
-            raise LLMError(f"模型没有返回 JSON：{(text or '')[:200]}")
+            raise LLMError(T(f"模型没有返回 JSON：{(text or '')[:200]}", f"The model did not return JSON: {(text or '')[:200]}"))
         return json.loads(m.group(0))
 
 
@@ -113,7 +115,8 @@ class LLM(Client):
                 if attempt < self.retries:
                     time.sleep(min(30, 2 ** (attempt + 1)))
                     continue
-                raise LLMError(f"连不上 {self.base_url}：{getattr(e, 'reason', e)}。请检查网络和 MEMLAB_LLM_BASE_URL。") from None
+                raise LLMError(T(f"连不上 {self.base_url}：{getattr(e, 'reason', e)}。请检查网络和 MEMLAB_LLM_BASE_URL。",
+                                 f"Cannot reach {self.base_url}: {getattr(e, 'reason', e)}. Check your network and MEMLAB_LLM_BASE_URL.")) from None
         msg = resp["choices"][0]["message"]
         clean = {"role": "assistant", "content": msg.get("content") or ""}
         if msg.get("tool_calls"):
@@ -128,6 +131,12 @@ def explain_http(code, detail):
              403: "请求被拒绝：可能是密钥没有权限，或服务限制了访问。",
              404: "接口地址或模型名不对，请检查 MEMLAB_LLM_BASE_URL（通常以 /v1 结尾）和 MEMLAB_LLM_MODEL。",
              429: "请求太频繁或额度用完了，稍后再试。"}
+    if EN:
+        hints = {401: "The key is wrong or has expired; check MEMLAB_LLM_API_KEY.",
+                 403: "The request was refused: the key may lack permission, or the service restricts access.",
+                 404: "The endpoint or model name is wrong; check MEMLAB_LLM_BASE_URL (usually ending in /v1) and MEMLAB_LLM_MODEL.",
+                 429: "Too many requests, or the quota is used up; try again later."}
+        return f"HTTP {code}: {hints.get(code, 'The API returned an error.')} The service said: {detail}"
     return f"HTTP {code}：{hints.get(code, '接口返回错误。')} 服务返回：{detail}"
 
 
@@ -154,14 +163,15 @@ class Recorder(Client):
 
     def save(self):
         if self.failed:
-            print(f"\n[运行出错，没有保存录制记录；{self.path.name} 保持原样]")
+            print(T(f"\n[运行出错，没有保存录制记录；{self.path.name} 保持原样]", f"\n[The run failed, so the recording was not saved; {self.path.name} is unchanged]"))
             return
         if not self.items:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         meta = {"model": self.model, "recorded_at": datetime.now().strftime("%Y-%m-%d"), "calls": len(self.items)}
         self.path.write_text(json.dumps({"meta": meta, "items": self.items}, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"\n[已录制 {len(self.items)} 次模型调用 → {self.path.relative_to(LABS.parent).as_posix()}]")
+        print(T(f"\n[已录制 {len(self.items)} 次模型调用 → {self.path.relative_to(LABS.parent).as_posix()}]",
+                f"\n[Recorded {len(self.items)} model calls → {self.path.relative_to(LABS.parent).as_posix()}]"))
         self.items = []
 
 
@@ -180,8 +190,10 @@ class Replayer(Client):
         with self.lock:
             queue = self.table.get(_key(messages, tools, json_mode))
             if not queue:
-                raise LLMError("回放记录里没有这次请求：多半是改动了实验的数据或提示词。"
-                               "回放只能重现录制时的那次运行；想看改动后的效果，请按 labs/README.md 配置大模型，用真实模式运行。")
+                raise LLMError(T("回放记录里没有这次请求：多半是改动了实验的数据或提示词。"
+                                 "回放只能重现录制时的那次运行；想看改动后的效果，请按 labs/README.md 配置大模型，用真实模式运行。",
+                                 "This request is not in the recording, most likely because the lab's data or prompts were changed. "
+                                 "Replay can only reproduce the recorded run; to see the effect of your changes, configure a model as described in labs/README.en.md and run in live mode."))
             return queue.pop(0) if len(queue) > 1 else queue[0]
 
 
@@ -189,20 +201,28 @@ def connect(lab_dir, name="run"):
     """各实验开头调用：根据配置和命令行参数，返回真实 / 录制 / 回放客户端，并打印当前模式。"""
     force_replay, record = "--replay" in sys.argv, "--record" in sys.argv
     sys.argv[:] = [a for a in sys.argv if a not in ("--replay", "--record")]
-    rec = Path(lab_dir) / "recordings" / f"{name}.json"
+    rec = Path(lab_dir) / "recordings" / (f"{name}.en.json" if EN else f"{name}.json")     # 英文模式用英文的录制
     cfg = None if force_replay else load_config()
     if cfg:
         live = LLM(cfg["MEMLAB_LLM_BASE_URL"], cfg["MEMLAB_LLM_API_KEY"], cfg["MEMLAB_LLM_MODEL"])
         if record:
-            print(f"录制模式：用 {live.model} 实时运行，并把模型的回复录进 {rec.relative_to(LABS.parent).as_posix()}\n")
+            print(T(f"录制模式：用 {live.model} 实时运行，并把模型的回复录进 {rec.relative_to(LABS.parent).as_posix()}\n",
+                    f"Record mode: running live with {live.model} and recording the model's replies to {rec.relative_to(LABS.parent).as_posix()}\n"))
             return Recorder(live, rec)
-        print(f"真实模式：模型调用发往 {live.model}，每次运行的结果可能不同。加 --replay 改用录制的回复。\n")
+        print(T(f"真实模式：模型调用发往 {live.model}，每次运行的结果可能不同。加 --replay 改用录制的回复。\n",
+                f"Live mode: model calls go to {live.model}, so results may differ from run to run. Add --replay to use the recorded replies instead.\n"))
         return live
     if record:
-        sys.exit("--record 需要真实模型：请先按 labs/README.md 配置 labs/.env，并用 python labs/check.py 确认能连通。")
+        sys.exit(T("--record 需要真实模型：请先按 labs/README.md 配置 labs/.env，并用 python labs/check.py 确认能连通。",
+                   "--record needs a live model: configure labs/.env as described in labs/README.en.md, and check the connection with python labs/check.py."))
     if not rec.exists():
-        sys.exit("没有配置大模型，也找不到回放记录。请按 labs/README.md 的说明配置 labs/.env。")
+        sys.exit(T("没有配置大模型，也找不到回放记录。请按 labs/README.md 的说明配置 labs/.env。",
+                   "No model is configured and no recording was found. Configure labs/.env as described in labs/README.en.md."))
     client = Replayer(rec)
+    if EN:
+        how = "" if force_replay else " Configure labs/.env to switch to live mode; see labs/README.en.md."
+        print(f"Replay mode: using model replies recorded with {client.model} on {client.meta['recorded_at']}; no model is called.{how}\n")
+        return client
     how = "" if force_replay else "配置 labs/.env 后改为真实模式，见 labs/README.md。"
     print(f"回放模式：使用 {client.meta['recorded_at']} 以 {client.model} 录制的模型回复，不调用模型。{how}\n")
     return client
@@ -224,11 +244,11 @@ def run_agent(client, messages, tools, handlers, max_rounds=8, on_call=None):
                 args = json.loads(call["function"]["arguments"] or "{}")
             except ValueError:
                 args = {}
-            result = handlers[name](**args) if name in handlers else f"错误：没有名为 {name} 的工具"
+            result = handlers[name](**args) if name in handlers else T(f"错误：没有名为 {name} 的工具", f"Error: there is no tool named {name}")
             if on_call:
                 on_call(name, args, result)
             messages = messages + [{"role": "tool", "tool_call_id": call["id"], "content": result}]
-    return "（达到最大轮数，模型没有给出最终回复）", messages, usages
+    return T("（达到最大轮数，模型没有给出最终回复）", "(Reached the maximum number of rounds without a final reply from the model)"), messages, usages
 
 
 def cached_tokens(usage):

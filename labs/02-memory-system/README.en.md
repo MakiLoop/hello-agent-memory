@@ -2,15 +2,15 @@
 
 # Lab 2: Build a memory system from scratch
 
-> Corresponds to [Chapter 3: General architecture](https://makiloop.github.io/hello-agent-memory/part2/c3), [Chapter 4: Three data flows](https://makiloop.github.io/hello-agent-memory/part2/c4), and [Chapter 6: Memory–context handoff](https://makiloop.github.io/hello-agent-memory/part2/c6).
+> Corresponds to [Chapter 3: A General Engineering Architecture for Agent Memory Systems](https://makiloop.github.io/hello-agent-memory/en/part2/c3), [Chapter 4: The Three Data Flows of Memory](https://makiloop.github.io/hello-agent-memory/en/part2/c4), and [Chapter 6: Memory–Context Handoff](https://makiloop.github.io/hello-agent-memory/en/part2/c6).
 
-On December 1, Xiaolin tells a coding assistant that the online store project uses pnpm to install dependencies. On December 3, he says the project switched to bun the previous week. On December 9, he says, “Install the dependencies for me.” The assistant’s answer depends on whether the memory system recorded both statements, recognized the second as an update to the first, and retrieved the relevant memory when asked. This lab uses [`memlab`](../memlab/) to implement the four components and three data flows from the book. It prints how each component processes each turn.
+On December 1, Lin tells a coding assistant that the shop project installs dependencies with pnpm. On December 3, he says the project switched to bun the previous week. On December 9, he says, “Please install the dependencies for me.” The assistant’s answer depends on whether the memory system recorded both statements, recognized the second as an update to the first, and retrieved the relevant memory when asked. This lab uses [`memlab`](../memlab/) to implement the four components and three data flows from the book. It prints how each component processes each turn.
 
 ## Experiment design
 
 ### Scenario
 
-[`scenario.json`](scenario.json) contains the original dialogue and questions only. It includes no pre-annotated extraction results or answers.
+[`scenario.en.json`](scenario.en.json) (Chinese version: [`scenario.json`](scenario.json)) contains the original dialogue and questions only. It includes no pre-annotated extraction results or answers.
 
 | Time | Event | Project | Content |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ The scenario tests the following concepts from the book.
 
 ### Comparing injection positions
 
-The last section sends three consecutive shop-web questions in one session. Each question is tested with three ways of injecting memory. The conversation starts with 6 longer question-and-answer turns. The request for turn 1 is about 1600 tokens, above the endpoint’s minimum length for caching.
+The last section sends three consecutive shop-web questions in one session. Each question is tested with three ways of injecting memory. The conversation starts with 6 longer question-and-answer turns. The request for turn 1 is about 1800 tokens, above the endpoint’s minimum length for caching.
 
 | Approach | Where memory is placed | Corresponding system |
 | --- | --- | --- |
@@ -62,37 +62,39 @@ Each turn reports two values. The reusable prefix is the proportion of the curre
 ## Run the lab
 
 ```bash
-python labs/02-memory-system/run.py           # 异步写入：会话结束后统一处理
-python labs/02-memory-system/run.py --sync    # 同步写入：每轮立即处理（不含注入位置的对比）
+python labs/02-memory-system/run.py --lang en           # asynchronous writes: processed together after each session
+python labs/02-memory-system/run.py --lang en --sync    # synchronous writes: each turn is processed immediately (no injection-position comparison)
 ```
 
-The lab uses replay mode when no model is configured. Both write modes have recordings. See [Configure a model](../README.en.md#configure-a-model) for setup instructions. A live run takes a few minutes and uses about 47 model calls (39 with `--sync`).
+Without `--lang en`, the lab runs in Chinese, with the Chinese scenario and prompts.
+
+The lab uses replay mode when no model is configured. Both write modes have recordings. See [Configure a model](../README.en.md#configure-a-model) for setup instructions. A live run takes a few minutes and uses about 46 model calls (37 with `--sync`).
 
 ## Recorded results
 
-The run was recorded with deepseek-v4.1-flash on 2026-12-08.
+The English run was recorded with deepseek-v4.1-flash on 2026-12-10 and took 46 model calls (37 with `--sync`). The [Chinese guide](README.md) describes the Chinese run.
 
 ### Writing memories
 
-- Of 13 turns, 3 are skipped: the greeting and entry point path in S1, and the project switch in S3. The reason for skipping the entry point path is that it is “project structure information that can be looked up directly in the code repository” (属于可直接从代码仓库查到的项目结构信息).
-- S1 turn 6 yields two memories: “The user lives in Hangzhou” (user-level) and “The user is preparing for the project launch this week and wants replies to be as short as possible” (project-level, expires at 2026-12-06T23:59).
-- In S2 turn 1, the user says, “The online store project switched from pnpm to bun last week.”
+- Of 13 turns, 3 are skipped: the greeting and the entry point path in S1, and the project switch in S3. The reason for skipping the entry point path is that it is “code structure information that can be looked up directly in the repository”.
+- S1 turn 6 yields two memories: “The user lives in Hangzhou” (user-level) and “The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week” (user-level, expires at 2026-12-06T23:59).
+- In S2 turn 1, the user says, “Last week the shop project switched from pnpm to bun, so use bun to install dependencies from now on.”
 
   ```text
-  [比对] UPDATE #2：新记忆与 #2 说的是同一件事（shop-web 依赖安装工具），且偏好已从 pnpm 变为 bun，需改写为更新后的版本。
-  [改写] shop-web 项目原先的团队规矩是安装依赖必须使用 pnpm，但项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。
-  [落库] #6 作用域 xiaolin/shop-web，时间 2026-12-03T20:00，来源 S2#1
+  [Reconcile] UPDATE #2: The new memory changes the same dependency-installation rule recorded in memory #2, so that memory should be updated to reflect the switch to bun.
+  [Rewrite] The shop-web project's team rule was to install dependencies with pnpm rather than npm or yarn, but the project switched from pnpm to bun in late November 2026, so dependencies should now be installed with bun.
+  [Store] #6 scope lin/shop-web, time 2026-12-03T20:00, source S2#1
   ```
 
-  #2 is invalidated with the reason “superseded by #6” (被 #6 取代).
-- In S2 turn 2, “Keep using Chinese for comments” is classified as NOOP #1, so nothing is written.
-- In S4, “I told you where I live before. Please forget that” is classified as DELETE #4, and #4 is deleted.
+  #2 is invalidated with the reason “Superseded by #6”.
+- In S2 turn 2, “Keep writing the comments in Chinese” is classified as NOOP #1, so nothing is written.
+- In S4, “I told you before where I live. Please forget that” is classified as DELETE #4, and #4 is deleted.
 
 ### Maintenance
 
 ```text
-[维护流·失效] #5 用户在 2026-12-01 至 2026-12-06 这一周赶项目上线，希望 AI 回复尽量简短。（已过期）
-[维护流·合并] #3、#8 → 规则 #10：在 shop-web 项目升级第三方依赖前，先验证构建和测试，确认无回归后再合入。
+[Maintenance · invalidate] #5 The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week. (expired)
+[Maintenance · merge] #3, #8 → rule #10: Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.
 ```
 
 After maintenance, 5 memories remain active: #1, #6, #7, #9, and #10.
@@ -101,40 +103,45 @@ After maintenance, 5 memories remain active: #1, #6, #7, #9, and #10.
 
 | Question | In scope | Recalled | Discarded (relevance score) | Injected | Key point in the answer |
 | --- | :--: | :--: | --- | --- | --- |
-| “Install the dependencies for me.” (shop-web) | 4 | 2 | #10 (0.10) | #6 | `bun install` |
-| “I want to upgrade react to 19. What should I watch for?” (shop-web) | 4 | 3 | #6 (0.40), #1 (0.00) | #10 | Run the build and tests first. Merge once you have verified there are no regressions. |
-| “Which language should I use for comments?” (shop-web) | 4 | 2 | #7 (0.00) | #1 | Chinese |
-| “Which tool should I use to install dependencies for the blog?” (blog) | 3 | 1 | — | #9 | npm |
-| “Which city do I live in?” (shop-web) | 4 | 0 | — | None | “I don’t know.” |
+| “Please install the dependencies for me.” (shop-web) | 4 | 2 | #10 (0.00) | #6 | `bun install` |
+| “I want to upgrade react to 19. What should I watch out for?” (shop-web) | 4 | 1 | #10 (0.40) | None | General advice on React 19 breaking changes |
+| “What language should the comments be written in?” (shop-web) | 4 | 1 | — | #1 | Chinese |
+| “Which tool does the blog use to install dependencies?” (blog) | 3 | 1 | — | #9 | npm |
+| “Which city do I live in?” (shop-web) | 4 | 0 | — | None | “I don’t know” |
 
 Only 3 memories are in scope for the blog project: two user-level memories (#1 and #7) and #9. Memory #6 from shop-web is excluded from retrieval.
+
+For the React 19 question, the rule from maintenance was recalled but scored 0.40, just below the 0.5 threshold, so nothing was injected and the model gave general advice. In the Chinese run, the same kind of rule passed the threshold and was injected. Scores near the threshold vary between runs (see Metrics and limitations below).
 
 ### Injection position
 
 ```text
-system_each_turn   第 2 轮：提示 1694 token，可复用前缀约 2%，实际命中缓存 0（0%）
-                   第 3 轮：提示 2111 token，可复用前缀约 2%，实际命中缓存 0（0%）
-frozen_snapshot    第 2 轮：提示 1762 token，可复用前缀约 96%，实际命中缓存 1536（87%）
-                   第 3 轮：提示 2180 token，可复用前缀约 85%，实际命中缓存 0（0%）
-before_user        第 2 轮：提示 1662 token，可复用前缀约 93%，实际命中缓存 1280（77%）
-                   第 3 轮：提示 1952 token，可复用前缀约 85%，实际命中缓存 1536（79%）
+system_each_turn   turn 1: prompt 1805 tokens, reusable prefix about 0%, actual cache hits 0 (0%)
+                   turn 2: prompt 1842 tokens, reusable prefix about 1%, actual cache hits 0 (0%)
+                   turn 3: prompt 2747 tokens, reusable prefix about 1%, actual cache hits 0 (0%)
+frozen_snapshot    turn 1: prompt 1893 tokens, reusable prefix about 0%, actual cache hits 0 (0%)
+                   turn 2: prompt 2024 tokens, reusable prefix about 93%, actual cache hits 1792 (89%)
+                   turn 3: prompt 2432 tokens, reusable prefix about 86%, actual cache hits 0 (0%)
+before_user        turn 1: prompt 1805 tokens, reusable prefix about 0%, actual cache hits 0 (0%)
+                   turn 2: prompt 1815 tokens, reusable prefix about 95%, actual cache hits 1536 (85%)
+                   turn 3: prompt 2309 tokens, reusable prefix about 81%, actual cache hits 1792 (78%)
 ```
 
-With `system_each_turn`, rewriting the system prompt changes the start of the request on every turn. All three turns report 0 cached tokens. With the other two approaches, the reusable prefix is at least 85% on turns 2 and 3, and 3 of those 4 requests hit the cache. On turn 1, `before_user` reports 1280 cached tokens because an earlier run sent a request with the same prefix and the server-side cache entry was still valid. On turn 3, `frozen_snapshot` has a reusable prefix and reports 0 cached tokens. Cache hits also depend on routing and cache policy on the server.
+With `system_each_turn`, rewriting the system prompt changes the start of the request on every turn, and all three turns report 0 cached tokens. With the other two approaches, the reusable prefix is at least 81% on turns 2 and 3, and 3 of those 4 requests hit the cache. On turn 3, `frozen_snapshot` has a reusable prefix of 86% and still reports 0 cached tokens. Cache hits also depend on routing and cache policy on the server.
 
 ## Verify the results
 
-1. In the full run log, find “What’s in the memory store now” (现在记忆库里有什么). Confirm that ✗ appears before #2, #3, #5, and #8, and read the reason for each invalidation.
-2. In “Operation log” (操作日志), locate the INVALIDATE for #2 and the DELETE for #4 in chronological order. The invalidated memory remains in the store. The deleted memory is absent.
+1. In the full run log, find “What is in the memory store now”. Confirm that ✗ appears before #2, #3, #5, and #8, and read the reason for each invalidation.
+2. In “Operation log”, locate the INVALIDATE for #2 and the DELETE for #4 in chronological order. The invalidated memory remains in the store. The deleted memory is absent.
 3. Compare questions 1 and 4. Both memories concern dependency installation, and #6 is outside the scope of question 4.
-4. Run once with `--sync` and compare the order of the output. With synchronous writes, “[Extraction]” (`[提取]`) and “[Reconciliation]” (`[比对]`) appear immediately after each utterance.
+4. Run once with `--sync` and compare the order of the output. With synchronous writes, “[Extract]” and “[Reconcile]” appear immediately after each utterance.
 
 ## Metrics and limitations
 
 - Recall uses only BM25 keyword search. Synonyms added by the model during query rewriting reduce some vocabulary mismatches, but they cannot replace vector search.
 - The model assigns relevance scores. The score for a given memory can vary between runs, so results near the 0.5 threshold may change.
 - The cache results come from 9 requests to one service during one time period. They compare three injection positions and do not represent the service’s overall cache hit rate.
-- Each run uses about 47 model calls, most of which are for filtering, extraction, and reconciliation during writes.
+- Each run uses about 46 model calls, most of which are for filtering, extraction, and reconciliation during writes.
 
 ## Implementation
 
@@ -157,199 +164,197 @@ These changes require live mode because the replay recordings do not contain req
 2. Pass `min_relevance=0.1` or `min_relevance=0.8` when creating `MemorySystem` in `run.py`. Record which memories are injected for the five questions.
 3. Pass `weights=(1, 0, 0)` to rank by relevance score alone. Compare the injected memories. The three scoring terms come from Generative Agents.
 4. Add “I prefer Vim” to session S3. Check whether the system classifies it as user-level or project-level, then ask a question about editors in shop-web.
-5. Remove the instruction “Retain information from the old memory that is still useful” (保留旧记忆里仍然有用的信息) from `RECONCILE_PROMPT`. Check the rewritten content of #6. Lab 5 compares how the two update approaches affect answers.
+5. Remove “while keeping whatever in the old memory is still useful” from `RECONCILE_PROMPT_EN` in [`memlab/manager.py`](../memlab/manager.py). Check the rewritten content of the bun memory. Lab 5 compares how the two update approaches affect answers.
 
 ## Discussion questions
 
-- After the two experiences are consolidated into a rule, both are invalidated. If Xiaolin asks, “What exact date did the axios issue happen?” can the system answer? How should episodic memory and semantic memory coexist?
+- After the two experiences are consolidated into a rule, both are invalidated. If Lin asks, “What exact date did the axios issue happen?” can the system answer? How should episodic memory and semantic memory coexist?
 - The system invalidates stale memories and deletes memories the user asks it to forget. When else should it delete a memory?
 - Most model calls in a run occur during writes. How could a production system reduce the number of calls at this stage?
 
 <details>
-<summary>Full run log (program output, in Chinese)</summary>
+<summary>Full run log (program output)</summary>
 
 <!-- output:start -->
 ```text
-━━━━ 会话 S1 · 2026-12-01T10:00 · 项目 shop-web ━━━━
-用户：你好，今天想继续折腾一下商城的前端。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：先说一下，以后给我写的代码注释一律用中文。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：项目的入口文件在 src/main.ts。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：商城这个项目装依赖记得用 pnpm，团队定的规矩。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：昨天把 lodash 升级到最新版，结果构建直接挂了，最后回滚才恢复。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：对了，我住在杭州。这周要赶上线，回复尽量简短。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-  会话结束，后台处理排队的 6 轮发言：
-    · 你好，今天想继续折腾一下商城的前端。
-      [筛选] 不记：这句话只是寒暄加一次性的当天工作意向，没有稳定的偏好、事实或经验教训，不值得长期记住。
-    · 先说一下，以后给我写的代码注释一律用中文。
-      [提取] 偏好｜用户希望 AI 为其编写的代码注释一律使用中文。（重要性 7，作用域 user）
-      [比对] ADD：记忆库里没有相近的记忆
-      [落库] #1 作用域 xiaolin/*，时间 2026-12-01T10:00，来源 S1#2
-    · 项目的入口文件在 src/main.ts。
-      [筛选] 不记：入口文件路径属于可直接从代码仓库查到的项目结构信息，按规则不记。
-    · 商城这个项目装依赖记得用 pnpm，团队定的规矩。
-      [提取] 偏好｜shop-web 项目安装依赖必须使用 pnpm，这是团队定下的规矩。（重要性 7，作用域 project）
-      [比对] ADD：新记忆是 shop-web 项目必须使用 pnpm 安装依赖的团队规定，与已有记忆（代码注释用中文）无关，属于全新信息。
-      [落库] #2 作用域 xiaolin/shop-web，时间 2026-12-01T10:00，来源 S1#4
-    · 昨天把 lodash 升级到最新版，结果构建直接挂了，最后回滚才恢复。
-      [提取] 经历｜shop-web 项目在 2026-11-30 将 lodash 升级到最新版后构建直接失败，最终靠回滚才恢复，升级 lodash 需谨慎验证构建。（重要性 6，作用域 project）
-      [比对] ADD：新记忆记录的是 lodash 升级导致构建失败并回滚的教训，与已有记忆 #2 关于必须使用 pnpm 安装依赖的团队规矩无关，属于全新信息。
-      [落库] #3 作用域 xiaolin/shop-web，时间 2026-12-01T10:00，来源 S1#5
-    · 对了，我住在杭州。这周要赶上线，回复尽量简短。
-      [提取] 事实｜用户住在杭州。（重要性 5，作用域 user）
-      [比对] ADD：新记忆是用户居住地信息，与已有关于代码注释语言的偏好记忆无关，属于全新信息。
-      [落库] #4 作用域 xiaolin/*，时间 2026-12-01T10:00，来源 S1#6
-      [提取] 偏好｜用户在 2026-12-01 至 2026-12-06 这一周赶项目上线，希望 AI 回复尽量简短。（重要性 6，作用域 project，2026-12-06T23:59 到期）
-      [比对] ADD：已有记忆中没有关于回复长度偏好的内容，这是一条带时间范围的新偏好，与现有记忆不重复也不冲突。
-      [落库] #5 作用域 xiaolin/shop-web，时间 2026-12-01T10:00，来源 S1#6
+━━━━ Session S1 · 2026-12-01T10:00 · project shop-web ━━━━━━━━━━━━━━━━
+User: Hi, I'd like to keep working on the shop's frontend today.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: Just so you know: from now on, always write code comments for me in Chinese.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: The project's entry file is src/main.ts.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: For the shop project, remember to install dependencies with pnpm; that's the team rule.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: Yesterday I upgraded lodash to the latest version and the build broke outright; only rolling it back fixed things.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: Oh, and I live in Hangzhou. I have to ship this week, so keep your replies as short as possible.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+  Session over; processing the 6 queued turns in the background:
+    · Hi, I'd like to keep working on the shop's frontend today.
+      [Filter] Not remembered: The message is a one-off request to continue today's frontend work, containing no durable preference, correction, lesson, or stable fact worth remembering.
+    · Just so you know: from now on, always write code comments for me in Chinese.
+      [Extract] preference | The user prefers code comments to be written in Chinese. (importance 7, scope user)
+      [Reconcile] ADD: No similar memory in the store
+      [Store] #1 scope lin/*, time 2026-12-01T10:00, source S1#2
+    · The project's entry file is src/main.ts.
+      [Filter] Not remembered: The entry file path is code structure information that can be looked up directly in the repository, so it is not worth long-term memory.
+    · For the shop project, remember to install dependencies with pnpm; that's the team rule.
+      [Extract] preference | The shop-web project's team rule is to install dependencies with pnpm rather than npm or yarn. (importance 7, scope project)
+      [Reconcile] ADD: No similar memory in the store
+      [Store] #2 scope lin/shop-web, time 2026-12-01T10:00, source S1#4
+    · Yesterday I upgraded lodash to the latest version and the build broke outright; only rolling it back fixed things.
+      [Extract] lesson | Upgrading lodash to the latest version on 2026-11-30 broke the shop-web build outright, and only rolling back to the previous version fixed it; lodash upgrades should be treated cautiously in this project. (importance 7, scope project)
+      [Reconcile] ADD: The new memory records a lodash upgrade incident and cautionary lesson for shop-web, which is unrelated to the existing pnpm dependency-installation preference, so it should be added as a new memory.
+      [Store] #3 scope lin/shop-web, time 2026-12-01T10:00, source S1#5
+    · Oh, and I live in Hangzhou. I have to ship this week, so keep your replies as short as possible.
+      [Extract] fact | The user lives in Hangzhou. (importance 6, scope user)
+      [Reconcile] ADD: The user's residence in Hangzhou is unrelated to the existing preference about Chinese code comments, so it is new information to add.
+      [Store] #4 scope lin/*, time 2026-12-01T10:00, source S1#6
+      [Extract] preference | The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week. (importance 7, scope user, expires 2026-12-06T23:59)
+      [Reconcile] ADD: The new preference about short replies during the week of 2026-12-01 is unrelated to the existing memories about code comment language and the user's location, so it should be added as a new memory.
+      [Store] #5 scope lin/*, time 2026-12-01T10:00, source S1#6
 
-━━━━ 会话 S2 · 2026-12-03T20:00 · 项目 shop-web ━━━━
-用户：跟你说一声，商城项目上周已经从 pnpm 换成 bun 了，以后装依赖都用 bun。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：注释还是用中文哈。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：回答问题的时候先给结论，再讲原因。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：今天升级了 axios，测试一下子挂了二十多个，锁回旧版本才好。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-  会话结束，后台处理排队的 4 轮发言：
-    · 跟你说一声，商城项目上周已经从 pnpm 换成 bun 了，以后装依赖都用 bun。
-      [提取] 事实｜shop-web 项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。（重要性 7，作用域 project）
-      [比对] UPDATE #2：新记忆与 #2 说的是同一件事（shop-web 依赖安装工具），且偏好已从 pnpm 变为 bun，需改写为更新后的版本。
-      [改写] shop-web 项目原先的团队规矩是安装依赖必须使用 pnpm，但项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。
-      [落库] #6 作用域 xiaolin/shop-web，时间 2026-12-03T20:00，来源 S2#1
-    · 注释还是用中文哈。
-      [提取] 偏好｜用户希望代码注释用中文书写。（重要性 6，作用域 user）
-      [比对] NOOP #1：已有记忆 #1 已明确记录用户希望代码注释一律使用中文，新记忆与之完全重复。
-    · 回答问题的时候先给结论，再讲原因。
-      [提取] 偏好｜用户希望 AI 回答问题时先给出结论，再解释原因。（重要性 7，作用域 user）
-      [比对] ADD：已有记忆中没有关于回答结构（先结论后解释）的偏好，这是全新的信息，与现有记忆不重复也不冲突。
-      [落库] #7 作用域 xiaolin/*，时间 2026-12-03T20:00，来源 S2#3
-    · 今天升级了 axios，测试一下子挂了二十多个，锁回旧版本才好。
-      [提取] 经历｜shop-web 项目在 2026-12-03 升级 axios 后导致二十多个测试失败，回退到旧版本才恢复正常，说明该项目升级 axios 需谨慎并先做验证。（重要性 7，作用域 project）
-      [比对] ADD：新记忆讲的是 axios 升级导致测试失败，与已有 #3 的 lodash 升级导致构建失败是不同依赖的不同事件，属于新增信息，不重复也不冲突。
-      [落库] #8 作用域 xiaolin/shop-web，时间 2026-12-03T20:00，来源 S2#4
+━━━━ Session S2 · 2026-12-03T20:00 · project shop-web ━━━━━━━━━━━━━━━━
+User: Heads-up: last week the shop project switched from pnpm to bun, so use bun to install dependencies from now on.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: Keep writing the comments in Chinese, please.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: When you answer a question, give the conclusion first, then the reasons.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: I upgraded axios today and more than twenty tests failed at once; only rolling it back to the old version fixed it.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+  Session over; processing the 4 queued turns in the background:
+    · Heads-up: last week the shop project switched from pnpm to bun, so use bun to install dependencies from now on.
+      [Extract] fact | The shop-web project switched from pnpm to bun in late November 2026, so dependencies should be installed with bun from now on. (importance 8, scope project)
+      [Reconcile] UPDATE #2: The new memory changes the same dependency-installation rule recorded in memory #2, so that memory should be updated to reflect the switch to bun.
+      [Rewrite] The shop-web project's team rule was to install dependencies with pnpm rather than npm or yarn, but the project switched from pnpm to bun in late November 2026, so dependencies should now be installed with bun.
+      [Store] #6 scope lin/shop-web, time 2026-12-03T20:00, source S2#1
+    · Keep writing the comments in Chinese, please.
+      [Extract] preference | The user prefers code comments to be written in Chinese. (importance 6, scope user)
+      [Reconcile] NOOP #1: Existing memory #1 already states the user prefers code comments in Chinese, so the new memory adds nothing.
+    · When you answer a question, give the conclusion first, then the reasons.
+      [Extract] preference | The user prefers answers to state the conclusion first, followed by the reasons. (importance 7, scope user)
+      [Reconcile] ADD: The preference for conclusion-first answers is new information not covered by any existing memory, which concern comment language, reply brevity, and location.
+      [Store] #7 scope lin/*, time 2026-12-03T20:00, source S2#3
+    · I upgraded axios today and more than twenty tests failed at once; only rolling it back to the old version fixed it.
+      [Extract] lesson | Upgrading axios in the shop-web project caused more than twenty tests to fail at once on 2026-12-03, and only rolling back to the previous axios version resolved the failures. (importance 7, scope project)
+      [Reconcile] ADD: The new lesson concerns an axios upgrade causing test failures on 2026-12-03, a distinct incident from the existing lodash build-break lesson, so it neither duplicates nor conflicts with any stored memory.
+      [Store] #8 scope lin/shop-web, time 2026-12-03T20:00, source S2#4
 
-━━━━ 会话 S3 · 2026-12-05T14:00 · 项目 blog ━━━━
-用户：换个项目，今天弄一下我的博客。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-用户：博客这边用的是 npm，别给我换成别的。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-  会话结束，后台处理排队的 2 轮发言：
-    · 换个项目，今天弄一下我的博客。
-      [筛选] 不记：这只是一次性的工作安排（今天处理博客项目），没有包含偏好、纠正、经验或稳定事实，因此不值得长期记住。
-    · 博客这边用的是 npm，别给我换成别的。
-      [提取] 偏好｜用户要求 blog 项目使用 npm 作为包管理器，不要换成其他包管理器。（重要性 7，作用域 project）
-      [比对] ADD：已有记忆中没有关于包管理器偏好的内容，这是一条全新的偏好信息，既不重复也不冲突。
-      [落库] #9 作用域 xiaolin/blog，时间 2026-12-05T14:00，来源 S3#2
+━━━━ Session S3 · 2026-12-05T14:00 · project blog ━━━━━━━━━━━━━━━━━━━━
+User: Switching projects: today I'm working on my blog.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+User: The blog uses npm; don't switch it to anything else.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+  Session over; processing the 2 queued turns in the background:
+    · Switching projects: today I'm working on my blog.
+      [Filter] Not remembered: The message is a one-off statement of what the user is working on today, which is already reflected in the current project context and carries no lasting preference, fact, or lesson.
+    · The blog uses npm; don't switch it to anything else.
+      [Extract] preference | The blog project uses npm as its package manager, and the user does not want it switched to any other package manager. (importance 7, scope project)
+      [Reconcile] ADD: The new preference about the blog project's package manager (npm, not to be switched) is not covered by any existing memory, so it should be added.
+      [Store] #9 scope lin/blog, time 2026-12-05T14:00, source S3#2
 
-━━━━ 后台维护 · 2026-12-08T03:00 ━━━━━━━━━━━━━━
-  [维护流·失效] #5 用户在 2026-12-01 至 2026-12-06 这一周赶项目上线，希望 AI 回复尽量简短。（已过期）
-  [维护流·合并] #3、#8 → 规则 #10：在 shop-web 项目升级第三方依赖前，先验证构建和测试，确认无回归后再合入。
+━━━━ Background maintenance · 2026-12-08T03:00 ━━━━━━━━━━━━━━━━━━━━━━━
+  [Maintenance · invalidate] #5 The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week. (expired)
+  [Maintenance · merge] #3, #8 → rule #10: Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.
 
-━━━━ 会话 S4 · 2026-12-09T09:00 · 项目 shop-web ━━━━
-用户：之前跟你说过我住哪，那条帮我忘掉吧。
-  [触发] 异步写入：先排队，不拖慢这一轮的回复
-  会话结束，后台处理排队的 1 轮发言：
-    · 之前跟你说过我住哪，那条帮我忘掉吧。
-      [提取] 删除请求｜用户要求忘掉此前告知的、关于其居住地的信息（重要性 7，作用域 user）
-      [比对] DELETE #4：用户明确要求忘掉此前告知的居住地信息，对应已有记忆 #4（用户住在杭州）。
+━━━━ Session S4 · 2026-12-09T09:00 · project shop-web ━━━━━━━━━━━━━━━━
+User: I told you before where I live. Please forget that.
+  [Trigger] Asynchronous write: queued, so this turn's reply is not slowed down
+  Session over; processing the 1 queued turns in the background:
+    · I told you before where I live. Please forget that.
+      [Extract] deletion request | The user's home location/residence information, previously shared with the assistant, is to be forgotten and no longer retained. (importance 8, scope user)
+      [Reconcile] DELETE #4: The user requests that their home location/residence information be forgotten, which corresponds to existing memory #4 stating they live in Hangzhou.
 
-━━━━ 现在记忆库里有什么 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  #1 [xiaolin/*] [preference] 用户希望 AI 为其编写的代码注释一律使用中文。
-  ✗ #2 [xiaolin/shop-web] [preference] shop-web 项目安装依赖必须使用 pnpm，这是团队定下的规矩。  ——被 #6 取代
-  ✗ #3 [xiaolin/shop-web] [lesson] shop-web 项目在 2026-11-30 将 lodash 升级到最新版后构建直接失败，最终靠回滚才恢复，升级 lodash 需谨慎验证构建。  ——已归纳进规则 #10
-  ✗ #5 [xiaolin/shop-web] [preference] 用户在 2026-12-01 至 2026-12-06 这一周赶项目上线，希望 AI 回复尽量简短。  ——已于 2026-12-06T23:59 过期
-  #6 [xiaolin/shop-web] [fact] shop-web 项目原先的团队规矩是安装依赖必须使用 pnpm，但项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。
-  #7 [xiaolin/*] [preference] 用户希望 AI 回答问题时先给出结论，再解释原因。
-  ✗ #8 [xiaolin/shop-web] [lesson] shop-web 项目在 2026-12-03 升级 axios 后导致二十多个测试失败，回退到旧版本才恢复正常，说明该项目升级 axios 需谨慎并先做验证。  ——已归纳进规则 #10
-  #9 [xiaolin/blog] [preference] 用户要求 blog 项目使用 npm 作为包管理器，不要换成其他包管理器。
-  #10 [xiaolin/shop-web] [rule] 在 shop-web 项目升级第三方依赖前，先验证构建和测试，确认无回归后再合入。
+━━━━ What is in the memory store now ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  #1 [lin/*] [preference] The user prefers code comments to be written in Chinese.
+  ✗ #2 [lin/shop-web] [preference] The shop-web project's team rule is to install dependencies with pnpm rather than npm or yarn.  — Superseded by #6
+  ✗ #3 [lin/shop-web] [lesson] Upgrading lodash to the latest version on 2026-11-30 broke the shop-web build outright, and only rolling back to the previous version fixed it; lodash upgrades should be treated cautiously in this project.  — Generalized into rule #10
+  ✗ #5 [lin/*] [preference] The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week.  — Expired at 2026-12-06T23:59
+  #6 [lin/shop-web] [fact] The shop-web project's team rule was to install dependencies with pnpm rather than npm or yarn, but the project switched from pnpm to bun in late November 2026, so dependencies should now be installed with bun.
+  #7 [lin/*] [preference] The user prefers answers to state the conclusion first, followed by the reasons.
+  ✗ #8 [lin/shop-web] [lesson] Upgrading axios in the shop-web project caused more than twenty tests to fail at once on 2026-12-03, and only rolling back to the previous axios version resolved the failures.  — Generalized into rule #10
+  #9 [lin/blog] [preference] The blog project uses npm as its package manager, and the user does not want it switched to any other package manager.
+  #10 [lin/shop-web] [rule] Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.
 
-━━━━ 提问 · 2026-12-09T09:30 · 项目 shop-web ━━━━
-用户：帮我把依赖装一下。
-  （书里说的：找到 bun；pnpm 那条已失效，不会出现）
-  [构造查询] 我 依赖 安装 装依赖 安装依赖 依赖安装 包管理器 依赖包
-  [检索召回] 全部有效记忆 5 条 → 作用域内 4 条 → 关键词召回 2 条
-  [筛选] 丢弃 #10（相关性 0.10 低于阈值 0.5）在 shop-web 项目升级第三方依赖前，先验证构建和测试，确认无回归后再合入。
-  [排序与筛选] #6 总分 2.21 = 相关 1.00 + 近因 0.51 + 重要 0.70｜shop-web 项目原先的团队规矩是安装依赖必须使用 pnpm，但项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。
-  [回答] 在 shop-web 项目里运行 `bun install` 即可（项目已从 pnpm 切换到 bun，以后统一用 bun）。
+━━━━ Question · 2026-12-09T09:30 · project shop-web ━━━━━━━━━━━━━━━━━━
+User: Please install the dependencies for me.
+  (What the book says should happen: finds bun; the pnpm memory has been invalidated and does not appear)
+  [Build query] install dependencies deps package manager setup
+  [Retrieve] 5 valid memories → 4 in scope → 2 recalled by keyword
+  [Filter] Dropped #10 (relevance 0.00 is below the threshold of 0.5) Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.
+  [Rank & filter] #6 score 2.31 = relevance 1.00 + recency 0.51 + importance 0.80 | The shop-web project's team rule was to install dependencies with pnpm rather than npm or yarn, but the project switched from pnpm to bun in late November 2026, so dependencies should now be installed with bun.
+  [Answer] Run `bun install` in the shop-web project—dependencies are managed with bun now, not pnpm.
 
-━━━━ 提问 · 2026-12-09T09:35 · 项目 shop-web ━━━━
-用户：我想把 react 升到 19，有什么要注意的？
-  （书里说的：找到维护流归纳出的规则，而不是两条零散的经历）
-  [构造查询] React 升级 19 注意事项 迁移 兼容性 breaking changes 依赖 版本
-  [检索召回] 全部有效记忆 5 条 → 作用域内 4 条 → 关键词召回 3 条
-  [筛选] 丢弃 #6（相关性 0.40 低于阈值 0.5）shop-web 项目原先的团队规矩是安装依赖必须使用 pnpm，但项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。
-  [筛选] 丢弃 #1（相关性 0.00 低于阈值 0.5）用户希望 AI 为其编写的代码注释一律使用中文。
-  [排序与筛选] #10 总分 2.26 = 相关 0.60 + 近因 0.86 + 重要 0.80｜在 shop-web 项目升级第三方依赖前，先验证构建和测试，确认无回归后再合入。
-  [回答] React 19 移除了 `ReactDOM.render`、函数组件的 `defaultProps`、string refs 和 UMD 构建，并改动了 ref 与 `useRef` 的类型，因此需要先排查这些用法；按项目规则，升级前先跑一遍构建和测试，确认没有回归后再合入。
+━━━━ Question · 2026-12-09T09:35 · project shop-web ━━━━━━━━━━━━━━━━━━
+User: I want to upgrade react to 19. What should I watch out for?
+  (What the book says should happen: finds the rule generalized by the maintenance flow, not two scattered experiences)
+  [Build query] React 19 upgrade breaking changes migration compatibility pitfalls watch out
+  [Retrieve] 5 valid memories → 4 in scope → 1 recalled by keyword
+  [Filter] Dropped #10 (relevance 0.40 is below the threshold of 0.5) Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.
+  [Rank & filter] No sufficiently relevant memories; nothing is injected
+  [Answer] Watch for removed legacy APIs (ReactDOM.render, findDOMNode, string refs, function-component defaultProps), ref-as-prop and cleanup-return changes, stricter act/StrictMode behavior, and TypeScript/type-package updates. Also verify your router, state, UI, and test libraries support React 19 before upgrading.
 
-━━━━ 提问 · 2026-12-09T09:40 · 项目 shop-web ━━━━
-用户：注释该用什么语言写？
-  （书里说的：找到“注释用中文”这条偏好）
-  [构造查询] 注释 语言 选择 代码注释 编程语言 注释语法
-  [检索召回] 全部有效记忆 5 条 → 作用域内 4 条 → 关键词召回 2 条
-  [筛选] 丢弃 #7（相关性 0.00 低于阈值 0.5）用户希望 AI 回答问题时先给出结论，再解释原因。
-  [排序与筛选] #1 总分 2.21 = 相关 1.00 + 近因 0.51 + 重要 0.70｜用户希望 AI 为其编写的代码注释一律使用中文。
-  [回答] 中文。
+━━━━ Question · 2026-12-09T09:40 · project shop-web ━━━━━━━━━━━━━━━━━━
+User: What language should the comments be written in?
+  (What the book says should happen: finds the preference for comments in Chinese)
+  [Build query] comments language code documentation programming comment language
+  [Retrieve] 5 valid memories → 4 in scope → 1 recalled by keyword
+  [Rank & filter] #1 score 2.21 = relevance 1.00 + recency 0.51 + importance 0.70 | The user prefers code comments to be written in Chinese.
+  [Answer] Comments should be written in Chinese.
 
-━━━━ 提问 · 2026-12-09T10:00 · 项目 blog ━━━━
-用户：博客装依赖用哪个工具？
-  （书里说的：只找到博客的 npm；商城项目的 bun 不在这个作用域里）
-  [构造查询] 博客 安装依赖 包管理器 工具 npm yarn pnpm
-  [检索召回] 全部有效记忆 5 条 → 作用域内 3 条 → 关键词召回 1 条
-  [排序与筛选] #9 总分 2.33 = 相关 1.00 + 近因 0.63 + 重要 0.70｜用户要求 blog 项目使用 npm 作为包管理器，不要换成其他包管理器。
-  [回答] 用 npm，这是 blog 项目一直以来的包管理器。
+━━━━ Question · 2026-12-09T10:00 · project blog ━━━━━━━━━━━━━━━━━━━━━━
+User: Which tool does the blog use to install dependencies?
+  (What the book says should happen: finds only the blog's npm; the shop project's bun is not in this scope)
+  [Build query] blog tool install dependencies package manager dependency installation
+  [Retrieve] 5 valid memories → 3 in scope → 1 recalled by keyword
+  [Rank & filter] #9 score 2.33 = relevance 1.00 + recency 0.63 + importance 0.70 | The blog project uses npm as its package manager, and the user does not want it switched to any other package manager.
+  [Answer] The blog project uses **npm** to install dependencies.
 
-━━━━ 提问 · 2026-12-09T10:05 · 项目 shop-web ━━━━
-用户：我住在哪个城市？
-  （书里说的：那条记忆已按用户要求删除，什么也找不到，应当如实说不知道）
-  [构造查询] 我 居住 城市 住址 所在地 常住地 居住地
-  [检索召回] 全部有效记忆 5 条 → 作用域内 4 条 → 关键词召回 0 条
-  [排序与筛选] 没有足够相关的记忆，不注入
-  [回答] 我不知道——对话里没有关于你所在城市的信息，你可以直接告诉我。
+━━━━ Question · 2026-12-09T10:05 · project shop-web ━━━━━━━━━━━━━━━━━━
+User: Which city do I live in?
+  (What the book says should happen: that memory was deleted at the user's request, so nothing is found and it should honestly say it doesn't know)
+  [Build query] city live location residence hometown current address
+  [Retrieve] 5 valid memories → 4 in scope → 0 recalled by keyword
+  [Rank & filter] No sufficiently relevant memories; nothing is injected
+  [Answer] I don't know — I don't have any information about where you live.
 
-━━━━ 记忆与上下文的交接：同一会话里连问三句，三种注入位置 ━━━━━━━━
-  可复用前缀：这一轮请求的开头和上一轮完全相同的部分，前缀缓存最多能复用这么多（由注入位置决定）
-  实际命中：接口返回的 cached_tokens。能不能命中还取决于服务的缓存策略，可能低于上限
+━━━━ Memory–context handoff: three questions in a row in one session, three injection positions ━━━━
+  Reusable prefix: the part of this turn's request that is identical to the start of the previous one; the prefix cache can reuse at most this much (set by the injection position)
+  Actual hits: cached_tokens returned by the API. Whether the cache hits also depends on the service's caching policy, so it can be below the upper bound
 
-  system_each_turn  每轮把检索结果写进 system prompt
-                    第 1 轮：提示 1609 token，可复用前缀约 0%，实际命中缓存 0（0%）
-                    第 2 轮：提示 1694 token，可复用前缀约 2%，实际命中缓存 0（0%）
-                    第 3 轮：提示 2111 token，可复用前缀约 2%，实际命中缓存 0（0%）
+  system_each_turn  retrieved memories are written into the system prompt every turn
+                    turn 1: prompt 1805 tokens, reusable prefix about 0%, actual cache hits 0 (0%)
+                    turn 2: prompt 1842 tokens, reusable prefix about 1%, actual cache hits 0 (0%)
+                    turn 3: prompt 2747 tokens, reusable prefix about 1%, actual cache hits 0 (0%)
 
-  frozen_snapshot   会话开始时把记忆快照放进 system prompt，会话中不变（Hermes）
-                    第 1 轮：提示 1691 token，可复用前缀约 0%，实际命中缓存 0（0%）
-                    第 2 轮：提示 1762 token，可复用前缀约 96%，实际命中缓存 1536（87%）
-                    第 3 轮：提示 2180 token，可复用前缀约 85%，实际命中缓存 0（0%）
+  frozen_snapshot   a memory snapshot goes into the system prompt at session start and stays fixed for the session (Hermes)
+                    turn 1: prompt 1893 tokens, reusable prefix about 0%, actual cache hits 0 (0%)
+                    turn 2: prompt 2024 tokens, reusable prefix about 93%, actual cache hits 1792 (89%)
+                    turn 3: prompt 2432 tokens, reusable prefix about 86%, actual cache hits 0 (0%)
 
-  before_user       system prompt 不变，记忆块放在最新一条用户消息之前，每轮替换（Zep）
-                    第 1 轮：提示 1609 token，可复用前缀约 0%，实际命中缓存 1280（80%）
-                    第 2 轮：提示 1662 token，可复用前缀约 93%，实际命中缓存 1280（77%）
-                    第 3 轮：提示 1952 token，可复用前缀约 85%，实际命中缓存 1536（79%）
+  before_user       the system prompt stays fixed; a memory block goes right before the latest user message and is replaced every turn (Zep)
+                    turn 1: prompt 1805 tokens, reusable prefix about 0%, actual cache hits 0 (0%)
+                    turn 2: prompt 1815 tokens, reusable prefix about 95%, actual cache hits 1536 (85%)
+                    turn 3: prompt 2309 tokens, reusable prefix about 81%, actual cache hits 1792 (78%)
 
-━━━━ 操作日志（可追溯、可回滚） ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  2026-12-01T10:00  ADD        #1   用户希望 AI 为其编写的代码注释一律使用中文。
-  2026-12-01T10:00  ADD        #2   shop-web 项目安装依赖必须使用 pnpm，这是团队定下的规矩。
-  2026-12-01T10:00  ADD        #3   shop-web 项目在 2026-11-30 将 lodash 升级到最新版后构建直接失败，最终靠回滚才恢复，升级 lodash 需谨慎验证构建。
-  2026-12-01T10:00  ADD        #4   用户住在杭州。
-  2026-12-01T10:00  ADD        #5   用户在 2026-12-01 至 2026-12-06 这一周赶项目上线，希望 AI 回复尽量简短。
-  2026-12-03T20:00  ADD        #6   shop-web 项目原先的团队规矩是安装依赖必须使用 pnpm，但项目已于 2026 年 11 月下旬从 pnpm 切换到 bun，用户要求以后安装依赖统一使用 bun。
-  2026-12-03T20:00  INVALIDATE #2   被 #6 取代
-  2026-12-03T20:00  ADD        #7   用户希望 AI 回答问题时先给出结论，再解释原因。
-  2026-12-03T20:00  ADD        #8   shop-web 项目在 2026-12-03 升级 axios 后导致二十多个测试失败，回退到旧版本才恢复正常，说明该项目升级 axios 需谨慎并先做验证。
-  2026-12-05T14:00  ADD        #9   用户要求 blog 项目使用 npm 作为包管理器，不要换成其他包管理器。
-  2026-12-08T03:00  INVALIDATE #5   已于 2026-12-06T23:59 过期
-  2026-12-08T03:00  ADD        #10  在 shop-web 项目升级第三方依赖前，先验证构建和测试，确认无回归后再合入。
-  2026-12-08T03:00  INVALIDATE #3   已归纳进规则 #10
-  2026-12-08T03:00  INVALIDATE #8   已归纳进规则 #10
-  2026-12-09T09:00  DELETE     #4   用户要求删除：用户要求忘掉此前告知的、关于其居住地的信息
+━━━━ Operation log (traceable and reversible) ━━━━━━━━━━━━━━━━━━━━━━━━
+  2026-12-01T10:00  ADD        #1   The user prefers code comments to be written in Chinese.
+  2026-12-01T10:00  ADD        #2   The shop-web project's team rule is to install dependencies with pnpm rather than npm or yarn.
+  2026-12-01T10:00  ADD        #3   Upgrading lodash to the latest version on 2026-11-30 broke the shop-web build outright, and only rolling back to the previous version fixed it; lodash upgrades should be treated cautiously in this project.
+  2026-12-01T10:00  ADD        #4   The user lives in Hangzhou.
+  2026-12-01T10:00  ADD        #5   The user prefers very short replies during the week of 2026-12-01 because they have a shipping deadline that week.
+  2026-12-03T20:00  ADD        #6   The shop-web project's team rule was to install dependencies with pnpm rather than npm or yarn, but the project switched from pnpm to bun in late November 2026, so dependencies should now be installed with bun.
+  2026-12-03T20:00  INVALIDATE #2   Superseded by #6
+  2026-12-03T20:00  ADD        #7   The user prefers answers to state the conclusion first, followed by the reasons.
+  2026-12-03T20:00  ADD        #8   Upgrading axios in the shop-web project caused more than twenty tests to fail at once on 2026-12-03, and only rolling back to the previous axios version resolved the failures.
+  2026-12-05T14:00  ADD        #9   The blog project uses npm as its package manager, and the user does not want it switched to any other package manager.
+  2026-12-08T03:00  INVALIDATE #5   Expired at 2026-12-06T23:59
+  2026-12-08T03:00  ADD        #10  Upgrade third-party dependencies in shop-web cautiously, verifying the build and test suite after each upgrade and rolling back to the previous version if breakage occurs.
+  2026-12-08T03:00  INVALIDATE #3   Generalized into rule #10
+  2026-12-08T03:00  INVALIDATE #8   Generalized into rule #10
+  2026-12-09T09:00  DELETE     #4   Deleted at the user's request: The user's home location/residence information, previously shared with the assistant, is to be forgotten and no longer retained.
 ```
 <!-- output:end -->
 

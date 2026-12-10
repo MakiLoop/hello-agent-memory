@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.stdout.reconfigure(encoding="utf-8")
 
 from memlab import MemorySystem, handoff, llm as llm_mod   # noqa: E402
+from memlab.lang import EN, T                               # noqa: E402
 
 BASE_SYSTEM = "你是一个编程助手，回答简洁。"
 
@@ -47,7 +48,41 @@ EARLIER = [
 ]
 
 
+if EN:
+    BASE_SYSTEM = "You are a coding assistant. Keep your answers short and practical."
+    EARLIER = [
+        ("The cart page of our shop loads a bit slowly. How should I investigate?",
+         "Start from three places. First, record a page load in the browser's Performance panel and look for the longest tasks on the main thread. "
+         "Next, check how long the cart API takes in the Network panel; if the API itself is slow, add logging on the server to find out whether the query or the computation is slow. "
+         "Finally, check whether the first screen renders too many product cards at once; switching to a virtual list that renders only the visible items helps. "
+         "Also check that images are lazy-loaded and properly compressed, since product images are often the largest resources. " * 2),
+        ("Are there ready-made libraries for virtual lists?",
+         "In the React ecosystem, the common ones are react-window and react-virtualized. The former is lighter with a simpler API and suits most lists; "
+         "the latter has more features, supporting tables, grids, and dynamic heights, but it is also larger. If product cards vary in height, use a version that supports dynamic measurement, "
+         "or estimate an average height first and correct it after rendering. When integrating, give the list container a definite height, or the virtual list cannot compute the visible area. " * 2),
+        ("Is the native loading=lazy good enough for lazy-loading images?",
+         "In most cases, yes: modern browsers all support loading=lazy on img, and the browser decides when to load based on the distance to the viewport, with good compatibility and performance. "
+         "When you need finer control, such as starting to load a certain number of pixels early or fading images in once they load, implement it yourself with IntersectionObserver. "
+         "Also remember to give images a width and height or an aspect-ratio, so the page does not jump when they finish loading and hurt the CLS metric. " * 2),
+        ("What's a good approach to form validation on the checkout page?",
+         "I recommend defining validation rules with zod and pairing it with react-hook-form: zod describes each field's type and constraints, such as the phone number format, address length, "
+         "and coupon code rules, while react-hook-form collects input and triggers validation, and the two connect through a resolver. That way the validation rules can share one schema with the backend, "
+         "which reduces mismatches between frontend and backend rules. Show error messages when a field loses focus, and validate everything once more on submit, so users are not interrupted while typing. " * 3),
+        ("Should the order list be paginated?",
+         "With a large number of orders, use pagination or infinite scrolling. Traditional pagination suits admin pages better, since users can jump to a given page and see the total; "
+         "infinite scrolling suits a consumer-facing order list, combined with cursor pagination (using the time and ID of the last order as the cursor), which is more stable than page offsets "
+         "and does not produce duplicates or gaps when new orders are inserted along the way. Either way, the API should support filtering by status and time range, and the list should have a skeleton screen. " * 3),
+        ("How should frontend event tracking be designed properly?",
+         "Start with a tracking dictionary: every event follows a single naming convention (such as page_module_action), with its trigger and attached properties clearly listed. "
+         "Common properties (user ID, session ID, page path, device information) are attached automatically by the tracking SDK, while business properties are passed in by the caller. "
+         "Batch and retry uploads, and send any remaining data with sendBeacon before the page closes. Before launch, check every event and property one by one in the test environment. " * 3),
+    ]
+
+
 def title(s):
+    if EN:
+        print(f"\n{'━' * 4} {s} {'━' * max(4, 64 - len(s))}")
+        return
     print(f"\n{'━' * 4} {s} {'━' * max(4, 60 - len(s) * 2)}")
 
 
@@ -57,6 +92,8 @@ def main():
     client = llm_mod.connect(HERE, "run-sync" if "--sync" in sys.argv else "run")
     args = ap.parse_args()
 
+    if EN:
+        return main_en(client, args)
     sc = json.loads((HERE / "scenario.json").read_text(encoding="utf-8"))
     mem = MemorySystem(client, write_mode="sync" if args.sync else "async")
     uid = sc["user_id"]
@@ -115,6 +152,69 @@ def main():
 
     # ---------------------------------------------- 治理：操作日志
     title("操作日志（可追溯、可回滚）")
+    for r in mem.store.history():
+        print(f"  {r['at']}  {r['op']:<10} #{r['memory_id']:<3} {r['detail']}")
+
+
+def main_en(client, args):
+    sc = json.loads((HERE / "scenario.en.json").read_text(encoding="utf-8"))
+    mem = MemorySystem(client, write_mode="sync" if args.sync else "async")
+    uid = sc["user_id"]
+
+    # ---------------------------------------------- input flow and maintenance flow
+    for s in sc["sessions"]:
+        if s.get("maintain"):
+            title(f"Background maintenance · {s['time']}")
+            mem.maintain(s["time"])
+            continue
+        title(f"Session {s['id']} · {s['time']} · project {s['project']}")
+        for i, text in enumerate(s["turns"], 1):
+            print(f"User: {text}")
+            mem.observe(text, uid, s["project"], s["time"], f"{s['id']}#{i}")
+        mem.end_session(s["time"])
+
+    title("What is in the memory store now")
+    for m in mem.store.all():
+        print(("  " if m.valid else "  ✗ ") + f"#{m.id} [{m.scope}] [{m.kind}] {m.content}"
+              + ("" if m.valid else f"  — {m.invalid_reason}"))
+
+    # ---------------------------------------------- output flow: retrieve and answer
+    results = []
+    for q in sc["questions"]:
+        title(f"Question · {q['time']} · project {q['project']}")
+        print(f"User: {q['text']}")
+        print(f"  (What the book says should happen: {q['expect']})")
+        hits = mem.recall(q["text"], uid, q["project"], q["time"])
+        print(f"  [Answer] {mem.answer(q['text'], hits, q['project'])}")
+        results.append((q, hits))
+
+    # ---------------------------------------------- handoff: three injection positions, with real prefix cache measurements
+    if args.sync:
+        return
+    title("Memory–context handoff: three questions in a row in one session, three injection positions")
+    print("  Reusable prefix: the part of this turn's request that is identical to the start of the previous one; the prefix cache can reuse at most this much (set by the injection position)")
+    print("  Actual hits: cached_tokens returned by the API. Whether the cache hits also depends on the service's caching policy, so it can be below the upper bound")
+    asked = [x for x in results if x[0]["project"] == "shop-web"][:3]
+    snapshot = mem.snapshot(uid, "shop-web", limit=5)
+    earlier = [m for q, a in EARLIER for m in ({"role": "user", "content": q}, {"role": "assistant", "content": a})]
+    for policy, desc in handoff.POLICIES.items():
+        history, rows, prev = list(earlier), [], None
+        for q, hits in asked:
+            req = handoff.build_request(policy, BASE_SYSTEM, history, q["text"], hits, snapshot)
+            reuse, size = handoff.reusable_prefix(prev, req)
+            if client.mode != "回放" and prev:
+                time.sleep(3)                    # give the service a moment to build the previous turn's cache
+            out = client.complete(req)
+            u = out["usage"]
+            rows.append((u.get("prompt_tokens", 0), reuse / size if size else 0, llm_mod.cached_tokens(u)))
+            history += [{"role": "user", "content": q["text"]}, {"role": "assistant", "content": out["message"]["content"]}]
+            prev = req
+        print(f"\n  {policy:<17} {desc}")
+        for i, (p, r, c) in enumerate(rows, 1):
+            print(f"  {'':<17} turn {i}: prompt {p} tokens, reusable prefix about {r:.0%}, actual cache hits {c} ({c / p:.0%})")
+
+    # ---------------------------------------------- governance: the operation log
+    title("Operation log (traceable and reversible)")
     for r in mem.store.history():
         print(f"  {r['at']}  {r['op']:<10} #{r['memory_id']:<3} {r['detail']}")
 

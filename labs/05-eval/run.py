@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.stdout.reconfigure(encoding="utf-8")
 from memlab import MemorySystem, handoff, llm as llm_mod   # noqa: E402
+from memlab.lang import EN, T                               # noqa: E402
 from memlab.text import BM25, estimate_tokens              # noqa: E402
 
 BUDGET = 600          # 全量历史的上下文预算（token），超出时丢掉最早的内容
@@ -41,9 +42,31 @@ JUDGE_PROMPT = """请判断助手的回答是否正确。今天是 {today}，资
 判断标准：核心结论与参考答案一致就算正确，不要求字面相同；回答里多给的背景（以前的情况、发生的时间等）只要不与参考答案矛盾，不扣分；
 参考答案是“不知道”时，助手必须明确表示不知道或没有相关信息才算正确；如果助手把已经过时的信息当成现在的答案，算错误。
 只输出 JSON：{"correct": true 或 false, "reason": "一句话理由"}"""
+BENCH = "minibench.json"
+W_NAME, W_TYPE = 20, 12          # 表格列宽（按显示宽度）
+
+if EN:
+    TYPES = ["Extraction", "Multi-session", "Temporal", "Knowledge update", "Abstention"]
+    METHODS = ["Full history", "Naive RAG", "Memory system", "Memory system · replace"]
+    ANSWER_SYSTEM = ("You are the user's AI assistant, and today is {today}. Answer the user's question from the materials provided: if the materials answer it directly, "
+                     "or the answer can reasonably be inferred from them, give the answer; if the materials really contain no relevant information, answer \"I don't know\" "
+                     "and do not make anything up. Answer in one or two sentences.")
+    JUDGE_PROMPT = """Judge whether the assistant's answer is correct. Today is {today}, and everything in the materials happened before today.
+
+Question: {q}
+Reference answer: {ref}
+Assistant's answer: {ans}
+
+Criteria: the answer is correct if its core conclusion agrees with the reference answer; it need not match word for word. Extra background in the answer (earlier situations, when things happened, and so on) costs nothing as long as it does not contradict the reference answer.
+If the reference answer is "I don't know", the assistant must clearly say that it doesn't know or has no relevant information to be correct. If the assistant gives outdated information as the current answer, it is wrong.
+Output JSON only: {"correct": true or false, "reason": "a one-sentence reason"}"""
+    BENCH = "minibench.en.json"
+    W_NAME, W_TYPE = 26, 18
 
 
 def transcript(bench):
+    if EN:
+        return [f"[{s['time'][:10]}] User: {t['user']}\nAssistant: {t['assistant']}" for s in bench["sessions"] for t in s["turns"]]
     return [f"[{s['time'][:10]}] 用户：{t['user']}\n助手：{t['assistant']}" for s in bench["sessions"] for t in s["turns"]]
 
 
@@ -78,6 +101,8 @@ def build_memlab(bench, client, update="merge", extracted=None):
 
 
 def judge_context(q, ctx):
+    if EN:
+        return judge_context_en(q, ctx)
     if q["type"] == "拒答":
         return (not ctx.strip(), "什么也没注入" if not ctx.strip() else "注入了无关内容，模型可能据此编造答案")
     flat = re.sub(r"\s+", "", ctx)                     # 比对前去掉空白：“AI 教育”和“AI教育”算同一个词
@@ -90,6 +115,19 @@ def judge_context(q, ctx):
     return True, "所需信息都在，且没有过时信息"
 
 
+def judge_context_en(q, ctx):
+    if q["type"] == "Abstention":
+        return (not ctx.strip(), "nothing was injected" if not ctx.strip() else "irrelevant content was injected, which the model may use to make up an answer")
+    flat = re.sub(r"\s+", " ", ctx).lower()            # 英文比对不分大小写，空白统一成一个空格
+    missing = [g for g in q["gold"] if re.sub(r"\s+", " ", g).lower() not in flat]
+    stale = [o for o in q.get("outdated", []) if re.sub(r"\s+", " ", o).lower() in flat]
+    if missing:
+        return False, f"missing: {', '.join(missing)}"
+    if stale:
+        return False, f"includes outdated information: {stale[0]}"
+    return True, "all the needed information is there, with nothing outdated"
+
+
 def pad(s, width):
     w = sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
     return s + " " * max(0, width - w)
@@ -97,9 +135,9 @@ def pad(s, width):
 
 def table(title, score, total, extra=None):
     print(title + "\n")
-    print(pad("", 20) + "".join(pad(t, 12) for t in TYPES) + pad("合计", 8) + (extra[0] if extra else ""))
+    print(pad("", W_NAME) + "".join(pad(t, W_TYPE) for t in TYPES) + pad(T("合计", "Total"), 8) + (extra[0] if extra else ""))
     for m in METHODS:
-        row = pad(m, 20) + "".join(pad(f"{score[m][t]}/{total[t]}", 12) for t in TYPES)
+        row = pad(m, W_NAME) + "".join(pad(f"{score[m][t]}/{total[t]}", W_TYPE) for t in TYPES)
         row += pad(f"{sum(score[m].values())}/{sum(total.values())}", 8) + (extra[1][m] if extra else "")
         print(row)
     print()
@@ -110,11 +148,16 @@ def main():
     ap.add_argument("--detail", action="store_true", help="打印每道题、每种做法的上下文、回答与判分理由")
     client = llm_mod.connect(HERE)
     args = ap.parse_args()
-    bench = json.loads((HERE / "minibench.json").read_text(encoding="utf-8"))
+    bench = json.loads((HERE / BENCH).read_text(encoding="utf-8"))
     chunks = transcript(bench)
-    print(f"评测集：{len(bench['sessions'])} 次会话、{len(chunks)} 轮对话、{len(bench['questions'])} 道题；"
-          f"完整对话约 {estimate_tokens(chr(10).join(chunks))} token，全量历史的预算是 {BUDGET} token")
-    print("正在由模型写入记忆、改写查询、作答和判分……\n")
+    if EN:
+        print(f"Benchmark: {len(bench['sessions'])} sessions, {len(chunks)} turns, {len(bench['questions'])} questions; "
+              f"the full conversation is about {estimate_tokens(chr(10).join(chunks))} tokens, and the full-history budget is {BUDGET} tokens")
+        print("The model is writing memories, rewriting queries, answering, and grading…\n")
+    else:
+        print(f"评测集：{len(bench['sessions'])} 次会话、{len(chunks)} 轮对话、{len(bench['questions'])} 道题；"
+              f"完整对话约 {estimate_tokens(chr(10).join(chunks))} token，全量历史的预算是 {BUDGET} token")
+        print("正在由模型写入记忆、改写查询、作答和判分……\n")
 
     extracted = {}
     mem = build_memlab(bench, client, "merge", extracted)
@@ -127,11 +170,11 @@ def main():
     def contexts(q):
         query = mem.retriever.build_query(q["q"])
         found = {}
-        for name, m in (("记忆系统", mem), ("记忆系统·整条替换", mem_replace)):
+        for name, m in ((METHODS[2], mem), (METHODS[3], mem_replace)):
             hits, _ = m.retriever.retrieve(q["q"], bench["user_id"], None, bench["now"], query=query, touch=False)
             found[name] = handoff.format_block([h.memory for h in hits])
-        return {"全量历史": full_history(chunks),
-                "朴素 RAG": "\n".join(chunks[i] for i, _ in rag.search(f"{query} {q['q']}", k=3)), **found}
+        return {METHODS[0]: full_history(chunks),
+                METHODS[1]: "\n".join(chunks[i] for i, _ in rag.search(f"{query} {q['q']}", k=3)), **found}
     with ThreadPoolExecutor(6) as ex:
         ctxs = list(ex.map(contexts, bench["questions"]))
 
@@ -140,7 +183,7 @@ def main():
         q, ctx = job
         today = bench["now"][:10]
         ans = client.chat([{"role": "system", "content": ANSWER_SYSTEM.replace("{today}", today)},
-                           {"role": "user", "content": f"资料：\n{ctx or '（无）'}\n\n问题：{q['q']}"}])
+                           {"role": "user", "content": T(f"资料：\n{ctx or '（无）'}\n\n问题：{q['q']}", f"Materials:\n{ctx or '(none)'}\n\nQuestion: {q['q']}")}])
         j = client.json([{"role": "user", "content": JUDGE_PROMPT.replace("{today}", today).replace("{q}", q["q"])
                           .replace("{ref}", q["answer"]).replace("{ans}", ans)}])
         return ans, bool(j.get("correct")), j.get("reason", "")
@@ -158,7 +201,7 @@ def main():
     for i, q in enumerate(bench["questions"]):
         total[q["type"]] += 1
         if args.detail:
-            print(f"━━ [{q['type']}] {q['q']}（参考答案：{q['answer']}）")
+            print(T(f"━━ [{q['type']}] {q['q']}（参考答案：{q['answer']}）", f"━━ [{q['type']}] {q['q']} (reference answer: {q['answer']})"))
         for j, m in enumerate(METHODS):
             ctx = ctxs[i][m]
             ans, ok_ans, why_ans = graded[i * len(METHODS) + j]
@@ -167,14 +210,22 @@ def main():
             ans_score[m][q["type"]] += ok_ans
             tokens[m].append(estimate_tokens(ctx) if ctx else 0)
             if args.detail:
-                print(f"  {m}：上下文 {'✓' if ok_ctx else '✗'}（{why_ctx}）  回答 {'✓' if ok_ans else '✗'}：{ans}")
+                print(T(f"  {m}：上下文 {'✓' if ok_ctx else '✗'}（{why_ctx}）  回答 {'✓' if ok_ans else '✗'}：{ans}",
+                        f"  {m}: context {'✓' if ok_ctx else '✗'} ({why_ctx})  answer {'✓' if ok_ans else '✗'}: {ans}"))
                 if not ok_ans:
-                    print(f"      判分理由：{why_ans}")
-                if m != "全量历史":
-                    print("      " + (ctx or "（空）").replace("\n", "\n      "))
+                    print(T(f"      判分理由：{why_ans}", f"      Grading reason: {why_ans}"))
+                if m != METHODS[0]:
+                    print("      " + (ctx or T("（空）", "(empty)")).replace("\n", "\n      "))
         if args.detail:
             print()
 
+    if EN:
+        avg = {m: f"{sum(tokens[m]) / len(tokens[m]):.0f} tokens" for m in METHODS}
+        table("Context sufficiency (questions where all the needed information is in the context and nothing outdated is):", ctx_score, total, ("Avg. context", avg))
+        table("Answer correctness (the model answers with this context and is graded against the reference answer):", ans_score, total)
+        print("This is a small dataset built to show the differences; it does not rank these approaches in real-world use. "
+              "There are countless benchmarks, but testing it yourself comes first.")
+        return
     avg = {m: f"{sum(tokens[m]) / len(tokens[m]):.0f} token" for m in METHODS}
     table("上下文是否到位（答题需要的信息都在、且没有过时信息的题数）：", ctx_score, total, ("平均上下文", avg))
     table("回答是否正确（模型拿着这份上下文作答，由模型对照参考答案判分）：", ans_score, total)

@@ -1,0 +1,84 @@
+{
+  "user_id": "lin",
+  "note": "Developer Lin and a coding assistant over four sessions spanning a little more than a week, with one overnight maintenance run in between, followed by five questions. Only the conversation itself is given; whether and how to remember, and how to answer, are all up to the model.",
+  "sessions": [
+    {
+      "id": "S1",
+      "time": "2026-12-01T10:00",
+      "project": "shop-web",
+      "turns": [
+        "Hi, I'd like to keep working on the shop's frontend today.",
+        "Just so you know: from now on, always write code comments for me in Chinese.",
+        "The project's entry file is src/main.ts.",
+        "For the shop project, remember to install dependencies with pnpm; that's the team rule.",
+        "Yesterday I upgraded lodash to the latest version and the build broke outright; only rolling it back fixed things.",
+        "Oh, and I live in Hangzhou. I have to ship this week, so keep your replies as short as possible."
+      ]
+    },
+    {
+      "id": "S2",
+      "time": "2026-12-03T20:00",
+      "project": "shop-web",
+      "turns": [
+        "Heads-up: last week the shop project switched from pnpm to bun, so use bun to install dependencies from now on.",
+        "Keep writing the comments in Chinese, please.",
+        "When you answer a question, give the conclusion first, then the reasons.",
+        "I upgraded axios today and more than twenty tests failed at once; only rolling it back to the old version fixed it."
+      ]
+    },
+    {
+      "id": "S3",
+      "time": "2026-12-05T14:00",
+      "project": "blog",
+      "turns": [
+        "Switching projects: today I'm working on my blog.",
+        "The blog uses npm; don't switch it to anything else."
+      ]
+    },
+    {
+      "id": "MAINTAIN",
+      "time": "2026-12-08T03:00",
+      "maintain": true
+    },
+    {
+      "id": "S4",
+      "time": "2026-12-09T09:00",
+      "project": "shop-web",
+      "turns": [
+        "I told you before where I live. Please forget that."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "time": "2026-12-09T09:30",
+      "project": "shop-web",
+      "text": "Please install the dependencies for me.",
+      "expect": "finds bun; the pnpm memory has been invalidated and does not appear"
+    },
+    {
+      "time": "2026-12-09T09:35",
+      "project": "shop-web",
+      "text": "I want to upgrade react to 19. What should I watch out for?",
+      "expect": "finds the rule generalized by the maintenance flow, not two scattered experiences"
+    },
+    {
+      "time": "2026-12-09T09:40",
+      "project": "shop-web",
+      "text": "What language should the comments be written in?",
+      "expect": "finds the preference for comments in Chinese"
+    },
+    {
+      "time": "2026-12-09T10:00",
+      "project": "blog",
+      "text": "Which tool does the blog use to install dependencies?",
+      "expect": "finds only the blog's npm; the shop project's bun is not in this scope"
+    },
+    {
+      "time": "2026-12-09T10:05",
+      "project": "shop-web",
+      "text": "Which city do I live in?",
+      "expect": "that memory was deleted at the user's request, so nothing is found and it should honestly say it doesn't know"
+    }
+  ]
+}

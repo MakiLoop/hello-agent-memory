@@ -9,6 +9,8 @@
 """
 from pathlib import Path
 
+from memlab.lang import EN, T
+
 
 class MemoryFull(Exception):
     pass
@@ -32,7 +34,8 @@ class FileMemory:
         size = sum(len(e) for e in entries)
         limit = self.limits[target]
         if size > limit:
-            raise MemoryFull(f"{target} 已满：写入后会达到 {size}/{limit} 字符。请先合并或删除旧条目，再重新写入。")
+            raise MemoryFull(T(f"{target} 已满：写入后会达到 {size}/{limit} 字符。请先合并或删除旧条目，再重新写入。",
+                               f"{target} is full: this write would bring it to {size}/{limit} characters. Merge or delete old entries first, then write again."))
         (self.root / target).write_text("".join(f"- {e}\n" for e in entries), encoding="utf-8")
 
     def usage(self, target):
@@ -47,10 +50,11 @@ class FileMemory:
         try:
             if action == "add":
                 if not content:
-                    return "错误：add 需要提供 content"
+                    return T("错误：add 需要提供 content", "Error: add requires content")
                 es.append(content)
             elif action in ("replace", "remove") and not old_text:
-                return f"错误：{action} 需要提供 old_text，用来找到要{'修改' if action == 'replace' else '删除'}的条目"
+                return T(f"错误：{action} 需要提供 old_text，用来找到要{'修改' if action == 'replace' else '删除'}的条目",
+                         f"Error: {action} requires old_text to find the entry to {'change' if action == 'replace' else 'delete'}")
             elif action == "replace":
                 i = next(i for i, e in enumerate(es) if old_text in e)
                 es[i] = content
@@ -59,12 +63,15 @@ class FileMemory:
                     raise StopIteration
                 es = [e for e in es if old_text not in e]
             else:
-                return f"错误：不支持的操作 {action}"
+                return T(f"错误：不支持的操作 {action}", f"Error: unsupported action {action}")
             self._save(target, es)
         except MemoryFull as e:
-            return f"错误：{e}"
+            return T(f"错误：{e}", f"Error: {e}")
         except StopIteration:
-            return f"错误：{target} 里没有包含“{old_text}”的条目"
+            return T(f"错误：{target} 里没有包含“{old_text}”的条目", f"Error: {target} has no entry containing “{old_text}”")
+        if EN:
+            return f"{ {'add': 'Added', 'replace': 'Changed', 'remove': 'Deleted'}[action] }. {target} usage is now {self.usage(target)}; contents:\n" + \
+                "\n".join(f"- {e}" for e in self.entries(target))
         return f"已{ {'add': '添加', 'replace': '修改', 'remove': '删除'}[action] }。{target} 当前用量 {self.usage(target)}，内容：\n" + \
             "\n".join(f"- {e}" for e in self.entries(target))
 
@@ -72,7 +79,7 @@ class FileMemory:
         """会话开始时放进 system prompt 的快照。"""
         parts = []
         for target in self.limits:
-            body = "\n".join(f"- {e}" for e in self.entries(target)) or "（空）"
+            body = "\n".join(f"- {e}" for e in self.entries(target)) or T("（空）", "(empty)")
             parts.append(f"## {target} [{self.usage(target)}]\n{body}")
         return "\n\n".join(parts)
 
@@ -87,7 +94,7 @@ class IndexedMemory:
     def write_topic(self, name, title, body):
         (self.root / name).write_text(f"# {title}\n\n{body}\n", encoding="utf-8")
         index = self.root / "MEMORY.md"
-        lines = index.read_text(encoding="utf-8").splitlines() if index.exists() else ["# 记忆索引"]
+        lines = index.read_text(encoding="utf-8").splitlines() if index.exists() else [T("# 记忆索引", "# Memory index")]
         lines = [l for l in lines if f"({name})" not in l] + [f"- [{title}]({name})"]
         index.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -97,7 +104,7 @@ class IndexedMemory:
 
     def read(self, name):
         p = self.root / name
-        return p.read_text(encoding="utf-8") if p.exists() and p.suffix == ".md" else f"错误：没有记忆文件 {name}"
+        return p.read_text(encoding="utf-8") if p.exists() and p.suffix == ".md" else T(f"错误：没有记忆文件 {name}", f"Error: no memory file named {name}")
 
     def everything(self):
         return "\n\n".join(p.read_text(encoding="utf-8") for p in sorted(self.root.glob("*.md")))
