@@ -37,6 +37,51 @@ The concepts in agent memory are scattered. Context, RAG, vector databases, the 
 
 <p align="center"><img src="assets/p1-01.jpg" width="620" alt="熟悉又陌生的 Agent Memory"></p>
 
+## Full Table of Contents
+
+<details>
+<summary>Show all chapters</summary>
+
+- **Part I. Cognitive Science and Theoretical Foundations**
+  - **Chapter 1. What Is Agent Memory?**
+    - The origins of agent memory
+    - Concepts related to agent memory
+    - Defining an agent memory system
+  - **Chapter 2. A Cognitive Science Taxonomy of Agent Memory**
+    - The four types of agent memory
+    - How the four types of agent memory relate
+    - How agent memory relates to context
+    - Context engineering and common management techniques
+- **Part II. Engineering Practice and System Design**
+  - **Chapter 3. A General Engineering Architecture for Agent Memory Systems**
+    - How a memory system integrates with an agent
+    - The four core components of a memory system
+  - **Chapter 4. The Three Data Flows of Memory**
+    - Input flow — writing memories
+    - Maintenance flow — managing memories
+    - Output flow — retrieving memories
+  - **Chapter 5. RAG and Agent Memory**
+  - **Chapter 6. Memory–Context Handoff**
+    - Where to inject memory into context
+    - How to inject memory into context
+    - Reverse handoff — from context to memory
+  - **Chapter 7. How Representative Memory Systems Work**
+    - The operating system approach — MemGPT / Letta
+    - The memory middleware approach — Mem0
+    - The knowledge graph approach — Zep (Graphiti)
+    - The file system approach — Claude Code
+    - The file system approach — Hermes Agent
+    - ChatGPT Dreaming
+  - **Chapter 8. How to Evaluate a Memory System**
+  - **Chapter 9. How to Design a Good Memory System**
+    - Do you need a memory system?
+    - Why make the memory system a black box?
+    - Design principles for each component
+
+</details>
+
+<p align="center"><sub>In the online edition, use the sidebar to jump to any chapter. The PDF's table of contents and bookmarks also link to the chapters.</sub></p>
+
 ## Why I wrote this?
 
 I started studying and organizing papers and tools on agent memory because a project required it. As AI continued to advance, I came to appreciate how important memory was. I went back over what I had learned, organized it, and wrote two long articles for the LINUX DO forum. Together they ran to nearly 20,000 Chinese characters. Researching the literature, planning the illustrations and text, and writing the articles took me a full two weeks.
@@ -84,51 +129,6 @@ Using this framework, Part II explains how RAG relates to agent memory and discu
 - 🏗️ **A general framework for analysis.** Use four components and three data flows to see which technologies a memory system uses and why it was designed that way.
 - 🔍 **How the major approaches compare.** Learn how representative systems based on operating systems, memory middleware, knowledge graphs, and file systems make different trade-offs in writing, storing, managing, and retrieving memories.
 - 🛠️ **How to evaluate and design memory systems.** Get to know benchmarks such as LoCoMo, LongMemEval, and MemoryAgentBench, decide when a memory system is needed, and apply design principles component by component.
-
-## Full Table of Contents
-
-<details>
-<summary>Show all chapters</summary>
-
-- **Part I. Cognitive Science and Theoretical Foundations**
-  - **Chapter 1. What Is Agent Memory?**
-    - The origins of agent memory
-    - Concepts related to agent memory
-    - Defining an agent memory system
-  - **Chapter 2. A Cognitive Science Taxonomy of Agent Memory**
-    - The four types of agent memory
-    - How the four types of agent memory relate
-    - How agent memory relates to context
-    - Context engineering and common management techniques
-- **Part II. Engineering Practice and System Design**
-  - **Chapter 3. A General Engineering Architecture for Agent Memory Systems**
-    - How a memory system integrates with an agent
-    - The four core components of a memory system
-  - **Chapter 4. The Three Data Flows of Memory**
-    - Input flow — writing memories
-    - Maintenance flow — managing memories
-    - Output flow — retrieving memories
-  - **Chapter 5. RAG and Agent Memory**
-  - **Chapter 6. Memory–Context Handoff**
-    - Where to inject memory into context
-    - How to inject memory into context
-    - Reverse handoff — from context to memory
-  - **Chapter 7. How Representative Memory Systems Work**
-    - The operating system approach — MemGPT / Letta
-    - The memory middleware approach — Mem0
-    - The knowledge graph approach — Zep (Graphiti)
-    - The file system approach — Claude Code
-    - The file system approach — Hermes Agent
-    - ChatGPT Dreaming
-  - **Chapter 8. How to Evaluate a Memory System**
-  - **Chapter 9. How to Design a Good Memory System**
-    - Do you need a memory system?
-    - Why make the memory system a black box?
-    - Design principles for each component
-
-</details>
-
-<p align="center"><sub>In the online edition, use the sidebar to jump to any chapter. The PDF's table of contents and bookmarks also link to the chapters.</sub></p>
 
 ## Hands-on Labs and Study Guides
 
