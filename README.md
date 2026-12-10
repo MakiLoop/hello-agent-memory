@@ -39,7 +39,7 @@ LangChain 创始人兼 CEO Harrison Chase 在一次[播客访谈](https://www.ma
 
 <p align="center"><img src="docs/images/toc.png" width="720" alt="完整章节目录"></p>
 
-<p align="center"><sub>在线阅读时可以从侧边栏跳转到任意章节；PDF 的目录和书签同样可以点击跳转。文字版目录在<a href="#文字版目录">后文</a>。</sub></p>
+<p align="center"><sub>在线阅读时可以从侧边栏跳转到任意章节；PDF 的目录和书签同样可以点击跳转。后文的<a href="#快速跳转">快速跳转</a>可以直接打开对应章节。</sub></p>
 
 ## Why I wrote this？
 
@@ -101,46 +101,52 @@ Agent Memory 的思想有两条源头。一条来自认知心理学：Generative
 
 [学习资料](guide/)供读书时查阅和读完后回顾：[六个记忆系统速查](guide/systems.md)、[我的 Agent 需要什么样的记忆](guide/choosing.md)、[术语表](guide/glossary.md)和[延伸阅读路线](guide/reading-path.md)。
 
-## 文字版目录
+## 快速跳转
+
+<p align="center">
+  <a href="pdf/AI如何拥有记忆.pdf"><img src="docs/images/cover.png" width="300" alt="在线预览 PDF"></a>
+  <br>
+  <a href="pdf/AI如何拥有记忆.pdf"><b>📄 在线预览 PDF</b></a>
+</p>
 
 <details>
-<summary>展开全部章节</summary>
+<summary>展开全部章节，点击章节名直接打开在线阅读</summary>
 
-- **上篇　认知科学与理论基础**
-  - **第一章　什么是 Agent Memory？**
-    - （一）Agent Memory 的思想起源
-    - （二）与 Agent Memory 相关的概念
-    - （三）Agent Memory 系统的定义
-  - **第二章　认知科学路线的 Agent 记忆分类体系**
-    - （一）Agent 四类记忆
-    - （二）Agent 四类记忆的关系
-    - （三）Agent 记忆与上下文的关系
-    - （四）上下文工程与典型管理技术
-- **下篇　工程实践与系统设计**
-  - **第三章　工程实践路线的 Agent Memory 系统通用架构**
-    - （一）记忆系统如何接入 Agent
-    - （二）记忆系统的四个核心组件
-  - **第四章　记忆的三条数据流**
-    - （一）输入流——写入记忆
-    - （二）维护流——记忆管理
-    - （三）输出流——找回记忆
-  - **第五章　RAG 与 Agent Memory**
-  - **第六章　记忆与上下文的交接**
-    - （一）记忆注入上下文的位置
-    - （二）记忆注入上下文的方式
-    - （三）反向交接：上下文——>记忆
-  - **第七章　典型记忆系统的实现逻辑**
-    - （一）操作系统派 —— MemGPT / Letta
-    - （二）记忆中间件派——Mem0
-    - （三）知识图谱派——Zep (Graphiti)
-    - （四）文件系统派——Claude Code
-    - （五）文件系统派——Hermes Agent
-    - （六）ChatGPT Dreaming
-  - **第八章　如何评价一个记忆系统**
-  - **第九章　如何设计一个好的记忆系统**
-    - （一）必要性：真的需要一个记忆系统吗
-    - （二）将记忆系统做成黑盒的原因
-    - （三）记忆系统各功能组件的设计原则
+- **[上篇　认知科学与理论基础](https://makiloop.github.io/hello-agent-memory/part1/)**
+  - **[第一章　什么是 Agent Memory？](https://makiloop.github.io/hello-agent-memory/part1/c1)**
+    - [（一）Agent Memory 的思想起源](https://makiloop.github.io/hello-agent-memory/part1/c1#p1-c1-s1)
+    - [（二）与 Agent Memory 相关的概念](https://makiloop.github.io/hello-agent-memory/part1/c1#p1-c1-s2)
+    - [（三）Agent Memory 系统的定义](https://makiloop.github.io/hello-agent-memory/part1/c1#p1-c1-s3)
+  - **[第二章　认知科学路线的 Agent 记忆分类体系](https://makiloop.github.io/hello-agent-memory/part1/c2)**
+    - [（一）Agent 四类记忆](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s1)
+    - [（二）Agent 四类记忆的关系](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s2)
+    - [（三）Agent 记忆与上下文的关系](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s3)
+    - [（四）上下文工程与典型管理技术](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s4)
+- **[下篇　工程实践与系统设计](https://makiloop.github.io/hello-agent-memory/part2/)**
+  - **[第三章　工程实践路线的 Agent Memory 系统通用架构](https://makiloop.github.io/hello-agent-memory/part2/c3)**
+    - [（一）记忆系统如何接入 Agent](https://makiloop.github.io/hello-agent-memory/part2/c3#p2-c1-s1)
+    - [（二）记忆系统的四个核心组件](https://makiloop.github.io/hello-agent-memory/part2/c3#p2-c1-s2)
+  - **[第四章　记忆的三条数据流](https://makiloop.github.io/hello-agent-memory/part2/c4)**
+    - [（一）输入流——写入记忆](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s1)
+    - [（二）维护流——记忆管理](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s2)
+    - [（三）输出流——找回记忆](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s3)
+  - **[第五章　RAG 与 Agent Memory](https://makiloop.github.io/hello-agent-memory/part2/c5)**
+  - **[第六章　记忆与上下文的交接](https://makiloop.github.io/hello-agent-memory/part2/c6)**
+    - [（一）记忆注入上下文的位置](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s1)
+    - [（二）记忆注入上下文的方式](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s2)
+    - [（三）反向交接：上下文——>记忆](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s3)
+  - **[第七章　典型记忆系统的实现逻辑](https://makiloop.github.io/hello-agent-memory/part2/c7)**
+    - [（一）操作系统派 —— MemGPT / Letta](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s1)
+    - [（二）记忆中间件派——Mem0](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s2)
+    - [（三）知识图谱派——Zep (Graphiti)](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s3)
+    - [（四）文件系统派——Claude Code](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s4)
+    - [（五）文件系统派——Hermes Agent](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s5)
+    - [（六）ChatGPT Dreaming](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s6)
+  - **[第八章　如何评价一个记忆系统](https://makiloop.github.io/hello-agent-memory/part2/c8)**
+  - **[第九章　如何设计一个好的记忆系统](https://makiloop.github.io/hello-agent-memory/part2/c9)**
+    - [（一）必要性：真的需要一个记忆系统吗](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s1)
+    - [（二）将记忆系统做成黑盒的原因](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s2)
+    - [（三）记忆系统各功能组件的设计原则](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s3)
 
 </details>
 
