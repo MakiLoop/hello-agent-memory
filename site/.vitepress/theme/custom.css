@@ -60,3 +60,35 @@ html:not(.dark) .vp-doc img, html:not(.dark) .VPHero .image-src { mix-blend-mode
 .vp-doc :is(h1, h2, h3, h4, h5, h6) {
   scroll-margin-top: 110px;
 }
+
+/* 侧栏：电脑上悬停在章名上时展开小节（逻辑见 theme/index.ts 的 setupSidebarHover）。
+   高度由脚本从 0 过渡到实际高度，小节逐条从上方滑入淡入；收回时高度收起、小节一起淡出。 */
+@media (hover: hover) and (pointer: fine) {
+  .VPSidebar .VPSidebarItem.level-1.collapsed.hover-open > .items {
+    display: block;
+    overflow: hidden;
+    transition: height 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .VPSidebar .VPSidebarItem.level-1.collapsed.hover-open > .items > .VPSidebarItem {
+    animation: sb-sub-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms + 30ms);
+  }
+  .VPSidebar .VPSidebarItem.level-1.collapsed.hover-closing > .items > .VPSidebarItem {
+    animation: sb-sub-out 0.18s ease both;
+  }
+  .VPSidebar .VPSidebarItem.level-1.collapsed.hover-open:not(.hover-closing) > .item .caret-icon {
+    transform: rotate(90deg);
+  }
+}
+@keyframes sb-sub-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sb-sub-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .VPSidebar .VPSidebarItem.level-1.collapsed.hover-open > .items { transition: none; }
+  .VPSidebar .VPSidebarItem.level-1.collapsed.hover-open > .items > .VPSidebarItem { animation: none; }
+}

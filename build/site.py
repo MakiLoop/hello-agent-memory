@@ -166,7 +166,11 @@ def main():
             head = f"# {(ch['label'] + '　') if ch['label'] else ''}{ch['title']} {{#{ch['id']}}}"
             fm = f"---\ntitle: {(ch['label'] + ' ') if ch['label'] else ''}{ch['title']}\n---\n\n"
             (d / f"{ch['slug']}.md").write_text(fm + head + "\n\n" + links("\n".join(body)).strip() + "\n", encoding="utf-8")
-            items.append({"text": f"{(ch['label'] + ' ') if ch['label'] else ''}{ch['title']}", "link": f"/{part['dir']}/{ch['slug']}"})
+            entry = {"text": f"{(ch['label'] + ' ') if ch['label'] else ''}{ch['title']}", "link": f"/{part['dir']}/{ch['slug']}"}
+            secs = [m for m in (re.match(r"^## (.+?) \{#([\w-]+)\}$", ln) for ln in ch["lines"]) if m]
+            if secs:   # 小节默认收起；电脑上鼠标停在章名上时展开（见 site/.vitepress/theme/index.ts）
+                entry.update(collapsed=True, items=[{"text": m.group(1), "link": f"/{part['dir']}/{ch['slug']}#{m.group(2)}"} for m in secs])
+            items.append(entry)
         sidebar.append({"text": f"{part['label']}　{part['title']}", "link": f"/{part['dir']}/", "collapsed": False, "items": items})
     sidebar.append({"text": "参考资料与延伸阅读", "link": "/references"})
     sidebar += extras()
