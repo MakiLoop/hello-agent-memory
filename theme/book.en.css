@@ -1,0 +1,39 @@
+/* 英文版附加样式：排英文版时接在 book.css 后面（build.py --lang en），中文版不加载。
+   拉丁字母改用 Noto Sans / Noto Serif：同名字体按 unicode-range 覆盖拉丁字符，书里偶尔出现的中文仍用思源字体。
+   其余只调和英文排版有关的细节：字距、缩进、断词、目录与题注的宽度。 */
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSans-Regular.ttf"); font-weight: 400; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSans-Medium.ttf"); font-weight: 500; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSans-SemiBold.ttf"); font-weight: 600; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSans-Bold.ttf"); font-weight: 700 900; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSans-Italic-Regular.ttf"); font-weight: 400 600; font-style: italic; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Sans"; src: url("../build/fonts/NotoSans-Italic-Bold.ttf"); font-weight: 700 900; font-style: italic; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Serif"; src: url("../build/fonts/NotoSerif-SemiBold.ttf"); font-weight: 500 600; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Serif"; src: url("../build/fonts/NotoSerif-Bold.ttf"); font-weight: 700 800; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+@font-face { font-family: "Book Serif"; src: url("../build/fonts/NotoSerif-Black.ttf"); font-weight: 900; unicode-range: U+0000-024F, U+02B0-02FF, U+1E00-1EFF, U+2000-206F, U+2070-20CF, U+2100-21FF, U+2212, U+FB00-FB06; }
+
+html { line-height: 1.64; }
+p, li { hyphens: auto; }
+h2, h3, h4, figcaption, .toc a, .po-title, td, th { hyphens: manual; }
+
+/* 封面与附属页：中文的宽字距换成适合拉丁字母的字距 */
+@page back { @top-left { content: "How Does AI Remember?"; } }
+.cover .edition { text-transform: uppercase; letter-spacing: .24em; }
+.cover h1 { font-size: 38pt; line-height: 1.12; letter-spacing: 0; }
+.cover .subtitle { font-size: 15pt; line-height: 1.45; }
+.cover .author { letter-spacing: .04em; }
+.front-title, .back-title { letter-spacing: .01em; }
+.colophon dl { grid-template-columns: 17mm 1fr; }
+.preface p { text-indent: 1.5em; line-height: 1.75; }
+
+/* 目录：章号只写数字，节号写成 1.1、1.1.1，缩进跟着收窄 */
+.toc .lv1 .num { min-width: 7mm; }
+.toc .lv2 { padding-left: 7mm; }
+.toc .lv3 { padding-left: 16mm; }
+.toc .lv-part .lab { letter-spacing: .04em; }
+
+.part-opener h1 .po-label { letter-spacing: .2em; text-transform: uppercase; }
+h2.chapter .ch-num { letter-spacing: .16em; text-transform: uppercase; }
+h3.section .sec-num { margin-right: .1em; }
+.answer .answer-title { letter-spacing: .03em; }
+.labbox .labbox-tag { letter-spacing: .06em; }
+.about dl { grid-template-columns: 30mm 1fr; }

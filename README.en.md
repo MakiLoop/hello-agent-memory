@@ -2,21 +2,21 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/header-dark.png">
-    <img src="docs/images/header-light.png" width="100%" alt="AI 如何拥有记忆？——Agent Memory：从认知原理到系统设计">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/header-dark.png">
+    <img src="docs/images/en/header-light.png" width="100%" alt="How Does AI Remember? Agent Memory: From Cognitive Principles to System Design">
   </picture>
 </p>
 
-*How Does AI Remember?* (《AI 如何拥有记忆？》), subtitled *Agent Memory: From Cognitive Principles to System Design*, is a Chinese-language guide to agent memory. It starts with how cognitive science classifies memory and clarifies how memory relates to context, RAG, and other concepts. It then introduces a general engineering framework and uses it to examine representative memory systems. The book closes with how to evaluate and design a memory system.
+*How Does AI Remember?* (《AI 如何拥有记忆？》), subtitled *Agent Memory: From Cognitive Principles to System Design*, is a guide to agent memory. It starts with how cognitive science classifies memory and clarifies how memory relates to context, RAG, and other concepts. It then introduces a general engineering framework and uses it to examine representative memory systems. The book closes with how to evaluate and design a memory system.
 
 Whether you build agent applications, study long-term memory, or want to understand how AI can “remember” you, you can start here.
 
 ---
 
 <p align="center">
-  📖 <a href="https://makiloop.github.io/hello-agent-memory/"><b>Read online</b></a>
+  📖 <a href="https://makiloop.github.io/hello-agent-memory/en/"><b>Read online</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  📄 <a href="pdf/AI如何拥有记忆.pdf"><b>Preview the PDF</b></a>
+  📄 <a href="pdf/How-Does-AI-Remember.pdf"><b>Preview the PDF</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   📥 <a href="https://github.com/MakiLoop/hello-agent-memory/releases/latest"><b>Download the PDF</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -25,7 +25,7 @@ Whether you build agent applications, study long-term memory, or want to underst
   💬 <a href="https://github.com/MakiLoop/hello-agent-memory/issues"><b>Questions and errata</b></a>
 </p>
 
-<p align="center"><sub>The book is written in Chinese; this page introduces it in English.</sub></p>
+<p align="center"><sub>The book was first written in Chinese. The Chinese edition is available <a href="https://makiloop.github.io/hello-agent-memory/">online</a> and as a <a href="pdf/AI如何拥有记忆.pdf">PDF</a>.</sub></p>
 
 ## Why Agent Memory?
 
@@ -35,58 +35,13 @@ Harrison Chase, founder and CEO of LangChain, said in a [podcast interview](http
 
 The concepts in agent memory are scattered. Context, RAG, vector databases, the four types of memory, Mem0, and knowledge graphs come up often, but their relationships rarely get explained clearly. This book follows a common thread through these concepts, methods, and technologies to bring them into one framework.
 
-<p align="center"><img src="assets/p1-01.jpg" width="620" alt="熟悉又陌生的 Agent Memory"></p>
+<p align="center"><img src="assets/en/p1-01.jpg" width="620" alt="Agent memory: familiar yet strange"></p>
 
 ## Full Table of Contents
 
-<p align="center">
-  <a href="pdf/AI如何拥有记忆.pdf"><img src="docs/images/cover.png" width="300" alt="Preview the PDF"></a>
-  <br>
-  <a href="pdf/AI如何拥有记忆.pdf"><b>📄 Preview the PDF (in Chinese)</b></a>
-</p>
+<p align="center"><img src="docs/images/en/toc.png" width="720" alt="Full table of contents"></p>
 
-<details>
-<summary>Show all chapters (links open the Chinese online edition)</summary>
-
-- **[Part I. Cognitive Science and Theoretical Foundations](https://makiloop.github.io/hello-agent-memory/part1/)**
-  - **[Chapter 1. What Is Agent Memory?](https://makiloop.github.io/hello-agent-memory/part1/c1)**
-    - [The origins of agent memory](https://makiloop.github.io/hello-agent-memory/part1/c1#p1-c1-s1)
-    - [Concepts related to agent memory](https://makiloop.github.io/hello-agent-memory/part1/c1#p1-c1-s2)
-    - [Defining an agent memory system](https://makiloop.github.io/hello-agent-memory/part1/c1#p1-c1-s3)
-  - **[Chapter 2. A Cognitive Science Taxonomy of Agent Memory](https://makiloop.github.io/hello-agent-memory/part1/c2)**
-    - [The four types of agent memory](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s1)
-    - [How the four types of agent memory relate](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s2)
-    - [How agent memory relates to context](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s3)
-    - [Context engineering and common management techniques](https://makiloop.github.io/hello-agent-memory/part1/c2#p1-c2-s4)
-- **[Part II. Engineering Practice and System Design](https://makiloop.github.io/hello-agent-memory/part2/)**
-  - **[Chapter 3. A General Engineering Architecture for Agent Memory Systems](https://makiloop.github.io/hello-agent-memory/part2/c3)**
-    - [How a memory system integrates with an agent](https://makiloop.github.io/hello-agent-memory/part2/c3#p2-c1-s1)
-    - [The four core components of a memory system](https://makiloop.github.io/hello-agent-memory/part2/c3#p2-c1-s2)
-  - **[Chapter 4. The Three Data Flows of Memory](https://makiloop.github.io/hello-agent-memory/part2/c4)**
-    - [Input flow — writing memories](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s1)
-    - [Maintenance flow — managing memories](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s2)
-    - [Output flow — retrieving memories](https://makiloop.github.io/hello-agent-memory/part2/c4#p2-c2-s3)
-  - **[Chapter 5. RAG and Agent Memory](https://makiloop.github.io/hello-agent-memory/part2/c5)**
-  - **[Chapter 6. Memory–Context Handoff](https://makiloop.github.io/hello-agent-memory/part2/c6)**
-    - [Where to inject memory into context](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s1)
-    - [How to inject memory into context](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s2)
-    - [Reverse handoff — from context to memory](https://makiloop.github.io/hello-agent-memory/part2/c6#p2-c4-s3)
-  - **[Chapter 7. How Representative Memory Systems Work](https://makiloop.github.io/hello-agent-memory/part2/c7)**
-    - [The operating system approach — MemGPT / Letta](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s1)
-    - [The memory middleware approach — Mem0](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s2)
-    - [The knowledge graph approach — Zep (Graphiti)](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s3)
-    - [The file system approach — Claude Code](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s4)
-    - [The file system approach — Hermes Agent](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s5)
-    - [ChatGPT Dreaming](https://makiloop.github.io/hello-agent-memory/part2/c7#p2-c5-s6)
-  - **[Chapter 8. How to Evaluate a Memory System](https://makiloop.github.io/hello-agent-memory/part2/c8)**
-  - **[Chapter 9. How to Design a Good Memory System](https://makiloop.github.io/hello-agent-memory/part2/c9)**
-    - [Do you need a memory system?](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s1)
-    - [Why make the memory system a black box?](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s2)
-    - [Design principles for each component](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s3)
-
-</details>
-
-<p align="center"><sub>In the online edition, use the sidebar to jump to any chapter. The PDF's table of contents and bookmarks also link to the chapters.</sub></p>
+<p align="center"><sub>In the online edition, use the sidebar to jump to any chapter. The PDF's table of contents and bookmarks also link to the chapters. <a href="#quick-links">Quick Links</a> below opens any chapter directly.</sub></p>
 
 ## Why I wrote this?
 
@@ -108,8 +63,8 @@ Part I follows the cognitive science thread. It explains the role of each type o
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="assets/p1-06.jpg" alt="Agent Memory 的双源起点"><br><sub>The two origins of agent memory</sub></td>
-    <td width="50%" align="center"><img src="assets/p1-11.jpg" alt="长期记忆、工作记忆与上下文"><br><sub>Long-term memory, working memory, and context</sub></td>
+    <td width="50%" align="center"><img src="assets/en/p1-06.jpg" alt="The two origins of agent memory"><br><sub>The two origins of agent memory</sub></td>
+    <td width="50%" align="center"><img src="assets/en/p1-11.jpg" alt="Long-term memory, working memory, and context"><br><sub>Long-term memory, working memory, and context</sub></td>
   </tr>
 </table>
 
@@ -117,15 +72,15 @@ Part I follows the cognitive science thread. It explains the role of each type o
 
 Part II centers on a general framework that breaks any memory system into four components. The **Memory Writer** decides what to remember. **Storage & Index** determines how to store it. The **Memory Manager** handles updates and forgetting. The **Memory Retriever** retrieves memories when needed.
 
-<p align="center"><img src="assets/p2-08.jpg" width="680" alt="记忆系统的四个核心组件"></p>
+<p align="center"><img src="assets/en/p2-08.jpg" width="680" alt="The four core components of a memory system"></p>
 
 Memory moves between these components along three data flows. The **input flow** writes new interactions to memory, the **maintenance flow** continually organizes memories in the background, and the **output flow** returns relevant memories to context.
 
-<p align="center"><img src="assets/p2-09.jpg" width="680" alt="记忆的三条数据流"></p>
+<p align="center"><img src="assets/en/p2-09.jpg" width="680" alt="The three data flows of memory"></p>
 
 Using this framework, Part II explains how RAG relates to agent memory and discusses how and where to inject memories into context. It then examines the memory designs and trade-offs of MemGPT / Letta, Mem0, Zep, Claude Code, Hermes Agent, and ChatGPT. It concludes by introducing widely used evaluation benchmarks and summarizing principles for designing a memory system.
 
-<p align="center"><img src="assets/p2-16.jpg" width="620" alt="Agent 记忆系统的几大流派"></p>
+<p align="center"><img src="assets/en/p2-16.jpg" width="620" alt="The main approaches to agent memory systems"></p>
 
 ## What You'll Learn
 
@@ -150,6 +105,55 @@ The book has five [companion labs](labs/README.en.md), each tied to chapters in 
 
 Use the [study guides](guide/README.en.md) as a reference while reading or to review afterward. They include a [quick reference for six memory systems](guide/systems.en.md), [what kind of memory your agent needs](guide/choosing.en.md), a [glossary](guide/glossary.en.md), and a [path for further reading](guide/reading-path.en.md).
 
+## Quick Links
+
+<p align="center">
+  <a href="pdf/How-Does-AI-Remember.pdf"><img src="docs/images/en/cover.png" width="300" alt="Preview the PDF"></a>
+  <br>
+  <a href="pdf/How-Does-AI-Remember.pdf"><b>📄 Preview the PDF</b></a>
+</p>
+
+<details>
+<summary>Show all chapters (click a title to open it in the online edition)</summary>
+
+- **[Part I: Cognitive Science and Theoretical Foundations](https://makiloop.github.io/hello-agent-memory/en/part1/)**
+  - **[Chapter 1: What Is Agent Memory?](https://makiloop.github.io/hello-agent-memory/en/part1/c1)**
+    - [1.1 The origins of agent memory](https://makiloop.github.io/hello-agent-memory/en/part1/c1#p1-c1-s1)
+    - [1.2 Concepts related to agent memory](https://makiloop.github.io/hello-agent-memory/en/part1/c1#p1-c1-s2)
+    - [1.3 Defining an agent memory system](https://makiloop.github.io/hello-agent-memory/en/part1/c1#p1-c1-s3)
+  - **[Chapter 2: A Cognitive Science Taxonomy of Agent Memory](https://makiloop.github.io/hello-agent-memory/en/part1/c2)**
+    - [2.1 The four types of agent memory](https://makiloop.github.io/hello-agent-memory/en/part1/c2#p1-c2-s1)
+    - [2.2 How the four types of agent memory relate](https://makiloop.github.io/hello-agent-memory/en/part1/c2#p1-c2-s2)
+    - [2.3 How agent memory relates to context](https://makiloop.github.io/hello-agent-memory/en/part1/c2#p1-c2-s3)
+    - [2.4 Context engineering and common management techniques](https://makiloop.github.io/hello-agent-memory/en/part1/c2#p1-c2-s4)
+- **[Part II: Engineering Practice and System Design](https://makiloop.github.io/hello-agent-memory/en/part2/)**
+  - **[Chapter 3: A General Engineering Architecture for Agent Memory Systems](https://makiloop.github.io/hello-agent-memory/en/part2/c3)**
+    - [3.1 How a memory system integrates with an agent](https://makiloop.github.io/hello-agent-memory/en/part2/c3#p2-c1-s1)
+    - [3.2 The four core components of a memory system](https://makiloop.github.io/hello-agent-memory/en/part2/c3#p2-c1-s2)
+  - **[Chapter 4: The Three Data Flows of Memory](https://makiloop.github.io/hello-agent-memory/en/part2/c4)**
+    - [4.1 Input flow — writing memories](https://makiloop.github.io/hello-agent-memory/en/part2/c4#p2-c2-s1)
+    - [4.2 Maintenance flow — managing memories](https://makiloop.github.io/hello-agent-memory/en/part2/c4#p2-c2-s2)
+    - [4.3 Output flow — retrieving memories](https://makiloop.github.io/hello-agent-memory/en/part2/c4#p2-c2-s3)
+  - **[Chapter 5: RAG and Agent Memory](https://makiloop.github.io/hello-agent-memory/en/part2/c5)**
+  - **[Chapter 6: Memory–Context Handoff](https://makiloop.github.io/hello-agent-memory/en/part2/c6)**
+    - [6.1 Where to inject memory into context](https://makiloop.github.io/hello-agent-memory/en/part2/c6#p2-c4-s1)
+    - [6.2 How to inject memory into context](https://makiloop.github.io/hello-agent-memory/en/part2/c6#p2-c4-s2)
+    - [6.3 Reverse handoff — from context to memory](https://makiloop.github.io/hello-agent-memory/en/part2/c6#p2-c4-s3)
+  - **[Chapter 7: How Representative Memory Systems Work](https://makiloop.github.io/hello-agent-memory/en/part2/c7)**
+    - [7.1 The operating system approach — MemGPT / Letta](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s1)
+    - [7.2 The memory middleware approach — Mem0](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s2)
+    - [7.3 The knowledge graph approach — Zep (Graphiti)](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s3)
+    - [7.4 The file system approach — Claude Code](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s4)
+    - [7.5 The file system approach — Hermes Agent](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s5)
+    - [7.6 ChatGPT Dreaming](https://makiloop.github.io/hello-agent-memory/en/part2/c7#p2-c5-s6)
+  - **[Chapter 8: How to Evaluate a Memory System](https://makiloop.github.io/hello-agent-memory/en/part2/c8)**
+  - **[Chapter 9: How to Design a Good Memory System](https://makiloop.github.io/hello-agent-memory/en/part2/c9)**
+    - [9.1 Do you need a memory system?](https://makiloop.github.io/hello-agent-memory/en/part2/c9#p2-c7-s1)
+    - [9.2 Why make the memory system a black box?](https://makiloop.github.io/hello-agent-memory/en/part2/c9#p2-c7-s2)
+    - [9.3 Design principles for each component](https://makiloop.github.io/hello-agent-memory/en/part2/c9#p2-c7-s3)
+
+</details>
+
 ## How to Read the Book
 
 The two parts are relatively independent. You can read them in order or start with Part II. Part I focuses on concepts and theory and requires almost no programming background. Part II focuses on implementation and system design and is better suited to readers already building agents.
@@ -158,7 +162,7 @@ The book's cross-references are clickable in the downloaded PDF and the online e
 
 ## Origins and Acknowledgments
 
-I put this book together from two articles I published on LINUX DO ([Part I](https://linux.do/t/topic/3236449), [Part II](https://linux.do/t/topic/3312539)). The discussions in the original threads gave me ideas for much of the book. Bojie Li's open-source textbook [*Deep Dive into AI Agents: Design Principles and Engineering Practice*](https://github.com/bojieli/ai-agent-book) (《深入理解 AI Agent：设计原理与工程实践》) inspired me to turn the articles into an open-source technical book and informed how I designed and organized the companion labs.
+I put this book together from two articles I published on LINUX DO ([Part I](https://linux.do/t/topic/3236449), [Part II](https://linux.do/t/topic/3312539)). The discussions in the original threads gave me ideas for much of the book. Bojie Li's open-source textbook [*AI Agents in Depth*](https://github.com/bojieli/ai-agent-book) (《深入理解 AI Agent：设计原理与工程实践》) inspired me to turn the articles into an open-source technical book and informed how I designed and organized the companion labs.
 
 I thank the LINUX DO community and everyone who joined the discussions, as well as Bojie Li and the authors of CoALA, Generative Agents, MemGPT, Mem0, Zep, and related work. I'm also grateful to Letta, LangChain, Anthropic, and OpenAI for sharing their documentation and engineering practices.
 

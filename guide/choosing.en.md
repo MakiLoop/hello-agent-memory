@@ -2,7 +2,7 @@
 
 # What Kind of Memory Does My Agent Need?
 
-This guide turns the design advice from [Chapter 9](https://makiloop.github.io/hello-agent-memory/part2/c9) into a decision flowchart and a checklist you can go through before designing a system.
+This guide turns the design advice from [Chapter 9](https://makiloop.github.io/hello-agent-memory/en/part2/c9) into a decision flowchart and a checklist you can go through before designing a system.
 
 ## Do You Need a Memory System?
 
@@ -24,7 +24,7 @@ A simple file-based system can perform well, as the Letta experiment cited in th
 
 ## Design Checklist
 
-**General principle.** Keep the memory system's external interface narrow and stable. Expose a small set of simple operations to the model. ([Chapter 9, Section 2](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s2))
+**General principle.** Keep the memory system's external interface narrow and stable. Expose a small set of simple operations to the model. ([Chapter 9, Section 2](https://makiloop.github.io/hello-agent-memory/en/part2/c9#p2-c7-s2))
 
 **Memory Writer — be selective and use trusted sources**
 - [ ] Keep only what the agent cannot look up in its environment: user preferences, user corrections, and problems it has run into
@@ -49,4 +49,4 @@ A simple file-based system can perform well, as the Letta experiment cited in th
 - [ ] Put content that stays fixed through a session up front and content that changes each turn later to preserve the prefix cache
 - [ ] Put memories containing external content in ordinary messages as reference data and keep them out of the system prompt
 
-See [Chapter 9, Section 3](https://makiloop.github.io/hello-agent-memory/part2/c9#p2-c7-s3) for the reasoning behind each item. You can try most of these practices in the [companion labs](../labs/README.en.md).
+See [Chapter 9, Section 3](https://makiloop.github.io/hello-agent-memory/en/part2/c9#p2-c7-s3) for the reasoning behind each item. You can try most of these practices in the [companion labs](../labs/README.en.md).

@@ -105,6 +105,219 @@ def extras():
     return groups
 
 
+# ---------------- 英文版（站点 /en/ 下，结构与中文版一一对应） ----------------
+# 中文版的页面、侧栏、图片一个都不碰；英文版只写 site/en/、site/public/figures/en/ 和 sidebar.en.json。
+SRC_EN = SRC / "en"
+TAGLINE_EN = "A systematic guide to agent memory: from cognitive principles to an engineering framework, from dissecting real systems to evaluation and design"
+PARTS_EN = [
+    dict(key="p1", dir="part1", file="part1.md", label="Part I", title="Cognitive Science and Theoretical Foundations",
+         desc="The origins of agent memory, the four types of memory, memory and context, and context engineering",
+         orig="科普向｜AI 如何拥有记忆？——一文了解 Agent Memory 的体系与原理（上）", url="https://linux.do/t/topic/3236449", date="November 24, 2026"),
+    dict(key="p2", dir="part2", file="part2.md", label="Part II", title="Engineering Practice and System Design",
+         desc="The general architecture of memory systems, the three data flows, the memory–context handoff, representative systems, and design principles",
+         orig="【完结篇】科普向｜AI 如何拥有记忆？——一文了解 Agent Memory 的体系与原理（下）", url="https://linux.do/t/topic/3312539", date="December 6, 2026"),
+]
+
+
+def split_part_en(part):
+    """英文版按一级标题切章：# 1. Title / # Introduction / # Afterword"""
+    lines = (SRC_EN / part["file"]).read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+    intro, chaps, cur, c = [], [], None, 0
+    for ln in lines:
+        m = re.match(r"^# (.+)$", ln)
+        if m:
+            t = m.group(1).strip()
+            mm = re.match(r"^(\d+)\.\s+(.*)$", t)
+            if mm: c += 1; n = mm.group(1); cur = dict(id=f"{part['key']}-c{c}", slug=f"c{n}", label=f"{n}.", title=mm.group(2), h1=f"Chapter {n}: {mm.group(2)}")
+            elif t == "Introduction": cur = dict(id=f"{part['key']}-preface", slug="preface", label="", title=t, h1=t)
+            elif t == "Afterword": cur = dict(id=f"{part['key']}-afterword", slug="afterword", label="", title=t, h1=t)
+            else: sys.exit(f"不认识的一级标题：{t}")
+            cur["lines"] = []; chaps.append(cur); continue
+        (cur["lines"] if cur else intro).append(ln)
+    return intro, chaps
+
+
+def site_path_en(rel):
+    """仓库里英文文档的相对路径 → 英文站路径；不是英文页面时返回 None。"""
+    rel = rel.strip("/")
+    parts = rel.split("/")
+    if parts[0] not in EXTRA_DIRS:
+        return None
+    if rel in EXTRA_DIRS or (len(parts) == 2 and parts[1] == "README.en.md"):
+        return f"/en/{parts[0]}/"
+    if parts[0] == "guide" and len(parts) == 2 and rel.endswith(".en.md"):
+        return f"/en/guide/{parts[1][:-6]}"
+    if parts[0] == "labs" and len(parts) >= 2 and (BK / rel).is_dir() and (BK / rel / "run.py").exists():
+        return f"/en/labs/{parts[1]}"
+    if parts[0] == "labs" and len(parts) == 3 and parts[2] == "README.en.md":
+        return f"/en/labs/{parts[1]}"
+    return None
+
+
+def rewrite_links_en(text, src_rel):
+    """英文文档里的链接：在线阅读站 → 站内地址；英文文档 → 英文页面；中文文档 → 中文页面；代码文件 → GitHub。"""
+    import posixpath
+    def sub(m):
+        label, url = m.group(1), m.group(2)
+        if url.startswith(BASE_URL):
+            return f"[{label}]({url[len(BASE_URL):] or '/'})"
+        if re.match(r"^(https?:|mailto:|#)", url):
+            return m.group(0)
+        path, _, frag = url.partition("#")
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(src_rel), path))
+        sp = site_path_en(target) or site_path(target)
+        if sp:
+            return f"[{label}]({sp}{'#' + frag if frag else ''})"
+        kind = "tree" if (BK / target).is_dir() else "blob"
+        return f"[{label}]({REPO}/{kind}/main/{target})"
+    return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", sub, text)
+
+
+def extras_en():
+    """英文版的学习资料与配套实验页面（仓库里的 *.en.md），返回侧栏条目。"""
+    groups = []
+    for d in EXTRA_DIRS:
+        shutil.rmtree(SITE / "en" / d, ignore_errors=True)
+        (SITE / "en" / d).mkdir(parents=True)
+    guide_items = []
+    for f in sorted((BK / "guide").glob("*.en.md")):
+        rel = f"guide/{f.name}"
+        stem = f.name[:-6]
+        name = "index" if stem == "README" else stem
+        text = rewrite_links_en(f.read_text(encoding="utf-8"), rel)
+        (SITE / "en" / "guide" / f"{name}.md").write_text(text, encoding="utf-8")
+        if name != "index":
+            guide_items.append({"text": re.search(r"^# (.+)$", text, re.M).group(1), "link": f"/en/guide/{name}"})
+    order = {"systems": 0, "choosing": 1, "glossary": 2, "reading-path": 3}
+    guide_items.sort(key=lambda x: order.get(x["link"].split("/")[-1], 9))
+    lab_items = []
+    (SITE / "en" / "labs" / "index.md").write_text(rewrite_links_en((BK / "labs" / "README.en.md").read_text(encoding="utf-8"), "labs/README.en.md"), encoding="utf-8")
+    for lab in sorted(p for p in (BK / "labs").iterdir() if (p / "README.en.md").exists() and (p / "run.py").exists()):
+        rel = f"labs/{lab.name}/README.en.md"
+        text = rewrite_links_en((lab / "README.en.md").read_text(encoding="utf-8"), rel)
+        (SITE / "en" / "labs" / f"{lab.name}.md").write_text(text, encoding="utf-8")
+        lab_items.append({"text": re.search(r"^# (.+)$", text, re.M).group(1), "link": f"/en/labs/{lab.name}"})
+    groups.append({"text": "Hands-on Labs", "link": "/en/labs/", "collapsed": False, "items": lab_items})
+    groups.append({"text": "Study Guides", "link": "/en/guide/", "collapsed": False, "items": guide_items})
+    return groups
+
+
+def main_en():
+    EN = SITE / "en"
+    for d in ("part1", "part2"): shutil.rmtree(EN / d, ignore_errors=True)
+    EN.mkdir(exist_ok=True)
+    figs = SITE / "public" / "figures" / "en"
+    shutil.rmtree(figs, ignore_errors=True); figs.mkdir(parents=True)
+    for f in (BK / "assets" / "en").glob("*.jpg"): shutil.copy2(f, figs / f.name)
+
+    page_of, parts = {"part-1": "/en/part1/", "part-2": "/en/part2/", "preface": "/en/preface", "references": "/en/references"}, []
+    whole_page = set(page_of)
+    for part in PARTS_EN:
+        intro, chaps = split_part_en(part)
+        for ch in chaps:
+            path = f"/en/{part['dir']}/{ch['slug']}"; page_of[ch["id"]] = path; whole_page.add(ch["id"])
+            s = t = 0; out = []
+            for ln in ch["lines"]:
+                m2 = re.match(r"^## (\d+\.\d+\s.*)$", ln); m3 = re.match(r"^### (.+)$", ln)
+                if m2: s += 1; t = 0; hid = f"{ch['id']}-s{s}"; page_of[hid] = path; out.append(f"## {m2.group(1).strip()} {{#{hid}}}"); continue
+                if m3: t += 1; hid = f"{ch['id']}-s{s}-t{t}"; page_of[hid] = path; out.append(f"### {m3.group(1).strip()} {{#{hid}}}"); continue
+                out.append(ln)
+            ch["lines"] = out
+        parts.append((part, intro, chaps))
+
+    def links(text):
+        def sub(m):
+            a = m.group(2)
+            if a not in page_of: sys.exit(f"英文版书内链接找不到落点：#{a}")
+            p = page_of[a]
+            return f"]({p})" if a in whole_page else f"]({p}#{a})"
+        return re.sub(r"\]\((#)([\w-]+)\)", sub, text)
+
+    def q(s): return json.dumps(s, ensure_ascii=False)     # YAML 里带冒号的字符串要加引号
+    fig, missing, sidebar = 0, [], [{"text": "Preface", "link": "/en/preface"}]
+    for part, intro, chaps in parts:
+        d = EN / part["dir"]; d.mkdir(parents=True, exist_ok=True)
+        idx = [f"# {part['label']}: {part['title']} {{#part-{part['key'][1]}}}", "", f"> {part['desc']}", ""]
+        idx += [f"- [{ch['h1']}](/en/{part['dir']}/{ch['slug']})" for ch in chaps]
+        note = "\n".join(intro).strip()
+        if note: idx += ["", links(note)]
+        idx += ["", f"Originally published in Chinese on LINUX DO as [“{part['orig']}”]({part['url']}), {part['date']}."]
+        (d / "index.md").write_text("\n".join(idx) + "\n", encoding="utf-8")
+        items = []
+        for ch in chaps:
+            body = []
+            for ln in ch["lines"]:
+                m = re.match(r"^(\s*>?\s*)!\[(.*?)\]\((?:\.\./)+assets/([^)]+)\)\s*$", ln)
+                if m:
+                    fig += 1; cap = m.group(2); src = ""; file = m.group(3)
+                    mm = re.match(r"^(.*?)\s*\((Source: [^)]+|Screenshot by the author)\)$", cap)
+                    if mm: cap, src = mm.group(1), mm.group(2)
+                    if file.startswith("en/") and not (BK / "assets" / file).exists():
+                        missing.append(file); file = file[3:]          # 英文插图还没做好时先用中文图占位
+                    body.append(f"{m.group(1)}![{cap}](/figures/{file})")
+                    body.append(f"{m.group(1)}<p class=\"fig-cap\"><span>Figure {fig}</span>{cap}" + (f"<small>{src}</small>" if src else "") + "</p>")
+                    continue
+                ln = re.sub(r"^::: answer\b", "::: details", ln)
+                ln = re.sub(r"^::: lab (\S+) (.+)$", r"::: tip Lab \1 · \2", ln)     # 正文里的动手实验框
+                ln = re.sub(re.escape(REPO) + r"/(?:blob|tree)/main/labs/README\.en\.md", "/en/labs/", ln)
+                ln = re.sub(re.escape(REPO) + r"/(?:blob|tree)/main/labs/([\w-]+)(?:/README\.en\.md)?", r"/en/labs/\1", ln)
+                body.append(ln)
+            head = f"# {ch['h1']} {{#{ch['id']}}}"
+            fm = f"---\ntitle: {q(ch['h1'])}\n---\n\n"
+            (d / f"{ch['slug']}.md").write_text(fm + head + "\n\n" + links("\n".join(body)).strip() + "\n", encoding="utf-8")
+            entry = {"text": f"{(ch['label'] + ' ') if ch['label'] else ''}{ch['title']}", "link": f"/en/{part['dir']}/{ch['slug']}"}
+            secs = [m for m in (re.match(r"^## (.+?) \{#([\w-]+)\}$", ln) for ln in ch["lines"]) if m]
+            if secs:
+                entry.update(collapsed=True, items=[{"text": m.group(1), "link": f"/en/{part['dir']}/{ch['slug']}#{m.group(2)}"} for m in secs])
+            items.append(entry)
+        sidebar.append({"text": f"{part['label']}: {part['title']}", "link": f"/en/{part['dir']}/", "collapsed": False, "items": items})
+    sidebar.append({"text": "References and Further Reading", "link": "/en/references"})
+    sidebar += extras_en()
+
+    pre = (SRC_EN / "preface.html").read_text(encoding="utf-8")
+    pre = re.sub(r"<!--.*?-->", "", pre, flags=re.S).strip()
+    (EN / "preface.md").write_text("# Preface\n\n" + pre + "\n", encoding="utf-8")
+    refs = (SRC_EN / "references.md").read_text(encoding="utf-8")
+    (EN / "references.md").write_text("# References and Further Reading\n\n" + refs.strip() + "\n", encoding="utf-8")
+    toc = []
+    for part, intro, chaps in parts:
+        toc.append(f"\n### [{part['label']}: {part['title']}](/en/{part['dir']}/)\n")
+        toc += [f"- [{(ch['label'] + ' ') if ch['label'] else ''}{ch['title']}](/en/{part['dir']}/{ch['slug']})" for ch in chaps]
+    home = f"""---
+layout: home
+hero:
+  name: {q("How Does AI Remember?")}
+  text: {q("Agent Memory: From Cognitive Principles to System Design")}
+  tagline: {q(TAGLINE_EN)}
+  image:
+    src: /cover-art.png
+    alt: Cover illustration
+  actions:
+    - theme: brand
+      text: Start reading
+      link: /en/preface
+    - theme: alt
+      text: Download PDF
+      link: {REPO}/releases/latest
+    - theme: alt
+      text: GitHub
+      link: {REPO}
+---
+
+<div class="home-toc">
+
+## Contents
+{chr(10).join(toc)}
+- [References and Further Reading](/en/references)
+
+</div>
+"""
+    (EN / "index.md").write_text(home, encoding="utf-8")
+    (SITE / ".vitepress" / "sidebar.en.json").write_text(json.dumps(sidebar, ensure_ascii=False, indent=1), encoding="utf-8")
+    if missing: print("英文插图暂缺、用中文图占位：", " ".join(sorted(set(missing))))
+    print(f"英文版：生成 {sum(len(c) for _, _, c in parts)} 章、{fig} 幅图，书内锚点 {len(page_of)} 个")
+
+
 def main():
     for d in ("part1", "part2"): shutil.rmtree(SITE / d, ignore_errors=True)
     (SITE / "public" / "figures").mkdir(parents=True, exist_ok=True)
@@ -217,6 +430,7 @@ hero:
     (SITE / "index.md").write_text(home, encoding="utf-8")
     (SITE / ".vitepress" / "sidebar.json").write_text(json.dumps(sidebar, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"生成 {sum(len(c) for _, _, c in parts)} 章、{fig} 幅图，书内锚点 {len(page_of)} 个")
+    main_en()
 
 if __name__ == "__main__":
     main()

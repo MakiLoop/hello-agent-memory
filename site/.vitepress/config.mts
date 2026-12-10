@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import sidebar from './sidebar.json'
+import sidebarEn from './sidebar.en.json'
 
 const repo = 'https://github.com/MakiLoop/hello-agent-memory'
 
@@ -18,8 +19,43 @@ export default withMermaid(defineConfig({
     fontFamily: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif',
     flowchart: { htmlLabels: true, padding: 14, nodeSpacing: 36, rankSpacing: 46 },
   },
+  // 中文是主站（根路径）；英文版在 /en/ 下，导航栏会多出语言切换
+  locales: {
+    root: { label: '简体中文', lang: 'zh-CN' },
+    en: {
+      label: 'English',
+      lang: 'en-US',
+      link: '/en/',
+      title: 'How Does AI Remember?',
+      description: 'Agent Memory: From Cognitive Principles to System Design. From the four types of memory in cognitive science to the architecture of memory systems, with hand-drawn-style illustrations.',
+      themeConfig: {
+        siteTitle: 'How Does AI Remember?',
+        nav: [
+          { text: 'Start reading', link: '/en/preface' },
+          { text: 'Hands-on Labs', link: '/en/labs/' },
+          { text: 'Study Guides', link: '/en/guide/' },
+          { text: 'Download PDF', link: `${repo}/releases/latest` },
+        ],
+        sidebar: sidebarEn,
+        outline: { level: [2, 3], label: 'On this page' },
+        docFooter: { prev: 'Previous', next: 'Next' },
+        lastUpdated: { text: 'Last updated' },
+        darkModeSwitchLabel: 'Appearance',
+        lightModeSwitchTitle: 'Switch to light theme',
+        darkModeSwitchTitle: 'Switch to dark theme',
+        sidebarMenuLabel: 'Menu',
+        returnToTopLabel: 'Return to top',
+        langMenuLabel: 'Change language',
+        footer: {
+          message: `Text and illustrations are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code under the MIT License · <a href="${repo}/issues">Errata and discussion</a>`,
+          copyright: '© 2026 Maki',
+        },
+      },
+    },
+  },
   themeConfig: {
     siteTitle: 'AI 如何拥有记忆？',
+    langMenuLabel: '切换语言',
     nav: [
       { text: '开始阅读', link: '/preface' },
       { text: '动手实验', link: '/labs/' },
@@ -47,6 +83,19 @@ export default withMermaid(defineConfig({
             resetButtonTitle: '清除',
             displayDetails: '显示详细列表',
             footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
+          },
+        },
+        locales: {
+          en: {
+            translations: {
+              button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
+              modal: {
+                noResultsText: 'No results for',
+                resetButtonTitle: 'Clear',
+                displayDetails: 'Display detailed list',
+                footer: { selectText: 'to select', navigateText: 'to navigate', closeText: 'to close' },
+              },
+            },
           },
         },
       },

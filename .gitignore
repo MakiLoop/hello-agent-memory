@@ -46,3 +46,9 @@ site/labs/
 
 # 大模型配置（含密钥）
 labs/.env
+
+# 英文版的生成物（build.py --lang en、site.py 生成）
+build/book.en.html
+build/raw.en.pdf
+site/en/
+site/.vitepress/sidebar.en.json

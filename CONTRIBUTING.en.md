@@ -19,6 +19,7 @@ The book's source files are in `src/`.
 | `src/part2.md` | Part II |
 | `src/references.md` | References and Further Reading |
 | `src/preface.html` | Foreword |
+| `src/en/` | The English edition: `part1.md`, `part2.md`, `references.md`, `preface.html` |
 
 Follow these writing conventions.
 
@@ -26,6 +27,7 @@ Follow these writing conventions.
 - Use level-one headings for chapters (`# 一、……`), level-two headings for sections (`## （一）……`), and level-three headings for subsections (`### 1. ……`).
 - Put illustrations in `assets/` and insert each in its own paragraph. Use the figure caption as alt text, as in `![图题](../assets/p2-01.jpg)`.
 - Use anchors for links within the book. A chapter anchor looks like `#p2-c3`, a section anchor like `#p2-c3-s1`, and a subsection anchor like `#p2-c3-s1-t2` (`p1` for Part I and `p2` for Part II).
+- The English edition in `src/en/` mirrors the Chinese files one to one. Its headings are numbered `# 1. ……`, `## 1.1 ……`, and `### 1.1.1 ……`, and its anchors are exactly the same as in the Chinese edition. Its illustrations are in `assets/en/` under the same file names (`![Caption](../../assets/en/p2-01.jpg)`); screenshots that are already in English are shared from `assets/`. Put a figure's source in parentheses at the end of the caption: `(Source: …)` or `(Screenshot by the author)`.
 
 ## Building the PDF Locally
 
@@ -43,7 +45,16 @@ python build/qa.py             # 逐页渲染成图片，检查版面
 
 When publishing a new release, copy the generated PDF from `dist/` to `pdf/AI如何拥有记忆.pdf` for GitHub's online preview and upload it to Releases. Then run `python build/readme_images.py` to update the README header image (the three-dimensional book is rendered by `build/book3d.py`) and table-of-contents image (page numbers come from the newly generated PDF).
 
-[Paged.js](https://pagedjs.org/) handles pagination in Chromium, with layout styles in `theme/book.css`. The fonts are Noto Sans SC and Noto Serif SC (SIL OFL 1.1). On the first build, `build/fonts.py` prepares them automatically.
+The English edition is built the same way with `--lang en`. Its fitting parameters, QA report, and output are kept separate from the Chinese edition (`build/fit.en.json`, `build/qa/en/`, `dist/How-Does-AI-Remember-v1.0.pdf`).
+
+```bash
+python build/build.py --lang en --fit    # English PDF
+python build/readme_images.py --lang en  # English README images in docs/images/en/
+```
+
+Copy the English PDF to `pdf/How-Does-AI-Remember.pdf` and upload it to the same release.
+
+[Paged.js](https://pagedjs.org/) handles pagination in Chromium, with layout styles in `theme/book.css` (plus `theme/book.en.css` for the English edition). The fonts are Noto Sans SC and Noto Serif SC, with Noto Sans and Noto Serif for Latin text in the English edition (all SIL OFL 1.1). On the first build, `build/fonts.py` prepares them automatically.
 
 ## Modifying the labs
 
@@ -52,6 +63,7 @@ The labs live in `labs/` and depend only on the Python standard library. Recordi
 ```bash
 python labs/check.py                                 # 先确认 labs/.env 里的大模型能连通
 python labs/02-memory-system/run.py --record         # 重新录制改动过的实验（会覆盖原来的录制记录）
+python labs/02-memory-system/run.py --record --lang en   # English run, saved as recordings/*.en.json
 python -m unittest discover -s labs/tests -v         # 组件测试 + 用回放把五个实验各跑一遍，检查要演示的结论是否成立
 python labs/update_outputs.py                        # 用回放更新各实验 README 里的完整运行记录
 ```
@@ -60,7 +72,7 @@ Model responses can vary between runs. After re-recording, check each output aga
 
 ## Chinese and English Documentation
 
-The documentation is available in Chinese and English. English filenames end in `*.en.md` (for example, `README.en.md`, `labs/README.en.md`, and `guide/systems.en.md`). When editing a Chinese document, update its English counterpart as well. The `python labs/update_outputs.py` command writes the run logs at the end of each lab guide in both versions automatically. The book itself and the online reading site are currently available in Chinese only.
+The documentation is available in Chinese and English. English filenames end in `*.en.md` (for example, `README.en.md`, `labs/README.en.md`, and `guide/systems.en.md`). When editing a Chinese document, update its English counterpart as well. The `python labs/update_outputs.py` command writes the Chinese run log at the end of each lab's `README.md` and the English run log at the end of its `README.en.md`. The book itself is available in both languages: the English edition's sources are in `src/en/`, its illustrations in `assets/en/`, and the online reading site serves it under `/en/`. When you change the book's Chinese text or figures, update the English edition as well.
 
 ## Previewing the Reading Site Locally
 

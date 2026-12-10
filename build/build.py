@@ -36,12 +36,44 @@ OUT = BK / "dist" / f"AI如何拥有记忆（上下篇合订本）{META['version
 QA = BK / "build" / "qa"; CACHE = BK / "build" / "cache"
 E = html.escape
 
+# ---------------- 语言 ----------------
+# 默认排中文版，以上设置都是中文版的；`--lang en` 排英文版：源文件在 src/en/，插图在 assets/en/，
+# 适配参数、核对报告、输出 PDF 都是英文版自己的一份，中文版的文件一个都不碰。
+LANG = "zh"
+SRC = BK / "src"
+HTMLNAME, RAWNAME = "book.html", "raw.pdf"
+def set_lang(lang):
+    global LANG, SRC, META, PARTS, OTHER, FITFILE, FIT, OUT, QA, HTMLNAME, RAWNAME
+    if lang == "zh": return
+    if lang != "en": raise SystemExit(f"不支持的语言：{lang}")
+    LANG, SRC = "en", BK / "src" / "en"
+    META = dict(title="How Does AI Remember?", subtitle="Agent Memory: From Cognitive Principles to System Design", edition="Collected Edition",
+                author="Maki", handle="Pinkman1893", version="v1.0", date="December 2026", profile="https://linux.do/u/Pinkman1893")
+    PARTS = [
+        dict(id="part-1", key="p1", label="Part I", title="Cognitive Science and Theoretical Foundations",
+             desc="The origins of agent memory, the four types of memory, memory and context, and context engineering",
+             orig="科普向｜AI 如何拥有记忆？——一文了解 Agent Memory 的体系与原理（上）", url="https://linux.do/t/topic/3236449", date="November 24, 2026", src="part1.md"),
+        dict(id="part-2", key="p2", label="Part II", title="Engineering Practice and System Design",
+             desc="The general architecture of memory systems, the three data flows, the memory–context handoff, representative systems, and design principles",
+             orig="【完结篇】科普向｜AI 如何拥有记忆？——一文了解 Agent Memory 的体系与原理（下）", url="https://linux.do/t/topic/3312539", date="December 6, 2026", src="part2.md"),
+    ]
+    OTHER = dict(title="Understanding World Models: A Viable Path to AGI?", url="https://linux.do/t/topic/2816225")
+    FITFILE = BK / "build" / "fit.en.json"
+    FIT = json.loads(FITFILE.read_text(encoding="utf-8")) if FITFILE.exists() else {}
+    FIT.setdefault("img", {}); FIT.setdefault("tight", {})
+    OUT = BK / "dist" / f"How-Does-AI-Remember-{META['version']}.pdf"
+    QA = BK / "build" / "qa" / "en"
+    HTMLNAME, RAWNAME = "book.en.html", "raw.en.pdf"
+
 # ---------------- 素材 ----------------
 def prepare_assets():
-    sys.path.insert(0, str(BK / "build")); import fonts; fonts.ensure()   # 静态 TTF 字体，见 build/fonts.py
+    sys.path.insert(0, str(BK / "build")); import fonts; fonts.ensure(latin=LANG == "en")   # 静态 TTF 字体，见 build/fonts.py
     CACHE.mkdir(parents=True, exist_ok=True)
-    for f in sorted((BK / "assets").glob("*.jpg")):
-        out = CACHE / f.name
+    jobs = [(f, CACHE / f.name) for f in sorted((BK / "assets").glob("*.jpg"))]
+    if LANG == "en":   # 英文版插图：assets/en/ → build/cache/en/
+        (CACHE / "en").mkdir(exist_ok=True)
+        jobs += [(f, CACHE / "en" / f.name) for f in sorted((BK / "assets" / "en").glob("*.jpg"))]
+    for f, out in jobs:
         if out.exists() and out.stat().st_mtime > f.stat().st_mtime: continue
         im = Image.open(f).convert("RGB"); w, h = im.size
         corners = [im.getpixel(p) for p in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3))]
@@ -72,7 +104,7 @@ def _lab_box(self, tokens, idx, options, env):
     t = tokens[idx]
     if t.nesting == 1:
         num, _, title = t.info.strip()[3:].strip().partition(" ")
-        return (f'<div class="labbox"><div class="labbox-title"><span class="labbox-tag">动手实验 {html.escape(num)}</span>'
+        return (f'<div class="labbox"><div class="labbox-title"><span class="labbox-tag">{"Lab" if LANG == "en" else "动手实验"} {html.escape(num)}</span>'
                 f'{html.escape(title)}</div>\n')
     return "</div>\n"
 MD = (MarkdownIt("commonmark", {"html": True, "breaks": True}).enable("table")
@@ -80,7 +112,7 @@ MD = (MarkdownIt("commonmark", {"html": True, "breaks": True}).enable("table")
 SHOTS = {"p2-04", "p2-05", "p2-06", "p2-07", "p2-26"}
 def frag(s): return LH.fragment_fromstring(s, create_parent="div")
 def render_part(part, figno):
-    key = part["key"]; root = frag(MD.render((BK / "src" / part["src"]).read_text(encoding="utf-8")))
+    key = part["key"]; root = frag(MD.render((SRC / part["src"]).read_text(encoding="utf-8")))
     heads, c, s, tk = [], 0, 0, 0
     # 第一个标题之前的内容（下篇开头的「注」）放到篇章页
     pre = []
@@ -92,24 +124,34 @@ def render_part(part, figno):
         for ch in list(el): el.remove(ch)
         el.text = None
         if lvl == 1:
-            m = re.match(r"^([一二三四五六七八九十]+)、\s*(.*)$", title)
-            if m: c += 1; s = 0; hid, num, ttl = f"{key}-c{c}", f"第{m.group(1)}章", m.group(2)
-            elif title.startswith("前言"): hid, num, ttl = f"{key}-preface", "", "前言"
-            elif title.startswith("写在最后"): hid, num, ttl = f"{key}-afterword", "", "写在最后"
-            else: raise SystemExit(f"不认识的一级标题：{title}")
+            short = ""      # 英文版的章号数字（目录里单独一栏）
+            if LANG == "en":   # 英文版标题：# 1. Title / # Introduction / # Afterword
+                m = re.match(r"^(\d+)\.\s+(.*)$", title)
+                if m: c += 1; s = 0; short = m.group(1); hid, num, ttl = f"{key}-c{c}", f"Chapter {short}", m.group(2)
+                elif title == "Introduction": hid, num, ttl = f"{key}-preface", "", "Introduction"
+                elif title == "Afterword": hid, num, ttl = f"{key}-afterword", "", "Afterword"
+                else: raise SystemExit(f"不认识的一级标题：{title}")
+            else:
+                m = re.match(r"^([一二三四五六七八九十]+)、\s*(.*)$", title)
+                if m: c += 1; s = 0; hid, num, ttl = f"{key}-c{c}", f"第{m.group(1)}章", m.group(2)
+                elif title.startswith("前言"): hid, num, ttl = f"{key}-preface", "", "前言"
+                elif title.startswith("写在最后"): hid, num, ttl = f"{key}-afterword", "", "写在最后"
+                else: raise SystemExit(f"不认识的一级标题：{title}")
             el.tag = "h2"; el.set("class", "chapter"); el.set("id", hid)
             if num:
                 a = etree.SubElement(el, "span", {"class": "ch-num"}); a.text = num
-                b = etree.SubElement(el, "span", {"class": "ch-sep"}); b.text = "　"
+                b = etree.SubElement(el, "span", {"class": "ch-sep"}); b.text = ": " if LANG == "en" else "　"
             t = etree.SubElement(el, "span", {"class": "ch-title"}); t.text = ttl
-            heads.append(dict(level=1, id=hid, num=num, title=ttl, label=(num + "　" + ttl) if num else ttl))
+            label = ((f"{short}. " if LANG == "en" else num + "　") + ttl) if num else ttl
+            heads.append(dict(level=1, id=hid, num=num, short=short, title=ttl, label=label))
         elif lvl == 2:
-            m = re.match(r"^(（[一二三四五六七八九十]+）)\s*(.*)$", title)
+            m = re.match(r"^(\d+\.\d+)\s+(.*)$" if LANG == "en" else r"^(（[一二三四五六七八九十]+）)\s*(.*)$", title)
             if not m: raise SystemExit(f"不认识的二级标题：{title}")
             s += 1; tk = 0; hid = f"{key}-c{c}-s{s}"
             el.tag = "h3"; el.set("class", "section"); el.set("id", hid)
-            a = etree.SubElement(el, "span", {"class": "sec-num"}); a.text = m.group(1); a.tail = m.group(2)
-            heads.append(dict(level=2, id=hid, num=m.group(1), title=m.group(2), label=m.group(1) + m.group(2)))
+            sep = " " if LANG == "en" else ""
+            a = etree.SubElement(el, "span", {"class": "sec-num"}); a.text = m.group(1); a.tail = sep + m.group(2)
+            heads.append(dict(level=2, id=hid, num=m.group(1), title=m.group(2), label=m.group(1) + sep + m.group(2)))
         else:
             tk += 1; hid = f"{key}-c{c}-s{s}-t{tk}"
             el.tag = "h4"; el.set("class", "topic"); el.set("id", hid); el.text = title
@@ -118,19 +160,27 @@ def render_part(part, figno):
     for p in root.xpath(".//p[img and count(*)=1]"):
         img = p.find("img"); alt = img.get("alt", ""); stem = Path(img.get("src")).stem
         figno[0] += 1; n = figno[0]
-        m = re.match(r"^(.*?)（(图源：[^）]+|作者截图)）$", alt)
+        if LANG == "en":
+            m = re.match(r"^(.*?)\s*\((Source: [^)]+|Screenshot by the author)\)$", alt)
+        else:
+            m = re.match(r"^(.*?)（(图源：[^）]+|作者截图)）$", alt)
         cap, srcnote = (m.group(1), m.group(2)) if m else (alt, "")
-        w, h = Image.open(CACHE / f"{stem}.jpg").size
+        sub = ""       # 英文版自己的插图在 build/cache/en/；截图与中文版共用
+        if "/assets/en/" in img.get("src"):
+            sub = "en/"
+            if not (CACHE / "en" / f"{stem}.jpg").exists():
+                print("警告：缺英文插图，暂用中文图排版：", stem); sub = ""
+        w, h = Image.open(CACHE / f"{sub}{stem}.jpg").size
         cls = "fig" + (" shot" if stem in SHOTS else "") + (" portrait" if h > w * 1.4 else "")
         fig = etree.Element("figure", {"class": cls, "id": f"fig-{n}"})
-        attrs = {"src": f"/build/cache/{stem}.jpg", "alt": cap}
+        attrs = {"src": f"/build/cache/{sub}{stem}.jpg", "alt": cap}
         if stem in FIT["img"]:   # 与 book.css 里 figure.fig img 的最大宽高对应
             s = FIT["img"][stem] / 100
             bw, bh = (82, 105) if stem in SHOTS else (100, 118 if h > w * 1.4 else 112)
             attrs["style"] = f"max-width:{bw * s:.0f}%;max-height:{bh * s:.0f}mm"
         etree.SubElement(fig, "img", attrs)
         fc = etree.SubElement(fig, "figcaption")
-        no = etree.SubElement(fc, "span", {"class": "fig-no"}); no.text = f"图 {n}"; no.tail = cap
+        no = etree.SubElement(fc, "span", {"class": "fig-no"}); no.text = f"Figure {n}" if LANG == "en" else f"图 {n}"; no.tail = cap
         if srcnote:
             sn = etree.SubElement(fc, "span", {"class": "fig-src"}); sn.text = srcnote
         p.getparent().replace(p, fig)
@@ -138,7 +188,7 @@ def render_part(part, figno):
     for hr in root.xpath(".//hr[following-sibling::*[1][self::h1 or self::h2]]"):
         hr.getparent().remove(hr)
     for bq in root.xpath(".//blockquote"):
-        if bq.text_content().strip().startswith("注："): bq.set("class", "note")
+        if bq.text_content().strip().startswith("Note:" if LANG == "en" else "注："): bq.set("class", "note")
     for a in root.xpath(".//a[@href]"):
         a.set("class", "xref" if a.get("href").startswith("#") else "ext")
     # 带子列表的列表项（如“主要方法：”）：把引导语包成块，排版时不和子列表分到两页
@@ -159,7 +209,7 @@ def render_part(part, figno):
     for t in root.xpath(".//h2[@class='chapter']/span[@class='ch-title']"):
         t.text = t.text.replace("Agent Memory", "Agent\u00a0Memory")
     for d in root.xpath(".//div[contains(@class,'answer')]"):
-        t = etree.Element("div", {"class": "answer-title"}); t.text = "参考答案"; d.insert(0, t)
+        t = etree.Element("div", {"class": "answer-title"}); t.text = "Suggested answers" if LANG == "en" else "参考答案"; d.insert(0, t)
     # 每章包一层 div.chap，排版时按章定位（自动适配要用），也方便以后按章改样式
     chaps, cur = [], None
     for el in list(root):
@@ -180,6 +230,7 @@ def toc_row(cls, href, inner, pages, extra=""):
     return f'<li class="{cls}"><a href="#{href}">{inner}<span class="dots"></span><span class="pg">{pg}</span></a></li>'
 
 def book_html(pages):
+    if LANG == "en": return book_html_en(pages)
     figno = [0]; parts = []
     for part in PARTS:
         body, note, heads = render_part(part, figno); parts.append((part, body, note, heads))
@@ -259,6 +310,92 @@ def book_html(pages):
 </body></html>""")
     return "".join(out), [h for _, _, _, hs in parts for h in hs], parts
 
+def book_html_en(pages):
+    """英文版整本：结构与中文版一一对应（封面、版权页、前言、目录、篇章页、正文、参考资料、关于作者）"""
+    figno = [0]; parts = []
+    for part in PARTS:
+        body, note, heads = render_part(part, figno); parts.append((part, body, note, heads))
+    refs = frag(MD.render((SRC / "references.md").read_text(encoding="utf-8")))
+    for h in refs.xpath("./h2"): h.tag = "h3"
+    for li in refs.xpath(".//li"):      # “Hu et al., 2025” 不拆行
+        for node in [li] + list(li):
+            for attr in ("text", "tail"):
+                v = getattr(node, attr)
+                if v: setattr(node, attr, re.sub(r"(\S+) et al\., (\d{4})", "\\1\u00a0et\u00a0al.,\u00a0\\2", v))
+    refs_html = "".join(LH.tostring(el, encoding="unicode") for el in refs)
+    toc = [toc_row("lv0", "preface", '<span class="t">Preface</span>', pages)]
+    for part, body, note, heads in parts:
+        toc.append(toc_row("lv-part", part["id"], f'<span class="t"><span class="lab">{part["label"]}</span>{E(part["title"])}</span>', pages))
+        for h in heads:
+            if h["level"] == 1:
+                toc.append(toc_row("lv1", h["id"], f'<span class="t"><span class="num">{E(h["short"])}</span>{E(h["title"])}</span>', pages))
+            elif h["level"] == 2:
+                toc.append(toc_row("lv2", h["id"], f'<span class="t">{E(h["label"])}</span>', pages))
+            elif h["level"] == 3 and TOC_DEPTH >= 3:
+                toc.append(toc_row("lv3", h["id"], f'<span class="t">{E(h["label"])}</span>', pages))
+    toc += [toc_row("lv0", "references", '<span class="t">References and Further Reading</span>', pages),
+            toc_row("lv0", "about", '<span class="t">About the Author</span>', pages)]
+    css = (BK / "theme" / "book.css").read_text(encoding="utf-8") + "\n" + (BK / "theme" / "book.en.css").read_text(encoding="utf-8")
+    lic, issues = "https://creativecommons.org/licenses/by-nc-sa/4.0/", "https://github.com/MakiLoop/hello-agent-memory/issues"
+    def link(u): return f'<a href="{u}">{u.replace("https://", "")}</a>'
+    p1, p2 = PARTS
+    out = [f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{E(META['title'])} {E(META['subtitle'])} ({META['edition']})</title>
+<style>{css}</style>
+<script>window.PagedConfig = {{ auto: true, after: (flow) => {{ window.__pages = flow.total; }} }};</script>
+<script src="/build/node_modules/pagedjs/dist/paged.polyfill.js"></script></head><body>
+<section class="cover" id="cover">
+  <p class="edition">{META['edition']}</p>
+  <h1>{E(META['title'])}</h1>
+  <p class="subtitle">{E(META['subtitle'])}</p>
+  <div class="hero"><img src="/build/cache/cover-art.jpg" alt=""></div>
+  <div class="byline"><div class="author">{META['author']}</div><div class="pub">LINUX DO · {META['date']}<br>{META['version']}</div></div>
+</section>
+<section class="front colophon" id="colophon">
+  <div class="book-title">{E(META['title'])} {E(META['subtitle'])} ({META['edition']})</div>
+  <dl>
+    <dt>Author</dt><dd>{META['author']} (LINUX DO: <a href="{META['profile']}">{META['handle']}</a>)</dd>
+    <dt>Version</dt><dd>{META['version']}&emsp;{META['date']}</dd>
+    <dt>Part I</dt><dd>First published in Chinese on LINUX DO, {p1['date']}&emsp;{link(p1['url'])}</dd>
+    <dt>Part II</dt><dd>First published in Chinese on LINUX DO, {p2['date']}&emsp;{link(p2['url'])}</dd>
+  </dl>
+  <p>This book brings the two original forum posts together in one volume, reorganized and typeset, and adds hands-on labs that the posts did not have.</p>
+
+  <p>The illustrations were designed by the author and drawn with the help of AI image tools. The screenshots come from the websites and apps cited, and their copyright belongs to their owners.</p>
+  <div class="rule"></div>
+  <p>© 2026 {META['author']}. The text and illustrations of this book are released under <a href="{lic}">CC BY-NC-SA 4.0</a> (Attribution-NonCommercial-ShareAlike 4.0 International): you are welcome to share, translate, and adapt them with credit to the author and the source, but not for commercial purposes, and adaptations must be released under the same license. The screenshots are not covered by this license. For errata and discussion, please open an issue on <a href="{issues}">GitHub</a>.</p>
+</section>
+<section class="front preface" id="preface">
+  <h2 class="front-title">Preface</h2>
+  {(SRC / 'preface.html').read_text(encoding='utf-8')}
+</section>
+<section class="front toc" id="toc">
+  <h2 class="front-title">Contents</h2>
+  <ol>{''.join(toc)}</ol>
+</section>"""]
+    for part, body, note, heads in parts:
+        chs = "".join(toc_row("", h["id"], f'<span class="t">{E(h["label"])}</span>', pages) for h in heads if h["level"] == 1)
+        out.append(f"""<section class="part-opener" id="{part['id']}">
+  <h1 class="po-title"><span class="po-label">{part['label']}</span><span class="po-sep">: </span>{E(part['title'])}</h1>
+  <p class="po-desc">{E(part['desc'])}</p>
+  <div class="po-rule"></div>
+  <ol>{chs}</ol>
+  {f'<div class="po-note">{note}</div>' if note else ''}
+  <div class="po-meta">Original post (in Chinese): “{E(part['orig'])}”<br>First published on LINUX DO, {part['date']}&emsp;{link(part['url'])}</div>
+</section>
+<section class="part-body" data-part="{part['key']}">{body}</section>""")
+    out.append(f"""<section class="back references" id="references"><h2 class="back-title">References and Further Reading</h2>{refs_html}</section>
+<section class="back about" id="about"><h2 class="back-title">About the Author</h2>
+  <div class="who"><img src="/build/cache/author.jpg" alt=""><div><div class="name">{META['author']}</div><div class="handle">LINUX DO&emsp;<a href="{META['profile']}">@{META['handle']}</a></div></div></div>
+  <dl>
+    <dt>About</dt><dd>Maki enjoys sharing knowledge and discussing technology, and writes long-form explainers on frontier AI topics in the LINUX DO community. Research and study interests: multimodal large models, AI agents, and reinforcement learning.</dd>
+    <dt>Original posts</dt><dd><a href="{p1['url']}">Part I</a>&emsp;·&emsp;<a href="{p2['url']}">Part II</a> (in Chinese)</dd>
+    <dt>Other writing</dt><dd><a href="{OTHER['url']}">{E(OTHER['title'])}</a> (in Chinese)</dd>
+    <dt>Errata</dt><dd>Please open an issue on <a href="{issues}">GitHub</a>.</dd>
+  </dl>
+</section>
+</body></html>""")
+    return "".join(out), [h for _, _, _, hs in parts for h in hs], parts
+
 # ---------------- 渲染 ----------------
 class Quiet(http.server.SimpleHTTPRequestHandler):
     # Windows 注册表把 .svg 映射成 image/svg，Chromium 不认，这里写死
@@ -288,8 +425,8 @@ JS_LAYOUT = """() => [...document.querySelectorAll('.pagedjs_page')].map(p => {
            chap: c ? c.dataset.chap : null,
            start: !!area.querySelector('h2.chapter, h2.back-title, .part-opener') }; })"""
 def render(page, port, htmltext, pdf_path=None, layout=False):
-    (BK / "build" / "book.html").write_text(htmltext, encoding="utf-8")
-    page.goto(f"http://127.0.0.1:{port}/build/book.html", wait_until="load")
+    (BK / "build" / HTMLNAME).write_text(htmltext, encoding="utf-8")
+    page.goto(f"http://127.0.0.1:{port}/build/{HTMLNAME}", wait_until="load")
     page.wait_for_function("window.__pages > 0", timeout=240000)
     page.wait_for_timeout(800)
     pages = page.evaluate(JS_PAGES)
@@ -323,6 +460,7 @@ def fit_step(lay):
     img.update({k: v for k, v in ch.items() if not k.startswith("tight:")}); return ch
 
 def main():
+    if "--lang" in sys.argv: set_lang(sys.argv[sys.argv.index("--lang") + 1])
     t0 = time.time(); prepare_assets(); QA.mkdir(parents=True, exist_ok=True); (BK / "dist").mkdir(exist_ok=True)
     httpd = serve(); port = httpd.server_address[1]
     with sync_playwright() as p:
@@ -358,7 +496,7 @@ def main():
         pages = {k: v[0] for k, v in pos1.items()}
         # 第二遍：填入真实页码再排一次，导出 PDF
         h2, heads, parts = book_html(pages)
-        raw = BK / "build" / "raw.pdf"
+        raw = BK / "build" / RAWNAME
         pos2 = render(page, port, h2, raw)
         b.close()
     httpd.shutdown()
@@ -372,15 +510,22 @@ def main():
 def finalize(raw, pos, heads, parts):
     doc = pymupdf.open(raw)
     def dest(i): pg, y = pos[i]; return [pg, {"kind": pymupdf.LINK_GOTO, "page": pg - 1, "to": pymupdf.Point(0, max(0, y * .75 - 14)), "zoom": 0}]
-    toc = [[1, "写在前面", *dest("preface")], [1, "目录", *dest("toc")]]
+    T = (dict(pre="Preface", toc="Contents", sep=": ", refs="References and Further Reading", about="About the Author") if LANG == "en"
+         else dict(pre="写在前面", toc="目录", sep="　", refs="参考资料与延伸阅读", about="关于作者"))
+    toc = [[1, T["pre"], *dest("preface")], [1, T["toc"], *dest("toc")]]
     for part, body, note, hs in parts:
-        toc.append([1, f"{part['label']}　{part['title']}", *dest(part["id"])])
+        toc.append([1, f"{part['label']}{T['sep']}{part['title']}", *dest(part["id"])])
         for h in hs: toc.append([h["level"] + 1, h["label"], *dest(h["id"])])
-    toc += [[1, "参考资料与延伸阅读", *dest("references")], [1, "关于作者", *dest("about")]]
+    toc += [[1, T["refs"], *dest("references")], [1, T["about"], *dest("about")]]
     doc.set_toc([[lv, t, pg, d] for lv, t, pg, d in toc])
-    doc.set_metadata({"title": f"{META['title']}——{META['subtitle']}（{META['edition']}）", "author": f"{META['author']}（{META['handle']}）",
-                      "subject": "Agent Memory 的认知理论与工程实践", "keywords": "Agent Memory, AI Agent, 记忆系统, 上下文工程, LLM",
-                      "creator": "books/agent-memory build.py (Paged.js + Chromium)", "producer": "pymupdf"})
+    if LANG == "en":
+        doc.set_metadata({"title": f"{META['title']} {META['subtitle']} ({META['edition']})", "author": f"{META['author']} ({META['handle']})",
+                          "subject": "The cognitive theory and engineering practice of agent memory", "keywords": "Agent Memory, AI Agent, memory systems, context engineering, LLM",
+                          "creator": "books/agent-memory build.py (Paged.js + Chromium)", "producer": "pymupdf"})
+    else:
+        doc.set_metadata({"title": f"{META['title']}——{META['subtitle']}（{META['edition']}）", "author": f"{META['author']}（{META['handle']}）",
+                          "subject": "Agent Memory 的认知理论与工程实践", "keywords": "Agent Memory, AI Agent, 记忆系统, 上下文工程, LLM",
+                          "creator": "books/agent-memory build.py (Paged.js + Chromium)", "producer": "pymupdf"})
     try: doc.set_pagemode("UseOutlines")
     except Exception: pass
     doc.save(OUT, garbage=4, deflate=True, deflate_images=False, deflate_fonts=True)
@@ -401,8 +546,11 @@ def finalize(raw, pos, heads, parts):
     rep.update(internal_links=internal, external_links=external, other_links=broken, bookmarks=len(d.get_toc()))
     text = "".join(pg.get_text() for pg in d)
     rep["cjk_chars"] = len(re.findall(r"[\u4e00-\u9fff]", text))
-    src_text = "".join((BK / "src" / f).read_text(encoding="utf-8") for f in ("part1.md", "part2.md"))
+    src_text = "".join((SRC / f).read_text(encoding="utf-8") for f in ("part1.md", "part2.md"))
     rep["src_cjk_chars"] = len(re.findall(r"[\u4e00-\u9fff]", src_text))
+    if LANG == "en":   # 英文版：数单词；顺便列出 PDF 里残留的中文（应只有原帖标题）
+        rep["words"] = len(re.findall(r"[A-Za-z]+", text)); rep["src_words"] = len(re.findall(r"[A-Za-z]+", src_text))
+        rep["cjk_runs"] = sorted(set(re.findall(r"[\u4e00-\u9fff][\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]*", text)))[:40]
 
     json.dump({k: v[0] for k, v in pos.items()}, open(QA / "anchor_pages.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump(rep, open(QA / "report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

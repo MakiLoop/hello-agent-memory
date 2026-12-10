@@ -53,7 +53,23 @@ def _shade(img, stops, lift=None):
     if a: out.putalpha(a)
     return out
 
-def _spine(w, h, title, author, base=(22, 63, 68)):
+def _spine_rotated(w, h, title, author, base):
+    """英文书脊：书名和作者横排成一行，再顺时针转 90°，竖着读时从上往下（英文书的习惯）"""
+    strip = Image.new("RGBA", (h, w), base + (255,))
+    d = ImageDraw.Draw(strip)
+    f1 = ImageFont.truetype(str(FONTS / "NotoSerif-Bold.ttf"), int(w * .40))
+    f2 = ImageFont.truetype(str(FONTS / "NotoSans-Medium.ttf"), int(w * .32))
+    bb = d.textbbox((0, 0), title, font=f1)
+    d.text((int(h * .085) - bb[0], (w - (bb[3] - bb[1])) / 2 - bb[1]), title, font=f1, fill=(233, 242, 240, 255))
+    bb = d.textbbox((0, 0), author, font=f2)
+    d.text((int(h * .93) - (bb[2] - bb[0]) - bb[0], (w - (bb[3] - bb[1])) / 2 - bb[1]), author, font=f2, fill=(156, 193, 192, 255))
+    return strip.rotate(-90, expand=True)
+
+
+def _spine(w, h, title, author, base=(22, 63, 68), rotate=False):
+    if rotate:
+        sp = _spine_rotated(w, h, title, author, base)
+        return _shade(sp, [(0, .62), (.55, .92), (.86, 1.0), (1, .80)], [(0, 0), (.80, 0), (.90, .07), (1, 0)])
     sp = Image.new("RGBA", (w, h), base + (255,))
     d = ImageDraw.Draw(sp)
     f1 = ImageFont.truetype(str(FONTS / "NotoSerifSC-Bold.ttf"), int(w * .52))
@@ -70,7 +86,8 @@ def _spine(w, h, title, author, base=(22, 63, 68)):
     # 书脊：朝后的一侧更暗，靠近封面的折边有一道细高光
     return _shade(sp, [(0, .62), (.55, .92), (.86, 1.0), (1, .80)], [(0, 0), (.80, 0), (.90, .07), (1, 0)])
 
-def render(cover_path, out_w, out_h, theta=33, thick=.092, shadow=.30, rim=0, spine_base=(22, 63, 68), ground=(0, 0, 0)):
+def render(cover_path, out_w, out_h, theta=33, thick=.092, shadow=.30, rim=0, spine_base=(22, 63, 68), ground=(0, 0, 0),
+           title="AI 如何拥有记忆", rotate=False):
     """cover_path：封面贴图；out_w/out_h：输出画布像素；theta：向左转的角度；thick：书厚 / 书宽"""
     S = 2                                     # 内部再放大 2 倍画，最后缩小抗锯齿
     W, H = out_w * S, out_h * S
@@ -90,7 +107,7 @@ def render(cover_path, out_w, out_h, theta=33, thick=.092, shadow=.30, rim=0, sp
     # 封面：靠书脊的压痕（暗—亮—暗），整体左亮右略暗，再带一道很淡的斜向反光
     tex = _shade(tex, [(0, .80), (.018, .93), (.03, 1.0), (.045, .95), (.08, 1.0), (.75, .99), (1, .93)],
                  [(0, 0), (.026, .05), (.04, 0), (1, 0)])
-    spine = _spine(int(t * 1.6), int(bh * 1.15), "AI 如何拥有记忆", "Maki", spine_base)
+    spine = _spine(int(t * 1.6), int(bh * 1.15), title, "Maki", spine_base, rotate)
     if rim:                                   # 深色背景下给书脊外缘一道细亮边，免得和背景糊在一起
         dr = ImageDraw.Draw(spine); dr.line([(0, 0), (0, spine.height)], fill=(150, 190, 190, int(255 * rim)), width=max(2, spine.width // 18))
 
