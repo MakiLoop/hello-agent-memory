@@ -93,7 +93,7 @@ html:not(.dark) .vp-doc img, html:not(.dark) .VPHero .image-src { mix-blend-mode
   .VPSidebar .VPSidebarItem.level-1.collapsed.hover-open > .items > .VPSidebarItem { animation: none; }
 }
 
-/* 首页宣传片：视频不进仓库，部署时从 Release「media」下载到 public/video/ */
+/* 首页介绍视频：视频不进仓库，部署时从 Release「media」下载到 public/video/ */
 .home-video { max-width: 960px; margin: 8px auto 56px; padding: 0 24px; }
 .home-video h2 { border-top: none; margin-top: 0; padding-top: 0; }
 .home-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #11191c; box-shadow: 0 18px 48px rgba(23, 57, 60, .18); }

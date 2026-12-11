@@ -310,13 +310,13 @@ import {{ withBase }} from 'vitepress'
 
 <div class="home-video">
 
-## Promo video
+## Intro video
 
 <video controls preload="metadata" playsinline :poster="withBase('/video/promo-en-poster.jpg')">
   <source :src="withBase('/video/promo-en-1080p.mp4')" type="video/mp4">
 </video>
 
-1:42 · [中文版宣传片](/)
+1:42 · [中文版介绍视频](/)
 
 </div>
 
@@ -441,7 +441,7 @@ import {{ withBase }} from 'vitepress'
 
 <div class="home-video">
 
-## 宣传片
+## 介绍视频
 
 <video controls preload="metadata" playsinline :poster="withBase('/video/promo-zh-poster.jpg')">
   <source :src="withBase('/video/promo-zh-1080p.mp4')" type="video/mp4">

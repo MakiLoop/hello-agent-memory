@@ -35,7 +35,7 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: python build/site.py
-      - name: 下载首页宣传片（Release「media」的附件；视频不进仓库）
+      - name: 下载首页介绍视频（Release「media」的附件；视频不进仓库）
         run: mkdir -p site/public/video && gh release download media --pattern 'promo-*' --dir site/public/video --clobber
         env:
           GH_TOKEN: ${{ github.token }}
