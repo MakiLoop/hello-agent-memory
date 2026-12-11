@@ -16,6 +16,8 @@ Whether you build agent applications, study long-term memory, or want to underst
 <p align="center">
   📖 <a href="https://makiloop.github.io/hello-agent-memory/en/"><b>Read online</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
+  🎬 <a href="https://makiloop.github.io/hello-agent-memory/en/#intro-video"><b>Intro video</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
   📄 <a href="pdf/How-Does-AI-Remember.pdf"><b>Preview the PDF</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   📥 <a href="https://github.com/MakiLoop/hello-agent-memory/releases/latest"><b>Download the PDF</b></a>

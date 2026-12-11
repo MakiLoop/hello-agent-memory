@@ -16,6 +16,8 @@
 <p align="center">
   📖 <a href="https://makiloop.github.io/hello-agent-memory/"><b>在线阅读</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
+  🎬 <a href="https://makiloop.github.io/hello-agent-memory/#介绍视频"><b>介绍视频</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
   📄 <a href="pdf/AI如何拥有记忆.pdf"><b>PDF 预览</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   📥 <a href="https://github.com/MakiLoop/hello-agent-memory/releases/latest"><b>下载 PDF</b></a>
