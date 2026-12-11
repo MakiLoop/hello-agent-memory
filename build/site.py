@@ -304,6 +304,22 @@ hero:
       link: {REPO}
 ---
 
+<script setup>
+import {{ withBase }} from 'vitepress'
+</script>
+
+<div class="home-video">
+
+## Promo video
+
+<video controls preload="metadata" playsinline :poster="withBase('/video/promo-en-poster.jpg')">
+  <source :src="withBase('/video/promo-en-1080p.mp4')" type="video/mp4">
+</video>
+
+1:42 · [中文版宣传片](/)
+
+</div>
+
 <div class="home-toc">
 
 ## Contents
@@ -418,6 +434,22 @@ hero:
       text: GitHub
       link: {REPO}
 ---
+
+<script setup>
+import {{ withBase }} from 'vitepress'
+</script>
+
+<div class="home-video">
+
+## 宣传片
+
+<video controls preload="metadata" playsinline :poster="withBase('/video/promo-zh-poster.jpg')">
+  <source :src="withBase('/video/promo-zh-1080p.mp4')" type="video/mp4">
+</video>
+
+1 分 42 秒 · [English version](/en/)
+
+</div>
 
 <div class="home-toc">
 
