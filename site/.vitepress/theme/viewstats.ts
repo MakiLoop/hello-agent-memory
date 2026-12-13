@@ -6,6 +6,11 @@ import { reactive } from 'vue'
 // 访客去重和 Vercount 自己的脚本一样：本站一个一年有效的 cookie，没有它就记一个新访客。
 const API = 'https://events.vercount.one/api/v2/log'
 
+// 接入 Vercount 之前的全站访问量与访客数（作者在别处的记录）。2026-12-13 20:00 前后上线时，
+// Vercount 自己记到 5 次、2 人，这里补上差额，使当时显示为 426 次、231 人；之后照常累加。
+const BASE_PV = 421
+const BASE_UV = 229
+
 export const viewStats = reactive({ ready: false, sitePv: 0, siteUv: 0, pagePv: 0 })
 
 let seq = 0
@@ -29,8 +34,8 @@ export async function countView() {
     if (!r.ok) return
     const d = (await r.json())?.data
     if (my !== seq || !d) return
-    viewStats.sitePv = Number(d.site_pv) || 0
-    viewStats.siteUv = Number(d.site_uv) || 0
+    viewStats.sitePv = (Number(d.site_pv) || 0) + BASE_PV
+    viewStats.siteUv = (Number(d.site_uv) || 0) + BASE_UV
     viewStats.pagePv = Number(d.page_pv) || 0
     viewStats.ready = true
   } catch {
