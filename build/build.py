@@ -16,7 +16,7 @@ import pymupdf
 from playwright.sync_api import sync_playwright
 
 META = dict(title="AI 如何拥有记忆？", subtitle="Agent Memory：从认知原理到系统设计", edition="上下篇合订本", author="Maki", handle="Pinkman1893",
-            version="v1.0", date="2026 年 12 月", profile="https://linux.do/u/Pinkman1893")
+            version="v1.0.1", date="2026 年 12 月", profile="https://linux.do/u/Pinkman1893")
 PARTS = [
     dict(id="part-1", key="p1", label="上篇", title="认知科学与理论基础", desc="Agent Memory 的思想起源、四类记忆、记忆与上下文、上下文工程",
          orig="科普向｜AI 如何拥有记忆？——一文了解 Agent Memory 的体系与原理（上）", url="https://linux.do/t/topic/3236449", date="2026 年 11 月 24 日", src="part1.md"),
@@ -48,7 +48,7 @@ def set_lang(lang):
     if lang != "en": raise SystemExit(f"不支持的语言：{lang}")
     LANG, SRC = "en", BK / "src" / "en"
     META = dict(title="How Does AI Remember?", subtitle="Agent Memory: From Cognitive Principles to System Design", edition="Collected Edition",
-                author="Maki", handle="Pinkman1893", version="v1.0", date="December 2026", profile="https://linux.do/u/Pinkman1893")
+                author="Maki", handle="Pinkman1893", version="v1.0.1", date="December 2026", profile="https://linux.do/u/Pinkman1893")
     PARTS = [
         dict(id="part-1", key="p1", label="Part I", title="Cognitive Science and Theoretical Foundations",
              desc="The origins of agent memory, the four types of memory, memory and context, and context engineering",

@@ -7,9 +7,9 @@
   </picture>
 </p>
 
-*How Does AI Remember?* (《AI 如何拥有记忆？》), subtitled *Agent Memory: From Cognitive Principles to System Design*, is a guide to agent memory. It starts with how cognitive science classifies memory and clarifies how memory relates to context, RAG, and other concepts. It then introduces a general engineering framework and uses it to examine representative memory systems. The book closes with how to evaluate and design a memory system.
+*How Does AI Remember?* (《AI 如何拥有记忆？》), subtitled *Agent Memory: From Cognitive Principles to System Design*, is an illustrated guide to agent memory, available in Chinese and English. It starts with how cognitive science classifies memory and clarifies how memory relates to context, RAG, and other concepts. It then introduces a general engineering framework and uses it to examine representative memory systems. The book closes with how to evaluate and design a memory system.
 
-Whether you build agent applications, study long-term memory, or want to understand how AI can “remember” you, you can start here.
+Whether you build agent applications, study long-term memory, or want to understand how AI can “remember” you (or why it sometimes remembers poorly), you can start here.
 
 ---
 
@@ -47,9 +47,7 @@ The concepts in agent memory are scattered. Context, RAG, vector databases, the 
 
 ## Why I wrote this?
 
-I started studying and organizing papers and tools on agent memory because a project required it. As AI continued to advance, I came to appreciate how important memory was. I went back over what I had learned, organized it, and wrote two long articles for the LINUX DO forum. Together they ran to nearly 20,000 Chinese characters. Researching the literature, planning the illustrations and text, and writing the articles took me a full two weeks.
-
-I hadn't expected so many forum members to appreciate the articles. The discussions in the original threads also gave me ideas for much of Part II. Later, readers on the forum began asking for a PDF. Inspired by Bojie Li's open-source textbook, I thought I could turn the articles into a short, open-source technical book. I combined and reorganized the two parts, then designed and added the companion labs. That's how this book came together.
+I started studying and organizing papers and tools on agent memory because a project required it. As the AI agent era took off, I came to appreciate more and more how important memory is, so I went back over what I had learned, reorganized it, and wrote two long articles for the LINUX DO forum. I hadn't expected so many forum members to appreciate and enjoy them, and the discussions in the original threads also gave me ideas for much of Part II. Later, friends kept asking whether there was a PDF version. Inspired by Bojie Li's open-source textbook, I thought I might as well turn the articles into a short, open-source technical book. I combined and reorganized the two parts, then designed and added the companion labs, making up for the original articles' lack of hands-on practice. That's how this book came together.
 
 This book is about how agents remember what they should and forget what they should. The time I spent writing the articles and this book has become a memory I cherish. If the book helps you understand a concept you've long found confusing, or gives you a bit more inspiration and saves you a few detours when designing your own agent memory system, it will have served its purpose.
 
