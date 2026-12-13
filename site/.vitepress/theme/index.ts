@@ -1,7 +1,9 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import { getScrollOffset, inBrowser, useRoute } from 'vitepress'
-import { nextTick, onMounted, watch } from 'vue'
+import { h, nextTick, onMounted, watch } from 'vue'
+import ViewStats from './ViewStats.vue'
+import { countView } from './viewstats'
 import './custom.css'
 
 // 带锚点打开页面（例如从 README 的「快速跳转」点进来）时，正式站点只靠浏览器自带的跳转：
@@ -99,12 +101,21 @@ function setupSidebarHover() {
 
 export default {
   extends: DefaultTheme,
+  // 浏览统计：章节页放在页脚（上一页/下一页）之前，首页放在大标题下面
+  Layout: () => h(DefaultTheme.Layout, null, {
+    'doc-footer-before': () => h(ViewStats, { page: true }),
+    'home-hero-after': () => h(ViewStats),
+  }),
   setup() {
     const route = useRoute()
     onMounted(() => {
       pinHash()
       setupSidebarHover()
+      countView()
     })
-    watch(() => route.path, () => nextTick(() => setTimeout(pinHash, 0)))
+    watch(() => route.path, () => {
+      nextTick(() => setTimeout(pinHash, 0))
+      countView()
+    })
   },
 } satisfies Theme

@@ -98,3 +98,8 @@ html:not(.dark) .vp-doc img, html:not(.dark) .VPHero .image-src { mix-blend-mode
 .home-video h2 { border-top: none; margin-top: 0; padding-top: 0; }
 .home-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #11191c; box-shadow: 0 18px 48px rgba(23, 57, 60, .18); }
 .home-video p { margin-top: 10px; font-size: 14px; color: var(--vp-c-text-2); text-align: right; }
+
+/* 浏览统计（Vercount）：章节页在页脚前，首页在大标题下面 */
+.view-stats { margin: 32px 0 0; font-size: 13px; line-height: 1.6; color: var(--vp-c-text-3); }
+.view-stats .sep { margin: 0 .5em; }
+.view-stats-home { max-width: 1152px; margin: 4px auto 0; padding: 0 24px; text-align: center; }
