@@ -340,6 +340,8 @@ def main():
     for f in (BK / "assets").glob("*.jpg"): shutil.copy2(f, SITE / "public" / "figures" / f.name)
     shutil.copy2(BK / "assets" / "author.png", SITE / "public" / "figures" / "author.png")
     shutil.copy2(BK / "theme" / "cover-art.png", SITE / "public" / "cover-art.png")
+    # 分享卡片用的预览图（论坛、X、微信里贴在线站链接时显示），与仓库的 Social preview 是同一张
+    shutil.copy2(BK / "docs" / "images" / "social-preview.png", SITE / "public" / "og-image.png")
     shutil.copy2(BK / "docs" / "images" / "cover.png", SITE / "public" / "cover.png")
 
     # 第一遍：切章、编号标题，记下每个锚点落在哪一页

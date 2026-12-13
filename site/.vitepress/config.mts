@@ -12,7 +12,17 @@ export default withMermaid(defineConfig({
   base: '/hello-agent-memory/',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', href: '/hello-agent-memory/cover-art.png' }]],
+  head: [
+    ['link', { rel: 'icon', href: '/hello-agent-memory/cover-art.png' }],
+    // 分享卡片：论坛（Discourse）、X、微信等读 og:image 显示预览图
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'AI 如何拥有记忆？' }],
+    ['meta', { property: 'og:image', content: 'https://makiloop.github.io/hello-agent-memory/og-image.png' }],
+    ['meta', { property: 'og:image:width', content: '1280' }],
+    ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: 'https://makiloop.github.io/hello-agent-memory/og-image.png' }],
+  ],
   markdown: { image: { lazyLoading: true } },
   mermaid: {
     // 用和页面相同的中文字体量字宽，否则节点里的中文会被截掉
