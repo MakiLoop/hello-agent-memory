@@ -323,6 +323,8 @@ import {{ withBase }} from 'vitepress'
 <div class="home-toc">
 
 ## Contents
+
+- [Preface](/en/preface)
 {chr(10).join(toc)}
 - [References and Further Reading](/en/references)
 
@@ -456,6 +458,8 @@ import {{ withBase }} from 'vitepress'
 <div class="home-toc">
 
 ## 目录
+
+- [写在前面](/preface)
 {chr(10).join(toc)}
 - [参考资料与延伸阅读](/references)
 
