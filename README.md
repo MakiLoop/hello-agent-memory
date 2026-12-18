@@ -167,7 +167,7 @@ Agent Memory 的思想有两条源头。一条来自认知心理学：Generative
 
 ## 来历与致谢
 
-本书由作者在 LINUX DO 发布的两篇文章（[上篇](https://linux.do/t/topic/3236449)、[下篇](https://linux.do/t/topic/3312539)）整理而成，原帖评论区的讨论为书中不少内容带来了启发。将两篇长文整理成一本开源技术书，是受到李博杰老师开源教材[《深入理解 AI Agent：设计原理与工程实践》](https://github.com/bojieli/ai-agent-book)的启发，本书配套实验的设计与组织方式也借鉴自这本教材。
+本书由我在 LINUX DO 发布的两篇文章（[上篇](https://linux.do/t/topic/3236449)、[下篇](https://linux.do/t/topic/3312539)）整理而成，原帖评论区的讨论为书中不少内容带来了启发。将两篇长文整理成一本开源技术书，是受到李博杰老师开源教材[《深入理解 AI Agent：设计原理与工程实践》](https://github.com/bojieli/ai-agent-book)的启发，本书配套实验的设计与组织方式也借鉴自这本教材。
 
 感谢 LINUX DO 社区和每一位参与讨论的朋友，感谢李博杰老师，也感谢 CoALA、Generative Agents、MemGPT、Mem0、Zep 等工作的作者，以及 Letta、LangChain、Anthropic、OpenAI 公开的文档与工程实践。
 
